@@ -20,15 +20,19 @@ keep = ["Spanish", "French", "Chinese"]
 
 # The teachers, or single videos by their ids, that are not in English.
 [languages.teachers]
-Spanish = ["T-man Tricking", "Pandinus LR", "pandinus000", "Ciro Movs", "soulflip .freerun", "pkresorteoficial 👽", "Cheer Channel TV"]
+Spanish = ["T-man Tricking", "Pandinus LR", "pandinus000", "Ciro Movs", "soulflip .freerun", "pkresorteoficial 👽", "Cheer Channel TV", "Dimetrik Skills ",
+           "Kickers", "emax ayala", "TrickingSp", "Natural Motion", "Master Barreto", "Saul McPizza 🍕", "AXZVmoKT_L8"]
+French = ["Riding Zone", "STL Flow (Bgirl Bamboo)", "Mat Tricking", "AnthoVid"]
+Chinese = ["Flying Space", "Fun Action", "Xander 73", "一個人的50-一凡", "長興極限空間", "gxy yang"]
 Polish = ["Trickbox Project"]
-Hindi = ["HYPERHOOK AASHISH [OFFICIAL]", "AMIT ALL FLIP Return", "Trickster obaid "]
+Hindi = ["HYPERHOOK AASHISH [OFFICIAL]", "AMIT ALL FLIP Return", "Trickster obaid ", "Rajkumar Karki"]
 Japanese = ["Taka Sakurai", "きよしろーという。", "kiyoshiro"]
 Portuguese = ["Brasil Trix", "Borrachinha - Capoeira", "Professora Borrachinha", "Mikael Combate"]
-German = ["Spinnenmann", "Maxi & Fausi"]
+German = ["Spinnenmann", "Maxi & Fausi", "urbanamadei", "1MunKeeZ1"]
 Russian = ["Это - Tricking!", "Vitaly Mairon"]
 Czech = ["Attila3run"]
 Thai = ["Hopper Blog"]
+Korean = ["홍이예술학교"]
 
 # Tricks that share a name with something else: a video must also say it is about tricking.
 [ambiguous]
@@ -57,12 +61,21 @@ oCW_Pf30ddU = "about the fighter Kimbo Slice"
 A8nRUU1vMhU = "a spider cartwheel"
 AaOToVH_88w = "a combo"
 pcF8vPTFOeI = "the same video uploaded twice"
+eLEUtHCWJTk = "a learning diary"
+aL9qgb_g17Y = "spoken in Dutch"
+l_DGDKl9lo0 = "shows it, does not teach it"
+iP3Ou1rInBI = "the dance valdez, from sitting"
+e8cJAVweQlo = "the dance valdez, from sitting"
+F8lo_tW1Ea4 = "turns once in the air, not twice"
+a8pseMSxRN8 = "talks over a recording; there are better ones"
+O_s0LcUZl1U = "talks over a recording; there are better ones"
 
 # The videos for a trick, chosen by hand from those found, best first. None at all: the page uses the base trick's, or a search.
 [pick]
 aerial = ["uioRo5S3SAM", "d39xLrtOtFQ", "LUF8tQR_Plo"]
 cartwheel = ["miVdKl3Ih2Q", "bxAckD4PiTI", "GAbIx6oQAv4"]
-one-handed-cartwheel = ["E87oiDd1L10", "QvJveqtCe-0"]
+one-handed-cartwheel = ["E87oiDd1L10", "QvJveqtCe-0", "o-CaG74wgh8"]
+swing-900 = ["Lav5eDXej34", "Gi7yVq-OQLc", "JUlTMPWRt4U"]
 pop-360 = ["8gpI93X8CZ0", "_CMPi45t-30", "peyxDmWkVuo"]
 pop-tornado = ["Ld8MpflmDF0", "9W1GLuNuMws", "jts9ZMaYMfA"]
 pop-540 = ["NaTcvpNECEw"]
@@ -79,6 +92,7 @@ arabian = ["UIh1h8GMSaA", "YiYf_vzz3ng", "P4aaH4vCgLg"]
 full-twist = ["nvdZ5U2OOEY", "bQLAJ3IrR-Y", "RZrSNPmVcJE"]
 
 # Videos found by hand: ones the search missed, or that teach more tricks than their title says.
+# One without views is weighed as if nobody had watched it.
 [[extra]]
 id = "sFIdwUIl6HI"
 title = "15 SECOND TUTORIAL: BROKEN RAIZ"
@@ -266,7 +280,7 @@ id = "yc4hcRGws90"
 title = "Learn Cork Swipeknife and Cork Switchblade in 1 MINUTE!!!"
 channel = "Zak Ferguson"
 seconds = 65
-tricks = ["corkscrew-swipeknife"]
+tricks = ["corkscrew-swipeknife", "corkscrew-doubleleg-hyperhook"]
 
 [[extra]]
 id = "bf0Wt3H5s6Y"
@@ -785,3 +799,307 @@ title = "Easily learn how to PALM KICK - Beginner Tricking Tutorial by William I
 channel = "William Irizarry"
 seconds = 89
 tricks = ["palmkick"]
+
+[[extra]]
+id = "Tnh-B-Et51w"
+title = "How to RUSSIAN Front Flip"
+channel = "Ronnie Street Stunts"
+seconds = 446
+views = 213240
+tricks = ["russian-front"]
+
+[[extra]]
+id = "ZtAD_pSvLGQ"
+title = "Como hacer el mortal adelante japones/Russian Frontflip Tutorial Parkour"
+channel = "Dimetrik Skills "
+seconds = 358
+views = 30642
+tricks = ["russian-front"]
+
+[[extra]]
+id = "wRP3jeOvSa0"
+title = "How to Russian Frontflip (Parkour/Freerunning Tutorial)"
+channel = "Blake Abernathy"
+seconds = 460
+views = 2277
+tricks = ["russian-front"]
+
+[[extra]]
+id = "_8LJZIEjxkU"
+title = "【從0教會你摸地旋踢】三分鐘教你如何練『 摸地旋踢/Blaster Scoot』｜摸地旋踢最安全的訓練方式 Blaster Scoot Tutorial【Flying Space Trick lab】"
+channel = "Flying Space"
+seconds = 129
+views = 874
+tricks = ["blasterscoot"]
+
+[[extra]]
+id = "zwLVoONUQx0"
+title = "【軒教你】新手必看｜Tricking教學｜五個簡單的連接動作"
+channel = "Xander 73"
+seconds = 476
+views = 17777
+tricks = ["blasterscoot"]
+
+[[extra]]
+id = "u2yms2jEta4"
+title = "110. Swipeknife y Raizknife Tricking como hacer patadas voladoras"
+channel = "Pandinus LR"
+seconds = 172
+views = 3113
+tricks = ["raiz-hyperhook", "swipeknife"]
+
+[[extra]]
+id = "DsaSN62Sd3A"
+title = "111. Cheat Hyper Full tricking tutorial 2018"
+channel = "Pandinus LR"
+seconds = 221
+views = 3271
+tricks = ["full-hyper", "full-swipe"]
+
+[[extra]]
+id = "MZ17wTttLlg"
+title = "10種腳刀後空🌀轉體變化 10 Cork Variations / Fun Action"
+channel = "Fun Action"
+seconds = 188
+views = 11263
+tricks = ["corkscrew-feilong", "peter-pan-corkscrew", "dragonfly-corkscrew"]
+
+[[extra]]
+id = "6v-Mgtk-V5E"
+title = "3 Easy FULLTWIST Variations You NEED to Learn"
+channel = "Plan Zero"
+seconds = 325
+views = 58428
+tricks = ["rodeo-full", "full-round"]
+
+[[extra]]
+id = "9Ii1plJQy0Q"
+title = "Gainer Scissor - Tricking Tutorial"
+channel = "Johzuke"
+seconds = 304
+views = 6881
+tricks = ["arabian-scissor", "gainer-arabian"]
+
+[[extra]]
+id = "JQZTcXlxiZw"
+title = "Tips on Shuriken-Cutter | Student of the Community"
+channel = "Mastering Tricking 22"
+seconds = 753
+views = 3918
+tricks = ["full-shuriken-hyperhook"]
+
+[[extra]]
+id = "auuANaoTpNw"
+title = "106. Tricking Move Pop 720"
+channel = "pandinus000"
+seconds = 110
+views = 1867
+tricks = ["pop-720"]
+
+[[extra]]
+id = "yC-DuEtmY0w"
+title = "The 1 Minute Backside 1080 kick Tutorial"
+channel = "Ethan Fineshriber"
+seconds = 80
+views = 41329
+tricks = ["backside-1080"]
+
+[[extra]]
+id = "CHR9Y4Inu90"
+title = "How to Cheat900 Double - Tuesday Trick Tip of the Week #10!!!"
+channel = "87Eleven Action Design"
+seconds = 251
+views = 11058
+tricks = ["cheat-900-double"]
+
+[[extra]]
+id = "284sm_v_tyk"
+title = "59. Tricking Tutorial Swing thru Tornado"
+channel = "pandinus000"
+seconds = 110
+views = 3034
+tricks = ["skip-tornado"]
+
+[[extra]]
+id = "AXZVmoKT_L8"
+title = "Superman Flip | Tutorial | Parkour & Freerunning"
+channel = "ClanFury Parkour"
+seconds = 430
+views = 25041
+tricks = ["superman-front"]
+
+[[extra]]
+id = "UWHPmpz56TE"
+title = "TUTORIAL DE TAKFULL - en español - TZK"
+channel = "pkresorteoficial 👽"
+seconds = 296
+views = 35388
+tricks = ["tak-full"]
+
+[[extra]]
+id = "nmypHwkdxnM"
+title = "轉體居然可以這樣玩！？【從0教會你轉體旋踢】三分鐘教你如何練『 轉體旋踢/Full Round 』｜ Full Round tutorial【Flying Space Trick lab】"
+channel = "Flying Space"
+seconds = 150
+views = 1304
+tricks = ["full-round"]
+
+[[extra]]
+id = "96V-uDH7hdU"
+title = "113. Touchdown Twist Tutorial"
+channel = "Pandinus LR"
+seconds = 224
+views = 2604
+tricks = ["touchdown-butterfly-twist"]
+
+[[extra]]
+id = "6KuhoFKJQ1c"
+title = "No Mat ? No Problem! Learn How To Do An Aerial Twist (A Twist) (Webster 180) (Parkour and Tricking)"
+channel = "Francesco Caban AeroTerra Arts "
+seconds = 854
+views = 568
+tricks = ["webster-half"]
+
+[[extra]]
+id = "8NV2vPGO49c"
+title = "Cheat 1080 Kick Tutorial"
+channel = "Munks"
+seconds = 240
+views = 244045
+tricks = ["cheat-1080"]
+
+[[extra]]
+id = "XuZRKhT3D-8"
+title = "C1080 900度後旋踢教學，tricking c1080，其實重心不只在髖，你可以將重心移到「胸」讓攻擊變更大更廣"
+channel = "一個人的50-一凡"
+seconds = 710
+views = 636
+tricks = ["cheat-1080"]
+
+[[extra]]
+id = "PPdP7kUukf4"
+title = "60. Tutorial Cheat 720 Doble"
+channel = "Pandinus LR"
+seconds = 131
+views = 8013
+tricks = ["cheat-720-double"]
+
+[[extra]]
+id = "ond__c4FO7Q"
+title = "TRICKING教學小教室-TD HOOK & PALM KICK教學篇"
+channel = "長興極限空間"
+seconds = 182
+views = 704
+tricks = ["palmkick"]
+
+[[extra]]
+id = "St1lNGUAhoU"
+title = "【初階手翻Machine教學】六步驟教會你誰都可以學會的『 Machine 』｜Machine的概念邏輯及訓練方式｜Machine tutorial｜｜【Flying Space trick lab】"
+channel = "Flying Space"
+seconds = 118
+views = 897
+tricks = ["machine"]
+
+[[extra]]
+id = "SIdCADhZ4UY"
+title = "TUTORIAL 3 FLEX SET UP´S | MEIA LUA REVERSAO - GUMBI - A TWIST GUMBI"
+channel = "Kickers"
+seconds = 474
+views = 827
+tricks = ["aerial-twist-gumbi"]
+
+[[extra]]
+id = "iEeE4CkBeqs"
+title = "Scoot/Scoot Hyper"
+channel = "STL Flow (Bgirl Bamboo)"
+seconds = 99
+views = 188
+tricks = ["scoot-hyper"]
+
+[[extra]]
+id = "fh2eg4QNlXQ"
+title = "\"Spyder\" - Tutorial"
+channel = "doeni77"
+seconds = 46
+views = 9639
+tricks = ["spyder"]
+
+[[extra]]
+id = "QMME6ZKC4ws"
+title = "Como hacer un Aerial switch, método fácil ."
+channel = "emax ayala"
+seconds = 168
+views = 7149
+tricks = ["aerial-mega"]
+
+[[extra]]
+id = "jjJtRAq6Np0"
+title = "Hypertwist hook tutorial"
+channel = "Nick vail"
+seconds = 314
+views = 6447
+tricks = ["butterfly-twist-hyperhook"]
+
+[[extra]]
+id = "094t0NWV-Nk"
+title = "Tornado + Pop Hook y Round 360 | Tutorial | Tricking"
+channel = "ClanFury Parkour"
+seconds = 632
+views = 24020
+tricks = ["backside-720"]
+
+[[extra]]
+id = "fDMPIthSWcY"
+title = "Tricking : le 1260 par Tristan Besombes (TUTO)"
+channel = "Riding Zone"
+seconds = 102
+views = 24545
+tricks = ["backside-1260"]
+
+[[extra]]
+id = "FWy-VO3mblc"
+title = "Backside 12 Progression"
+channel = "Chris Cernohous"
+seconds = 177
+views = 526
+tricks = ["backside-1260"]
+
+[[extra]]
+id = "4E7B-t2ph10"
+title = "Wack-Knife | The Mastering Series"
+channel = "Mastering Tricking 22"
+seconds = 232
+views = 7632
+tricks = ["wackknife"]
+
+[[extra]]
+id = "o-CaG74wgh8"
+title = "翻類教學階段一:單手側翻"
+channel = "gxy yang"
+seconds = 78
+views = 24021
+tricks = ["one-handed-cartwheel"]
+
+[[extra]]
+id = "5P8QXU3iPHY"
+title = "Elements of the TAK feat. TAK9"
+channel = "3rdCoastAlliance"
+seconds = 58
+views = 3627
+tricks = ["tak-full-round", "tak-full"]
+
+[[extra]]
+id = "Cpd2CNLV1eM"
+title = "Tumbling and Gymnastics from Double back to Double layout"
+channel = "Tumble Sensei"
+seconds = 184
+views = 7869
+tricks = ["double-layout"]
+
+[[extra]]
+id = "qjCHQ-X9OHY"
+title = "Back Double Layout"
+channel = "Back Handspring Academy"
+seconds = 206
+views = 9450
+tricks = ["double-layout"]
