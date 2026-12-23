@@ -11,7 +11,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -45,6 +47,7 @@ fun GraphScreen(state: GraphState, catalogue: Catalogue, search: Search<Trick>, 
     val searching = query.any(Char::isLetterOrDigit)
     val focus = LocalFocusManager.current
     val scope = rememberCoroutineScope()
+    val list = rememberLazyListState()
     fun pick(id: String?) {
         focus.clearFocus()
         query = ""
@@ -67,16 +70,17 @@ fun GraphScreen(state: GraphState, catalogue: Catalogue, search: Search<Trick>, 
             }) { Picked(state, catalogue, open) }
         }
         Column(Modifier.fillMaxWidth()) {
-            Box(Modifier.onSizeChanged { state.coveredTop = it.height.toFloat() }) { SearchField(query, if (state.measuring) "Way to which trick?" else "Find a trick", back) { query = it } }
-            if (searching) Found(remember(query) { search.find(query) }, query) { pick(it.id) }
+            Box(Modifier.onSizeChanged { state.coveredTop = it.height.toFloat() }) { SearchField(query, if (state.measuring) "Way to which trick?" else "Find a trick", back) { query = it; list.requestScrollToItem(0) } }
+            if (searching) Found(remember(query) { search.find(query) }, query, list) { pick(it.id) }
         }
     }
 }
 
 @Composable
-private fun Found(tricks: List<Trick>, query: String, pick: (Trick) -> Unit) = Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+private fun Found(tricks: List<Trick>, query: String, list: LazyListState, pick: (Trick) -> Unit) = Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+    HideKeyboardOnScroll(list)
     if (tricks.isEmpty()) Quiet("No match for “${query.trim().take(40)}”", Modifier.padding(EDGE))
-    else LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp)) { items(tricks, { it.id }) { TrickRow(it, it.category, pick) } }
+    else LazyColumn(Modifier.fillMaxSize(), list, PaddingValues(bottom = 24.dp)) { items(tricks, { it.id }) { TrickRow(it, it.category, pick) } }
 }
 
 /** The picked trick and what can be done with it, or the way from it to another. */

@@ -14,6 +14,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.pinch
@@ -61,6 +62,12 @@ class GraphTest {
         rule.onNodeWithText("Open").assertDoesNotExist()
         back()
         rule.onNodeWithText("Pop Tornado").assertIsDisplayed() // the list of tricks
+    }
+
+    @Test fun theBestMatchStaysOnTopWhileTyping() {
+        openGraph()
+        for (letter in "butterfly twist") rule.onNodeWithContentDescription("Find a trick").performTextInput(letter.toString())
+        rule.onNode(hasText("Butterfly Twist") and hasClickAction() and !hasSetTextAction()).assertIsDisplayed()
     }
 
     @Test fun seeInGraphShowsWhereATrickIsAndBackReturns() {
