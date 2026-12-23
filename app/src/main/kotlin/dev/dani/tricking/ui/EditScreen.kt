@@ -144,21 +144,18 @@ fun EditScreen(trick: Trick, base: Trick?, now: List<String>, save: (List<String
         lines.toFocus = null
     }
 
-    Page(trick.name, leave, action = {
-        val undo = beforeReset
+    Page(trick.name, if (base == null) "Greenlights" else "Greenlights on top of ${base.name}’s", leave, action = {
+        val before = beforeReset
         if (lines.removed != null) WordTap("Undo") { lines.putBack() }
-        if (undo != null) WordTap("Undo reset") {
-            lines.replace(undo)
+        else if (before != null) WordTap("Undo") {
+            lines.replace(before)
             beforeReset = null
-        } else if (lines.texts != trick.greenlights) WordTap("Reset") {
+        }
+        if (before == null && lines.texts != trick.greenlights) WordTap("Reset") {
             beforeReset = lines.texts
             lines.replace(trick.greenlights)
         }
     }) {
-        Quiet(
-            if (base == null) "Greenlights" else "Greenlights on top of ${base.name}’s",
-            Modifier.padding(start = EDGE, end = EDGE, top = 2.dp, bottom = 12.dp),
-        )
         for (line in lines.all) key(line.key) { LineRow(line, lines) }
         WordTap("Add") { lines.next(null) }
     }

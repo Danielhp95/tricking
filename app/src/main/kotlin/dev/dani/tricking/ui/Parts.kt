@@ -7,6 +7,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -87,6 +88,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
@@ -207,8 +209,8 @@ fun dotted(first: String, second: String) = "$first\u00A0· $second"
 
 /** A word to tap, such as Edit, with room around it for a finger. */
 @Composable
-fun WordTap(text: String, modifier: Modifier = Modifier, align: TextAlign = TextAlign.Start, tap: () -> Unit) = Box(
-    modifier.heightIn(min = 48.dp).clickable(role = Role.Button, onClick = tap).padding(horizontal = EDGE),
+fun WordTap(text: String, modifier: Modifier = Modifier, height: Dp = 48.dp, align: TextAlign = TextAlign.Start, tap: () -> Unit) = Box(
+    modifier.heightIn(min = height).clickable(role = Role.Button, onClick = tap).padding(horizontal = EDGE),
     Alignment.CenterStart,
 ) { Text(text, color = MaterialTheme.colorScheme.primary, textAlign = align, style = MaterialTheme.typography.labelLarge) }
 
@@ -220,20 +222,20 @@ fun linkIn(before: String, link: String, after: String = "") = buildAnnotatedStr
     append(after)
 }
 
-/** A quiet line that says where something is from, and leads there. */
+/** A quiet line that says where something is from, and leads there. Holding it does [copy], if there is something to copy. */
 @Composable
-fun LinkLine(before: String, link: String, does: String, modifier: Modifier = Modifier, open: () -> Unit) = Text(
+fun LinkLine(before: String, link: String, does: String, modifier: Modifier = Modifier, copy: (() -> Unit)? = null, open: () -> Unit) = Text(
     linkIn(before, link),
-    modifier.fillMaxWidth().clickable(onClickLabel = does, role = Role.Button, onClick = open).heightIn(min = 48.dp).wrapContentHeight().padding(horizontal = EDGE),
+    modifier.fillMaxWidth().combinedClickable(onClickLabel = does, role = Role.Button, onLongClickLabel = "Copy the link", onLongClick = copy, onClick = open).heightIn(min = 36.dp).wrapContentHeight().padding(horizontal = EDGE),
     color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium,
 )
 
 /** The heading of a part of a page, with what can be done about it at the other end of the line. */
 @Composable
 fun HeadingAnd(text: String, action: String, tap: () -> Unit) =
-    Row(Modifier.fillMaxWidth().padding(top = 12.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().padding(top = 10.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
         Heading(text, Modifier.padding(start = EDGE))
-        WordTap(action, align = TextAlign.End, tap = tap)
+        WordTap(action, height = 36.dp, align = TextAlign.End, tap = tap) // a finger may still miss it by a little
     }
 
 /** Where the system's bars and the camera are, also while the bars are hidden. */
@@ -258,18 +260,18 @@ fun OverPage(content: @Composable () -> Unit) {
 /** The largest size at which a name fits its room in the bar with every word whole. */
 private data object WholeWords : TextAutoSize {
     override fun TextAutoSizeLayoutScope.getFontSize(constraints: Constraints, text: AnnotatedString) =
-        (17 downTo 9).map { it.sp }.find { size ->
+        (21 downTo 9).map { it.sp }.find { size ->
             val lines = performLayout(constraints, text, size)
             !lines.hasVisualOverflow && !lines.isLineEllipsized(lines.lineCount - 1) && (1 until lines.lineCount).all { text[lines.getLineStart(it) - 1] == ' ' }
         } ?: 9.sp
 }
 
-/** A page over the main screens. Its title moves up into the bar once it has scrolled away, and its text runs on under the gesture bar. */
+/** A page over the main screens. Its [title] stays in the bar, with what the page is [about] under it, and its text runs on under the gesture bar. */
 @Composable
-fun Page(title: String, back: () -> Unit, action: @Composable () -> Unit = {}, content: @Composable ColumnScope.() -> Unit) {
+fun Page(title: String, about: String, back: () -> Unit, action: @Composable () -> Unit = {}, content: @Composable ColumnScope.() -> Unit) {
     val over = remember { mutableStateOf<(@Composable () -> Unit)?>(null) }
     Layout({
-        CompositionLocalProvider(LocalOver provides over) { UncoveredPage(title, back, action, content) }
+        CompositionLocalProvider(LocalOver provides over) { UncoveredPage(title, about, back, action, content) }
         over.value?.invoke()
     }) { all, constraints ->
         // Under a cover the page is not laid out, so it comes back scrolled as it was, however the phone was turned.
@@ -279,29 +281,24 @@ fun Page(title: String, back: () -> Unit, action: @Composable () -> Unit = {}, c
 }
 
 @Composable
-private fun UncoveredPage(title: String, back: () -> Unit, action: @Composable () -> Unit, content: @Composable ColumnScope.() -> Unit) {
+private fun UncoveredPage(title: String, about: String, back: () -> Unit, action: @Composable () -> Unit, content: @Composable ColumnScope.() -> Unit) {
     val colors = MaterialTheme.colorScheme
     val scroll = rememberScrollState()
-    var titleHeight by remember { mutableIntStateOf(0) }
-    val away by remember { derivedStateOf { titleHeight in 1..scroll.value } }
-    val inBar by animateFloatAsState(if (away) 1f else 0f, tween(140))
+    val scrolled by remember { derivedStateOf { scroll.value > 0 } }
+    val line by animateFloatAsState(if (scrolled) 1f else 0f, tween(140))
     Column(Modifier.fillMaxSize().windowInsetsPadding(BARS.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)).imePadding()) {
-        Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(start = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().padding(start = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             IconTap(R.drawable.ic_back, "Back", tap = back)
-            Text( // a screen reader has the title below, scrolled away or not
-                title, Modifier.weight(1f).heightIn(max = 56.dp).padding(horizontal = 6.dp).graphicsLayer { alpha = inBar }.semantics { hideFromAccessibility() },
-                color = colors.onBackground, style = MaterialTheme.typography.titleMedium.copy(lineHeight = 1.2.em),
-                autoSize = WholeWords, maxLines = 2, overflow = TextOverflow.Ellipsis,
-            )
+            Column(Modifier.weight(1f).padding(horizontal = 6.dp)) {
+                Text(
+                    title, Modifier.heightIn(max = 56.dp).semantics { heading() },
+                    color = colors.onBackground, autoSize = WholeWords, maxLines = 2, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.headlineMedium,
+                )
+                Text(about, color = colors.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+            }
             action()
         }
-        HorizontalDivider(Modifier.graphicsLayer { alpha = inBar }, color = colors.outlineVariant)
-        Column(Modifier.weight(1f).verticalScroll(scroll).windowInsetsPadding(BARS.only(WindowInsetsSides.Bottom)).padding(bottom = 32.dp)) {
-            Text(
-                title, Modifier.onSizeChanged { titleHeight = it.height }.padding(horizontal = EDGE).semantics { heading() },
-                color = colors.onBackground, style = MaterialTheme.typography.headlineMedium,
-            )
-            content()
-        }
+        HorizontalDivider(Modifier.graphicsLayer { alpha = line }, color = colors.outlineVariant)
+        Column(Modifier.weight(1f).verticalScroll(scroll).windowInsetsPadding(BARS.only(WindowInsetsSides.Bottom)).padding(bottom = 16.dp)) { content() }
     }
 }

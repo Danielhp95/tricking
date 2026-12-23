@@ -2,6 +2,7 @@ package dev.dani.tricking
 
 import android.app.Activity
 import android.app.Instrumentation.ActivityResult
+import android.content.ClipboardManager
 import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.view.KeyEvent
@@ -16,6 +17,7 @@ import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.assertTouchHeightIsEqualTo
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
@@ -25,6 +27,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -113,11 +116,11 @@ class FlowTest {
 
     @Test fun followUpsLeadOnAndBackReturnsToThem() {
         openTwist()
-        rule.onNode(isHeading() and hasText("Follow-ups")).assertExists()
+        rule.onNodeWithText("Leads to").assertExists()
         for (next in app.catalogue.followUps(twist)) rule.onNode(hasText(next.name) and hasClickAction()).assertExists()
         tapLink("Butterfly Twist Round")
         onPage("Butterfly Twist Round")
-        rule.onNode(isHeading() and hasText("Prerequisites")).assertIsDisplayed()
+        rule.onNodeWithText("Needs").assertIsDisplayed()
         rule.onNode(hasText("Butterfly Twist") and hasClickAction()).assertIsDisplayed()
         back()
         rule.onNode(isHeading() and hasText("Butterfly Twist")).assertExists()
@@ -135,7 +138,7 @@ class FlowTest {
     private fun assertLinks(before: String, to: Trick, after: String = "") {
         type(borrower.name)
         tapResult(borrower.name)
-        val line = rule.onNodeWithText(before + to.name + after).performScrollTo().assertHeightIsAtLeast(48.dp)
+        val line = rule.onNodeWithText(before + to.name + after).performScrollTo().assertTouchHeightIsEqualTo(48.dp)
         val text = look(line)
         val link = text.text.spanStyles.single()
         assertEquals(to.name, text.text.substring(link.start, link.end))
@@ -155,12 +158,12 @@ class FlowTest {
 
     @Test fun aPageLeavesOutWhatTheTrickLacks() {
         openTwist()
-        rule.onNodeWithText("Follow-ups").assertExists()
+        rule.onNodeWithText("Leads to").assertExists()
         back()
         type("front full")
         tapResult("Front Full")
         onPage("Front Full")
-        rule.onNodeWithText("Follow-ups").assertDoesNotExist()
+        rule.onNodeWithText("Leads to").assertDoesNotExist()
         rule.onNode(hasText("")).assertDoesNotExist() // nor a gap where the description would be
     }
 
@@ -296,7 +299,7 @@ class FlowTest {
         assertEquals(draft.drop(1), fields())
         rule.onNodeWithText("Reset").performClick()
         assertEquals(draft, fields())
-        rule.onNodeWithText("Undo reset").performClick()
+        rule.onNodeWithText("Undo").performClick()
         assertEquals(draft.drop(1), fields())
         rule.onNodeWithText("Reset").performClick()
         back()
@@ -310,7 +313,7 @@ class FlowTest {
         val mine = fields()
         rule.onNodeWithText("Reset").performClick()
         field(1).performTextInput("x")
-        rule.onNodeWithText("Undo reset").performClick()
+        rule.onNodeWithText("Undo").performClick()
         assertEquals(mine, fields())
         rule.waitUntil(3_000) { stored["butterfly-twist"] == mine }
     }
@@ -371,16 +374,25 @@ class FlowTest {
         }
     }
 
-    @Test fun thePageSaysWhatTheSiteSaysAndLeadsThere() {
+    @Test fun thePageSaysWhatTheSiteSaysAndEndsWithTheWayThere() {
         openTwist()
-        val words = rule.onNodeWithText(twist.about).assertIsDisplayed().getUnclippedBoundsInRoot()
-        val link = rule.onNodeWithText("From Loopkicks").assertHeightIsAtLeast(48.dp).getUnclippedBoundsInRoot()
-        val next = rule.onNode(isHeading() and hasText("Prerequisites")).getUnclippedBoundsInRoot()
-        assertTrue("$words, $link, $next", words.bottom <= link.top && link.bottom <= next.top) // right below the words it is about
+        rule.onNodeWithText(twist.about).assertIsDisplayed()
+        val link = rule.onNodeWithText("From Loopkicks").performScrollTo().assertIsDisplayed().assertTouchHeightIsEqualTo(48.dp).getUnclippedBoundsInRoot()
+        val last = rule.onNode(hasText(app.catalogue.followUps(twist).last().name) and hasClickAction()).getUnclippedBoundsInRoot()
+        assertTrue("$last, $link", last.bottom <= link.top)
         assertEquals("https://www.loopkickstricking.com/tricks/butterfly-twist", linkOf("From Loopkicks"))
+        onPage("Butterfly Twist") // the name stays in the bar
     }
 
-    @Test fun everyPageShowsItsLinkToTheSiteAtOnce() {
+    @Test fun holdingTheLinkToTheSiteCopiesIt() {
+        openTwist()
+        rule.onNodeWithText("From Loopkicks").performScrollTo().performTouchInput { longClick() }
+        val copied = rule.runOnUiThread { rule.activity.getSystemService(ClipboardManager::class.java).primaryClip?.getItemAt(0)?.text }
+        assertEquals("https://www.loopkickstricking.com/tricks/butterfly-twist", copied)
+        onPage("Butterfly Twist") // and the site stays closed
+    }
+
+    @Test fun everyPageHasItsLinkToTheSite() {
         val tricks = app.catalogue.tricks
         val kinds = listOf(
             tricks.maxBy { it.about.length },
@@ -392,7 +404,7 @@ class FlowTest {
             type(trick.name)
             tapResult(trick.name)
             onPage(trick.name)
-            rule.onNodeWithText("From Loopkicks").assertIsDisplayed() // without scrolling
+            rule.onNodeWithText("From Loopkicks").performScrollTo().assertIsDisplayed()
             assertEquals("https://www.loopkickstricking.com/tricks/${trick.id}", linkOf("From Loopkicks"))
             back()
         }

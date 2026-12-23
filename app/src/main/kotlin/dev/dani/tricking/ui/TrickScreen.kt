@@ -1,12 +1,13 @@
 package dev.dani.tricking.ui
 
 import android.content.ActivityNotFoundException
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.widget.Toast
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -27,51 +28,49 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import dev.dani.tricking.Catalogue
+import dev.dani.tricking.R
 import dev.dani.tricking.Trick
 import dev.dani.tricking.Tutorial
 import kotlin.math.roundToInt
 
 @Composable
 fun TrickScreen(trick: Trick, catalogue: Catalogue, greenlights: List<String>, open: (String) -> Unit, inGraph: () -> Unit, edit: () -> Unit, back: () -> Unit) = Page(
-    trick.name, back, action = { WordTap("See in graph", tap = inGraph) },
+    trick.name, dotted(trick.category, trick.group), back, action = { IconTap(R.drawable.ic_graph, "See in graph", Modifier.padding(end = 6.dp), inGraph) },
 ) {
-    Quiet(dotted(trick.category, trick.group), Modifier.padding(horizontal = EDGE, vertical = 2.dp))
-    if (trick.aka.isNotEmpty()) Quiet("Also: " + trick.aka.joinToString(", "), Modifier.padding(horizontal = EDGE))
-
-    if (trick.clip != null) ClipWithRow(trick.clip, "${trick.name} clip", Modifier.padding(top = 14.dp))
-    else Quiet("Loopkicks has no working clip for this trick.", Modifier.padding(start = EDGE, end = EDGE, top = 20.dp))
-    if (trick.about.isNotEmpty()) Quiet(trick.about, Modifier.padding(start = EDGE, end = EDGE, top = 14.dp))
     val context = LocalContext.current
-    LinkLine("From ", "Loopkicks", "Open the site") { context.openLink("https://www.loopkickstricking.com/tricks/${trick.id}") }
-
-    TrickLinks("Prerequisites", trick.needs.map { it.name to it.id }, open)
+    val text = Modifier.padding(horizontal = EDGE)
+    if (trick.clip != null) ClipWithRow(trick.clip, "${trick.name} clip")
+    else Quiet("Loopkicks has no working clip for this trick.", text.padding(vertical = 8.dp))
+    if (trick.about.isNotEmpty()) Quiet(trick.about, text)
+    if (trick.aka.isNotEmpty()) Quiet("Also: " + trick.aka.joinToString(", "), text.padding(top = 3.dp))
+    LinksTo("Needs", trick.needs.map { it.name to it.id }, open)
     HeadingAnd("Greenlights", "Edit", edit)
     Greenlights(greenlights, catalogue.byId[trick.base], open)
     HeadingAnd("Tutorials", "Search YouTube") {
         context.openLink("https://www.youtube.com/results?search_query=" + Uri.encode("${trick.name} tricking tutorial"))
     }
     Tutorials(trick, catalogue.taught(trick), open) { context.openLink("https://www.youtube.com/watch?v=${it.id}") }
-    TrickLinks("Follow-ups", catalogue.followUps(trick).map { it.name to it.id }, open)
+    LinksTo("Leads to", catalogue.followUps(trick).map { it.name to it.id }, open)
+    val site = "https://www.loopkickstricking.com/tricks/${trick.id}"
+    LinkLine("From ", "Loopkicks", "Open the site", Modifier.padding(top = 8.dp), { context.copy(site) }) { context.openLink(site) }
 }
 
-/** A button to each of [tricks], given by name and id. Without any, the heading is not there either. */
+/** After a [word], links to [tricks], given by name and id. Without any, the word is not there either. */
 @Composable
-private fun TrickLinks(heading: String, tricks: List<Pair<String, String?>>, open: (String) -> Unit) {
+private fun LinksTo(word: String, tricks: List<Pair<String, String?>>, open: (String) -> Unit) {
     if (tricks.isEmpty()) return
-    Heading(heading, Modifier.padding(start = EDGE, end = EDGE, top = 22.dp, bottom = 8.dp))
-    FlowRow(Modifier.padding(horizontal = EDGE), Arrangement.spacedBy(8.dp), Arrangement.spacedBy(8.dp)) {
+    val around = 7.dp // to the sides of each, for the finger's mark
+    val low = Modifier.heightIn(min = 34.dp).wrapContentHeight().padding(horizontal = around)
+    FlowRow(Modifier.padding(start = EDGE - around, end = EDGE - around, top = 8.dp)) {
+        Quiet(word, low)
         for ((name, id) in tricks) {
-            val pill = Modifier.heightIn(min = 48.dp)
-            if (id == null) Quiet(name, pill.wrapContentHeight().padding(horizontal = 4.dp)) // the site has no page for it
+            if (id == null) Quiet(name, low) // the site has no page for it
             else Text(
-                name,
-                pill.clip(CORNERS).background(MaterialTheme.colorScheme.surface).border(1.dp, MaterialTheme.colorScheme.outline, CORNERS)
-                    .clickable(role = Role.Button) { open(id) }.wrapContentHeight().padding(horizontal = 16.dp, vertical = 8.dp),
-                color = MaterialTheme.colorScheme.onBackground, style = MaterialTheme.typography.titleMedium.copy(lineBreak = LineBreak.Heading),
+                name, Modifier.clip(CORNERS).clickable(role = Role.Button) { open(id) }.then(low),
+                color = MaterialTheme.colorScheme.secondary, fontWeight = FontWeight.Medium, style = MaterialTheme.typography.bodyMedium,
             )
         }
     }
@@ -82,15 +81,12 @@ private fun Greenlights(lines: List<String>, base: Trick?, open: (String) -> Uni
     val colors = MaterialTheme.colorScheme
     if (base != null) Text(
         linkIn("Like ", base.name, ", but:"),
-        Modifier.fillMaxWidth().clickable(role = Role.Button) { open(base.id) }.heightIn(min = 48.dp).wrapContentHeight(Alignment.Top).padding(horizontal = EDGE, vertical = 6.dp),
+        Modifier.fillMaxWidth().clickable(role = Role.Button) { open(base.id) }.heightIn(min = 34.dp).wrapContentHeight().padding(horizontal = EDGE, vertical = 3.dp),
         color = colors.onSurfaceVariant, style = MaterialTheme.typography.bodyLarge,
     )
     lines.forEachIndexed { i, line ->
-        Row(Modifier.padding(horizontal = EDGE, vertical = 6.dp)) {
-            Text(
-                "${i + 1}", Modifier.widthIn(min = 28.dp),
-                color = colors.primary, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodyLarge,
-            )
+        Row(Modifier.padding(horizontal = EDGE, vertical = 3.dp)) {
+            Text("${i + 1}", Modifier.widthIn(min = 22.dp), color = colors.onSurfaceVariant, style = MaterialTheme.typography.bodyLarge)
             Text(line, color = colors.onBackground, style = MaterialTheme.typography.bodyLarge)
         }
     }
@@ -118,6 +114,11 @@ private fun Tutorials(trick: Trick, taught: Trick?, open: (String) -> Unit, watc
         }
         Quiet("${video.seconds / 60}:%02d".format(video.seconds % 60))
     }
+}
+
+private fun Context.copy(link: String) {
+    getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("Link", link))
+    if (Build.VERSION.SDK_INT < 33) Toast.makeText(this, "Link copied", Toast.LENGTH_SHORT).show() // later ones show it themselves
 }
 
 private fun Context.openLink(link: String) = try {
