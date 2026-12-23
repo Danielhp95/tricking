@@ -77,7 +77,7 @@ fun GraphScreen(state: GraphState, catalogue: Catalogue, search: Search<Trick>, 
 }
 
 @Composable
-private fun Found(tricks: List<Trick>, query: String, list: LazyListState, pick: (Trick) -> Unit) = Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+private fun Found(tricks: List<Trick>, query: String, list: LazyListState, pick: (Trick) -> Unit) = Box(Modifier.fillMaxSize().keepsTouches().background(MaterialTheme.colorScheme.background)) {
     HideKeyboardOnScroll(list)
     if (tricks.isEmpty()) Quiet("No match for “${query.trim().take(40)}”", Modifier.padding(EDGE))
     else LazyColumn(Modifier.fillMaxSize(), list, PaddingValues(bottom = 24.dp)) { items(tricks, { it.id }) { TrickRow(it, it.category, pick) } }
@@ -92,7 +92,7 @@ private fun Picked(state: GraphState, catalogue: Catalogue, open: (Trick) -> Uni
     val way = remember(state.chosen, state.to) { state.way }
     Column(
         Modifier.padding(horizontal = EDGE - 4.dp, vertical = 12.dp).widthIn(max = 420.dp).fillMaxWidth()
-            .clip(CORNERS).background(colors.surface).border(1.dp, colors.outline, CORNERS),
+            .keepsTouches().clip(CORNERS).background(colors.surface).border(1.dp, colors.outline, CORNERS),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             val title = when {

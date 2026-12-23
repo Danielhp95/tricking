@@ -4,6 +4,8 @@ import android.content.pm.ActivityInfo
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
@@ -18,6 +20,7 @@ import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.pinch
+import androidx.compose.ui.unit.dp
 import dev.dani.tricking.ui.GraphData
 import dev.dani.tricking.ui.GraphState
 import org.junit.After
@@ -116,6 +119,25 @@ class GraphTest {
         assertPicked("Full Twist")
         rule.onNodeWithText("Graph").performClick() // the open tab: as at the start
         assertPicked("Nothing picked")
+    }
+
+    @Test fun whatLiesOverTheGraphKeepsItsTaps() {
+        openGraph()
+        find("b twist", "Butterfly Twist")
+        assertPicked("Butterfly Twist")
+        for (text in listOf("Butterfly Twist", "1 prerequisite · 13 follow-ups")) {
+            rule.onNodeWithText(text).performTouchInput { click() }
+            rule.waitForIdle()
+            assertPicked("Butterfly Twist")
+        }
+        val field = rule.onNodeWithContentDescription("Find a trick")
+        field.performTouchInput { click(Offset(-20.dp.toPx(), centerY)) } // the magnifier
+        field.assertIsFocused()
+        assertPicked("Butterfly Twist")
+        field.performTextReplacement("zzzz")
+        rule.onNodeWithText("No match for “zzzz”").performTouchInput { click(center + Offset(0f, 200.dp.toPx())) }
+        rule.onNodeWithText("No match for “zzzz”").assertIsDisplayed()
+        assertPicked("Butterfly Twist")
     }
 
     @Test fun twoFingersZoomAndOneMoves() {
