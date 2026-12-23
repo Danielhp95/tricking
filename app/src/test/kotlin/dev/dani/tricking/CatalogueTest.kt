@@ -54,6 +54,10 @@ class CatalogueTest {
         assertEquals(listOf("360-dive-roll", "720-dive-roll", "front-full"), shipped.tricks.filter { it.about.isBlank() }.map { it.id }.sorted())
     }
 
+    @Test fun `every clip in the glossary names the trick it shows`() {
+        for (term in shipped.glossary.flatMap { it.terms }) assertEquals(term.term, term.clip != null, shipped.byId[term.trick] != null)
+    }
+
     @Test fun `a trick comes after its prerequisites in the same group`() {
         val place = shipped.tricks.withIndex().associate { (i, t) -> t.id to i }
         for (t in shipped.tricks) for (need in t.needs.mapNotNull { shipped.byId[it.id] }) {

@@ -25,12 +25,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import dev.dani.tricking.Catalogue
 import dev.dani.tricking.Trick
@@ -54,7 +51,7 @@ fun TrickScreen(trick: Trick, catalogue: Catalogue, greenlights: List<String>, o
     }
     Tutorials(trick, catalogue.taught(trick)) { context.openLink("https://www.youtube.com/watch?v=${it.id}") }
     TrickLinks("Follow-ups", catalogue.followUps(trick).map { it.name to it.id }, open)
-    Credit { context.openLink("https://www.loopkickstricking.com/tricks/${trick.id}") }
+    LinkLine("From ", "Loopkicks’ Tricktionary", "Open the site", Modifier.padding(top = 12.dp)) { context.openLink("https://www.loopkickstricking.com/tricks/${trick.id}") }
 }
 
 /** A button to each of [tricks], given by name and id. Without any, the heading is not there either. */
@@ -74,14 +71,6 @@ private fun TrickLinks(heading: String, tricks: List<Pair<String, String?>>, ope
             )
         }
     }
-}
-
-/** A line of text with [link] in it, coloured to show that it can be tapped. */
-@Composable
-private fun linkIn(before: String, link: String, after: String = "") = buildAnnotatedString {
-    append(before)
-    withStyle(SpanStyle(color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Medium)) { append(link) }
-    append(after)
 }
 
 @Composable
@@ -125,14 +114,6 @@ private fun Tutorials(trick: Trick, taught: Trick?, watch: (Tutorial) -> Unit) {
         Quiet("${video.seconds / 60}:%02d".format(video.seconds % 60))
     }
 }
-
-@Composable
-private fun Credit(open: () -> Unit) = Text(
-    linkIn("From ", "Loopkicks’ Tricktionary"),
-    Modifier.padding(top = 12.dp).fillMaxWidth().clickable(onClickLabel = "Open the site", role = Role.Button, onClick = open)
-        .heightIn(min = 48.dp).wrapContentHeight().padding(horizontal = EDGE),
-    color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium,
-)
 
 private fun Context.openLink(link: String) = try {
     startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(link)))

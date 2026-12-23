@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
@@ -62,10 +63,13 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import dev.dani.tricking.R
 import kotlinx.coroutines.launch
@@ -175,6 +179,22 @@ fun WordTap(text: String, modifier: Modifier = Modifier, tap: () -> Unit) = Box(
     modifier.heightIn(min = 48.dp).clickable(role = Role.Button, onClick = tap).padding(horizontal = EDGE),
     Alignment.CenterStart,
 ) { Text(text, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge) }
+
+/** A line of text with [link] in it, coloured to show that it can be tapped. */
+@Composable
+fun linkIn(before: String, link: String, after: String = "") = buildAnnotatedString {
+    append(before)
+    withStyle(SpanStyle(color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Medium)) { append(link) }
+    append(after)
+}
+
+/** A quiet line that says where something is from, and leads there. */
+@Composable
+fun LinkLine(before: String, link: String, does: String, modifier: Modifier = Modifier, open: () -> Unit) = Text(
+    linkIn(before, link),
+    modifier.fillMaxWidth().clickable(onClickLabel = does, role = Role.Button, onClick = open).heightIn(min = 48.dp).wrapContentHeight().padding(horizontal = EDGE),
+    color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium,
+)
 
 /** The heading of a part of a page, with what can be done about it at the other end of the line. */
 @Composable

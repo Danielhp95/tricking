@@ -20,9 +20,9 @@ swing-900-sidekick = ["Swing 900"]  # the page names the trick itself
 "Gainer" = "Gainer Flash"
 "Wrap Full Shuriken Cutter" = "Wrap Full Shuriken Hyperhook"
 
-# Clips the glossary uses that belong to no trick.
-[glossary_clips]
-stance-complete = "learnmore-stances/leftCorkscrewComplete.mp4"
-stance-hyper = "learnmore-stances/leftCorkscrewHyper.mp4"
-stance-mega = "learnmore-stances/leftCorkscrewMega.mp4"
-stance-semi = "learnmore-stances/leftCorkscrewSemi.mp4"
+# Clips from the site's page about stances, and the trick in each.
+[stance_clips]
+stance-complete = { file = "learnmore-stances/leftCorkscrewComplete.mp4", trick = "corkscrew" }
+stance-hyper = { file = "learnmore-stances/leftCorkscrewHyper.mp4", trick = "corkscrew-hyper" }
+stance-mega = { file = "learnmore-stances/leftCorkscrewMega.mp4", trick = "corkscrew" }
+stance-semi = { file = "learnmore-stances/leftCorkscrewSemi.mp4", trick = "corkscrew" }

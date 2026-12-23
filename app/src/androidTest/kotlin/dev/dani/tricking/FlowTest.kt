@@ -245,8 +245,8 @@ class FlowTest {
     }
 
     @Test fun aTrickWithoutAClipSaysSo() {
-        type("corkscrew hyper")
-        tapResult("Corkscrew Hyper")
+        type("front full")
+        tapResult("Front Full")
         rule.onNodeWithText("Loopkicks has no working clip for this trick.").assertIsDisplayed()
     }
 
@@ -277,6 +277,19 @@ class FlowTest {
         rule.onNodeWithContentDescription("Search terms").performImeAction() // the keyboard covers the tabs
         rule.onNodeWithText("Tricks").performClick()
         rule.onNodeWithText("Pop Tornado").assertIsDisplayed()
+    }
+
+    @Test fun aGlossaryClipLeadsToItsTrickAndBackReturnsToIt() {
+        rule.onNodeWithText("Glossary").performClick()
+        rule.onNodeWithContentDescription("Search terms").performTextInput("vertical kick")
+        rule.onNodeWithText("From Cheat 900").assertDoesNotExist() // only with its clip
+        rule.onAllNodes(hasText("Vertical kick") and hasClickAction() and !hasSetTextAction())[0].performClick()
+        waitForClip("Vertical kick clip", "Playing")
+        rule.onNodeWithText("From Cheat 900").assertHeightIsAtLeast(48.dp).performClick()
+        onPage("Cheat 900")
+        back()
+        waitForClip("Vertical kick clip", "Playing")
+        rule.onNodeWithText("From Cheat 900").assertIsDisplayed()
     }
 
     /** The link a tap on [row] opens. */
