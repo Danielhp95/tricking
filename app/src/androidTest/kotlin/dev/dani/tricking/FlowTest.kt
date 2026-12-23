@@ -33,6 +33,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToIndex
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
@@ -426,13 +427,26 @@ class FlowTest {
 
     @Test fun aGlossaryClipOpensInSightFromTheBottomOfTheList() {
         rule.onNodeWithText("Glossary").performClick()
+        assertLowestClipOpensInSight()
+    }
+
+    @Test fun aGlossaryClipFitsItsListOnItsSide() {
+        rule.onNodeWithText("Glossary").performClick()
+        turn()
+        rule.onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.ScrollToIndex)).performScrollToNode(hasText("Cheat"))
+        assertLowestClipOpensInSight()
+    }
+
+    private fun assertLowestClipOpensInSight() {
         val rows = rule.onAllNodes(SemanticsMatcher("shows a clip") { it.config.getOrNull(SemanticsActions.OnClick)?.label == "Show clip" })
         val lowest = rows.fetchSemanticsNodes().indexOfLast { it.hidden() == 0 }
         val term = rows[lowest].fetchSemanticsNode().config[SemanticsProperties.Text].first().text
         rows[lowest].performClick()
         waitForClip("$term clip", "Playing")
-        rule.onNodeWithContentDescription("$term clip").assertInSight()
+        val clip = rule.onNodeWithContentDescription("$term clip")
+        clip.assertInSight()
         rule.onNode(hasText("From ", substring = true)).assertInSight()
+        assertTrue("below the heading", clip.fetchSemanticsNode().boundsInRoot.top >= rule.onAllNodes(isHeading())[0].fetchSemanticsNode().boundsInRoot.bottom)
     }
 
     /** The link a tap on [row] opens. */

@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
@@ -25,6 +26,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import dev.dani.tricking.Catalogue
@@ -82,7 +84,9 @@ private fun TermRow(term: Term, trick: Trick?, watched: Boolean, open: (Trick) -
             )
         }
         if (watched && term.clip != null) Column(Modifier.bringIntoViewRequester(clip)) {
-            Clip(term.clip, "${term.term} clip", Modifier.padding(horizontal = EDGE).clip(CORNERS))
+            // On its side, no taller than the room between the heading over the list and the clip's link.
+            val tallest = (LocalWindowInfo.current.containerDpSize.height - 260.dp).coerceAtLeast(90.dp)
+            Clip(term.clip, "${term.term} clip", Modifier.padding(horizontal = EDGE).widthIn(max = tallest * term.clip.w / term.clip.h).clip(CORNERS))
             if (trick != null) LinkLine("From ", trick.name, "Open the trick") { open(trick) }
         }
     }
