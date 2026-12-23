@@ -79,8 +79,8 @@ fun GraphScreen(state: GraphState, catalogue: Catalogue, search: Search<Trick>, 
 @Composable
 private fun Found(tricks: List<Trick>, query: String, list: LazyListState, pick: (Trick) -> Unit) = Box(Modifier.fillMaxSize().keepsTouches().background(MaterialTheme.colorScheme.background)) {
     HideKeyboardOnScroll(list)
-    if (tricks.isEmpty()) Quiet("No match for “${query.trim().take(40)}”", Modifier.padding(EDGE))
-    else LazyColumn(Modifier.fillMaxSize(), list, PaddingValues(bottom = 24.dp)) { items(tricks, { it.id }) { TrickRow(it, it.category, pick) } }
+    if (tricks.isEmpty()) Quiet("No match for ${quoted(query)}", Modifier.padding(EDGE))
+    else LazyColumn(Modifier.fillMaxSize(), list, PaddingValues(bottom = 24.dp)) { items(tricks, { it.id }) { TrickRow(it, pick) } }
 }
 
 /** The picked trick and what can be done with it, or the way from it to another. */
