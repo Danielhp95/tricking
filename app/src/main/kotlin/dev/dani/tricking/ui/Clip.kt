@@ -15,6 +15,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -152,12 +153,14 @@ private fun FullScreen(player: ClipPlayer, label: String) {
     val view = LocalView.current
     val size = LocalWindowInfo.current.containerSize
     val before = remember { size }
+    val bars = remember { WindowCompat.getInsetsController(activity.window, view) }
     var leaving by remember { mutableStateOf(false) }
     BackHandler { leaving = true }
-    if (!leaving) DisposableEffect(Unit) {
-        val bars = WindowCompat.getInsetsController(activity.window, view)
-        bars.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+    if (!leaving) LaunchedEffect(player.still) { // a swipe from the top brings the bars, and the next tap takes them away again
         bars.hide(WindowInsetsCompat.Type.systemBars())
+    }
+    if (!leaving) DisposableEffect(Unit) {
+        bars.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_DEFAULT // so that the first swipe back goes back
         if (player.clip.w > player.clip.h) activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
         view.keepScreenOn = true
         onDispose {
@@ -180,7 +183,10 @@ private fun FullScreen(player: ClipPlayer, label: String) {
     }
     WhiteOnBlack {
         Box(Modifier.fillMaxSize().background(Color.Black)) {
-            Box(Modifier.fillMaxSize().tapToPause(player, label), Alignment.Center) { Picture(player, Modifier.aspectRatio(player.clip.shape)) }
+            // A swipe is no tap, wherever it ends.
+            Box(Modifier.fillMaxSize().tapToPause(player, label).pointerInput(Unit) { detectDragGestures { _, _ -> } }, Alignment.Center) {
+                Picture(player, Modifier.aspectRatio(player.clip.shape))
+            }
             AnimatedVisibility(row, Modifier.align(Alignment.BottomCenter), fadeIn(), fadeOut()) {
                 Box(Modifier.background(Brush.verticalGradient(listOf(Color.Transparent, Color(0xB3000000)))).windowInsetsPadding(BARS)) {
                     PlayerRow(player, "Leave full screen", R.drawable.ic_full_leave) { leaving = true }

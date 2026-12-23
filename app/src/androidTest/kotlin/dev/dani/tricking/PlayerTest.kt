@@ -8,6 +8,7 @@ import android.content.res.loader.ResourcesLoader
 import android.content.res.loader.ResourcesProvider
 import android.graphics.Bitmap
 import android.graphics.Color
+import android.os.ParcelFileDescriptor
 import android.view.TextureView
 import android.view.View
 import android.view.ViewGroup
@@ -16,6 +17,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.TouchInjectionScope
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasClickAction
@@ -32,6 +34,9 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeDown
+import androidx.compose.ui.test.swipeRight
+import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.children
 import androidx.lifecycle.Lifecycle
@@ -40,6 +45,7 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
+import org.junit.Assume.assumeTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -229,14 +235,46 @@ class PlayerTest {
         rule.onNodeWithContentDescription("Search tricks").assertIsDisplayed()
     }
 
+    @Test fun oneSwipeBackLeavesFullScreenAndKeepsTheFrame() {
+        assumeTrue("the phone goes back by swiping", shell("settings get secure navigation_mode").trim() == "2")
+        shell("settings put secure immersive_mode_confirmations confirmed") // Android's own word about full screen has been read
+        openTwist()
+        pause()
+        goTo(77)
+        tap("Full screen")
+        isLandscape(true)
+        rule.waitUntil(5_000) { !bars() }
+        val (w, h) = rule.runOnUiThread { rule.activity.window.decorView.run { width to height } }
+        shell("input swipe 2 ${h / 2} ${w / 3} ${h / 2} 150")
+        isLandscape(false)
+        sees(77)
+        waitFor("Paused")
+    }
+
+    @Test fun aSwipeInFullScreenIsNoTap() {
+        openTwist()
+        pause()
+        goTo(77)
+        tap("Full screen")
+        isLandscape(true)
+        for (swipe in listOf<TouchInjectionScope.() -> Unit>({ swipeRight() }, { swipeDown() }))
+            rule.onNodeWithContentDescription(twist).performTouchInput(swipe)
+        waitFor("Paused")
+        sees(77)
+        rule.onNodeWithContentDescription(twist).performClick()
+        waitFor("Playing")
+    }
+
     @Test fun fullScreenHidesTheBarsAndKeepsTheScreenOn() {
-        fun bars() = WindowInsetsCompat.toWindowInsetsCompat(rule.activity.window.decorView.rootWindowInsets)
-            .run { isVisible(WindowInsetsCompat.Type.statusBars()) || isVisible(WindowInsetsCompat.Type.navigationBars()) }
         fun View.staysOn(): Boolean = keepScreenOn || (this as? ViewGroup)?.children.orEmpty().any { it.staysOn() }
         openTwist()
         assertTrue(bars() && !rule.activity.window.decorView.staysOn())
         tap("Full screen")
         rule.waitUntil(5_000) { !bars() && rule.activity.window.decorView.staysOn() }
+        rule.runOnUiThread { WindowCompat.getInsetsController(rule.activity.window, rule.activity.window.decorView).show(WindowInsetsCompat.Type.systemBars()) }
+        rule.waitUntil(5_000) { bars() } // as a swipe from the top does
+        tap(twist)
+        rule.waitUntil(5_000) { !bars() }
         tap("Leave full screen")
         rule.waitUntil(5_000) { bars() && !rule.activity.window.decorView.staysOn() }
     }
@@ -360,6 +398,10 @@ class PlayerTest {
         shows(n)
     }
 
+    private fun shell(command: String) =
+        ParcelFileDescriptor.AutoCloseInputStream(device.uiAutomation.executeShellCommand(command)).use { it.readBytes().decodeToString() }
+    private fun bars() = WindowInsetsCompat.toWindowInsetsCompat(rule.activity.window.decorView.rootWindowInsets)
+        .run { isVisible(WindowInsetsCompat.Type.statusBars()) || isVisible(WindowInsetsCompat.Type.navigationBars()) }
     private fun leaveAndReturn() {
         rule.activityRule.scenario.moveToState(Lifecycle.State.CREATED)
         Thread.sleep(300)
