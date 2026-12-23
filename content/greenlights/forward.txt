@@ -3,9 +3,9 @@
 360-cartwheel-twist
 - Jog in, jump up before you turn
 - Turn the full 360 before reaching down
-- Spot the floor, plant one strong hand
+- Spot the floor, plant one hand, then the other
 - Kick the legs over as you push off
-- Wrap the arms in, twist off the hand
+- Twist off the second hand, wrap the arms in
 - Spot the floor again, land on your toes
 
 dive-roll
@@ -51,9 +51,9 @@ front-x-out < front-tuck
 
 front-axe < front-tuck
 - Open early, one leg straight
+- Land on the other foot, kicking leg high
 - Chop that heel down ahead of you
-- Keep the other knee tucked
-- Land on the kicking foot, step out
+- Step out onto it, chest up
 
 superman-front < front-tuck
 - Punch long and tall, chest up
@@ -102,13 +102,13 @@ webster
 - Whip the back leg up as you jump
 - Lift the chest as the takeoff leg straightens
 - Stretch tall, then tuck
-- Reach the swing leg down, step out
+- Open, land both feet, knees soft
 
 webster-axe < webster
-- Kick the swing leg faster, over the top
-- Keep it straight as you come round
-- Chop the heel down ahead of you
-- Land on it, hips over the foot
+- Open early, keep the takeoff leg straight
+- Land on the swing leg, other heel high
+- Chop that heel down ahead of you
+- Step out onto it, chest up
 
 webster-x-out < webster
 - Set higher: the split needs time

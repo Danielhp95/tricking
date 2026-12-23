@@ -178,7 +178,7 @@ backside-1260-wackknife < backside-1260
 - Hips and chest square to the target
 - Swing the inside leg across, outside to in
 - Switch from the hips, outside leg kicks out
-- Land on the inside leg
+- Land outside foot first, inside foot right after
 
 pop-1260 < pop-900
 - Set taller: height buys the extra spin
@@ -214,4 +214,4 @@ backside-1620 < backside-1260
 - Turn all your speed into height
 - Wrap the instant you leave the floor
 - Stay rigid: any bend kills the spin
-- Kick on the last spot, not before
+- One more full spin, kick on the last spot
