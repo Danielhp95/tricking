@@ -32,7 +32,8 @@ should read at a glance.
   tricks are from each other, and where a trick is. Above all it reads clearly,
   with as few lines, dots and names over each other as possible.
 - Minimal interface, short text, Caracole's colours and shapes.
-- Everything works offline from the first launch, except opening a tutorial.
+- Everything works offline from the first launch, except the links to YouTube and
+  to Loopkicks.
 
 ## Non-goals
 
@@ -93,8 +94,8 @@ The plain trick ranks above its variations.
 
 **Trick page.** Name, category and sub-group, clip (looping, silent), the site's
 description, prerequisites as links, greenlights with an edit button, tutorials,
-and last the follow-ups: the tricks that need this one. A line at the end credits
-Loopkicks and opens the trick's page there.
+and last the follow-ups: the tricks that need this one. A line right below the
+description credits Loopkicks and opens the trick's page there.
 
 **Clip.** A tap on the picture pauses it. A slim row under it has play, a line to
 drag along, one frame back, one frame forward, and full screen, which keeps the
