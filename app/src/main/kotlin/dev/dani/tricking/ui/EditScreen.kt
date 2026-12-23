@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldState
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -157,7 +156,7 @@ fun EditScreen(trick: Trick, base: Trick?, now: List<String>, save: (List<String
     }) {
         Quiet(
             if (base == null) "Greenlights" else "Greenlights on top of ${base.name}’s",
-            Modifier.padding(start = EDGE, end = EDGE, top = 2.dp, bottom = 12.dp),
+            Modifier.padding(start = EDGE, end = EDGE, top = 2.dp, bottom = 4.dp),
         )
         for (line in lines.all) key(line.key) { LineRow(line, lines) }
         WordTap("Add") { lines.next(null) }
@@ -175,7 +174,7 @@ private fun LineRow(line: Line, lines: Lines) {
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Box(
-                Modifier.size(52.dp).pointerInput(line) {
+                Modifier.size(52.dp, 48.dp).pointerInput(line) {
                     detectDragGestures(onDragEnd = lines::drop, onDragCancel = lines::drop) { change, by ->
                         change.consume()
                         if (lines.drag(line, by.y)) haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
@@ -191,7 +190,7 @@ private fun LineRow(line: Line, lines: Lines) {
             ) { Icon(painterResource(R.drawable.ic_drag), null, tint = colors.onSurfaceVariant) }
             BasicTextField( // with a state of its own, because then the cursor stays above the keyboard
                 line.field,
-                Modifier.weight(1f).focusRequester(line.focus).padding(vertical = 14.dp).semantics { contentDescription = "Greenlight" },
+                Modifier.weight(1f).focusRequester(line.focus).padding(vertical = 12.dp).semantics { contentDescription = "Greenlight" },
                 textStyle = MaterialTheme.typography.bodyLarge.copy(color = colors.onBackground, lineBreak = LineBreak.Simple), // words stay put while typing
                 cursorBrush = SolidColor(colors.primary),
                 keyboardOptions = KeyboardOptions(KeyboardCapitalization.Sentences, imeAction = ImeAction.Next),
@@ -199,6 +198,5 @@ private fun LineRow(line: Line, lines: Lines) {
             )
             IconTap(R.drawable.ic_close, "Remove “${line.text}”", Modifier.padding(end = 6.dp)) { lines.remove(line) }
         }
-        HorizontalDivider(Modifier.padding(horizontal = EDGE), color = colors.outlineVariant)
     }
 }
