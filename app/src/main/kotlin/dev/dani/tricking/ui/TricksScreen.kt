@@ -60,7 +60,7 @@ fun TricksScreen(catalogue: Catalogue, search: Search<Trick>, list: LazyListStat
         } else LazyColumn(Modifier.fillMaxSize(), list, PaddingValues(bottom = 24.dp)) {
             if (searching) items(found, { it.id }) { TrickRow(it, it.category.takeIf { category == null }, open) }
             else for ((group, tricks) in found.groupBy { it.category to it.group }) {
-                stickyHeader(group.toString()) { StickyHeading(if (category == null) "${group.first} · ${group.second}" else group.second) }
+                stickyHeader(group.toString()) { StickyHeading(if (category == null) dotted(group.first, group.second) else group.second) }
                 items(tricks, { it.id }) { TrickRow(it, null, open) }
             }
         }

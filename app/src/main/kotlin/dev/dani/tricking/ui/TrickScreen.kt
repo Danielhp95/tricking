@@ -39,7 +39,7 @@ import kotlin.math.roundToInt
 fun TrickScreen(trick: Trick, catalogue: Catalogue, greenlights: List<String>, open: (String) -> Unit, inGraph: () -> Unit, edit: () -> Unit, back: () -> Unit) = Page(
     trick.name, back, action = { WordTap("See in graph", tap = inGraph) },
 ) {
-    Quiet("${trick.category} · ${trick.group}", Modifier.padding(horizontal = EDGE, vertical = 2.dp))
+    Quiet(dotted(trick.category, trick.group), Modifier.padding(horizontal = EDGE, vertical = 2.dp))
     if (trick.aka.isNotEmpty()) Quiet("Also: " + trick.aka.joinToString(", "), Modifier.padding(horizontal = EDGE))
 
     if (trick.clip != null) Clip(trick.clip, "${trick.name} clip", Modifier.padding(top = 14.dp))
@@ -108,7 +108,7 @@ private fun Tutorials(trick: Trick, taught: Trick?, open: (String) -> Unit, watc
     ) {
         Column(Modifier.weight(1f)) {
             Text(
-                video.channel + video.language?.let { " · $it" }.orEmpty(),
+                video.language?.let { dotted(video.channel, it) } ?: video.channel,
                 color = MaterialTheme.colorScheme.onBackground, style = MaterialTheme.typography.bodyLarge, maxLines = lines, overflow = TextOverflow.Ellipsis,
             )
             Text(

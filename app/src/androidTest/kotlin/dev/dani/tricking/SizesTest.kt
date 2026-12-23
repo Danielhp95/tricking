@@ -71,6 +71,14 @@ class SizesTest {
         assertEquals(List(2) { lines.size.width }, List(lines.lineCount) { lines.getLineRight(it).roundToInt() })
     }
 
+    @Test fun noLineStartsWithADot() {
+        val trick = catalogue.byId.getValue("corkscrew")
+        show(2f, smallPhone) { TrickScreen(trick, catalogue, emptyList(), {}, {}, {}, {}) }
+        val lines = layout(rule.onNodeWithText(trick.category, substring = true))
+        assertEquals("on more than one line", true, lines.lineCount > 1)
+        assertEquals(emptyList<Int>(), (0 until lines.lineCount).filter { lines.layoutInput.text[lines.getLineStart(it)] == '·' })
+    }
+
     private fun layout(text: SemanticsNodeInteraction) =
         mutableListOf<TextLayoutResult>().also { found -> text.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(found) } }.single()
 

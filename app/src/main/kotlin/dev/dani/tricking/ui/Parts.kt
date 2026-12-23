@@ -194,6 +194,9 @@ fun StickyHeading(text: String) = Text(
 fun Quiet(text: String, modifier: Modifier = Modifier) =
     Text(text, modifier, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
 
+/** Two things with a dot between them. Where the line breaks, the dot stays on the first. */
+fun dotted(first: String, second: String) = "$first\u00A0· $second"
+
 /** A word to tap, such as Edit, with room around it for a finger. */
 @Composable
 fun WordTap(text: String, modifier: Modifier = Modifier, align: TextAlign = TextAlign.Start, tap: () -> Unit) = Box(
