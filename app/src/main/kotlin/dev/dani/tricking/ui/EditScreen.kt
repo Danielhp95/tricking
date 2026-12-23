@@ -87,7 +87,7 @@ private class Lines(texts: List<String>) {
     }
 
     fun remove(line: Line) {
-        removed = if (line.text.isBlank()) null else IndexedValue(all.indexOf(line), line)
+        if (line.text.isNotBlank()) removed = IndexedValue(all.indexOf(line), line)
         all.remove(line)
     }
 

@@ -274,6 +274,8 @@ class FlowTest {
         editTwist()
         rule.onNodeWithContentDescription("Remove “${twist.greenlights[1]}”").performClick()
         field(0).performTextReplacement("Mine") // what is typed since then stays
+        rule.onNodeWithText("Add").performScrollTo().performClick()
+        rule.onNodeWithContentDescription("Remove “”").performClick() // nothing to bring back there
         rule.onNodeWithText("Undo").performClick()
         assertEquals(listOf("Mine") + twist.greenlights.drop(1), fields())
         rule.onNodeWithText("Undo").assertDoesNotExist()
