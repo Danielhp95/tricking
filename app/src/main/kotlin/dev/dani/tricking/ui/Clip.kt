@@ -42,6 +42,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -57,6 +58,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.LocalWindowInfo
@@ -101,7 +103,10 @@ fun Clip(clip: ClipInfo, label: String, modifier: Modifier = Modifier) = key(cli
 fun ClipWithRow(clip: ClipInfo, label: String, modifier: Modifier = Modifier) = key(clip.id) {
     val player = ClipPlayer.of(clip)
     if (player.full) OverPage { FullScreen(player, label) }
-    if (!covered) Column(modifier.asWideAsFits(clip)) { // the picture can only be in one place, and changes it within one frame
+    var height by remember { mutableIntStateOf(0) }
+    // The picture can only be in one place, and changes it within one frame. The page keeps its room, or it would scroll up.
+    if (covered) Spacer(Modifier.height(with(LocalDensity.current) { height.toDp() }))
+    else Column(Modifier.onSizeChanged { height = it.height }.then(modifier).asWideAsFits(clip)) {
         Picture(player, Modifier.aspectRatio(clip.shape).tapToPause(player, label))
         if (player.state != "Failed") PlayerRow(player, "Full screen", R.drawable.ic_full) { player.full = true }
     }

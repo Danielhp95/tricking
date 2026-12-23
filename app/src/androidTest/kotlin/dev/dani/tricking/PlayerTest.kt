@@ -257,6 +257,7 @@ class PlayerTest {
         tap("Full screen")
         isLandscape(true)
         rule.waitUntil(5_000) { !bars() }
+        Thread.sleep(700) // Android needs a moment after the turn until it sees swipes from the new edges
         val (w, h) = rule.runOnUiThread { rule.activity.window.decorView.run { width to height } }
         shell("input swipe 2 ${h / 2} ${w / 3} ${h / 2} 150")
         isLandscape(false)
