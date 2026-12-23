@@ -120,8 +120,8 @@ has made a tutorial for it. The links need a connection; the app itself still
 asks for no internet permission, because YouTube opens them.
 
 **Links in a line.** Where a line of text leads to another trick ("Like X, but:",
-"For X"), the name is in the accent colour and underlined. The colour alone is as
-light as the words beside it.
+"For X"), the name is set apart by its colour alone: an orange more vivid than that of
+the buttons, because grey words stand right beside it.
 
 **Graph.** The second tab. Every trick is a dot, bigger the more tricks build on
 it, and a line runs from each trick to those that need it, thick where it starts

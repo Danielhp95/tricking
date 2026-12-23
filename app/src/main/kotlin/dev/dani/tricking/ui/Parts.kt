@@ -7,6 +7,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -57,9 +58,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalFocusManager
@@ -76,7 +80,6 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
@@ -122,8 +125,10 @@ fun Tabs(here: String, start: suspend () -> Unit, open: (String) -> Unit, screen
 fun SearchField(query: String, hint: String, back: (() -> Unit)? = null, change: (String) -> Unit) {
     val focus = LocalFocusManager.current
     val colors = MaterialTheme.colorScheme
+    val field = remember { FocusRequester() }
     Row(
         Modifier.padding(horizontal = EDGE - 4.dp, vertical = 8.dp).fillMaxWidth()
+            .pointerInput(field) { detectTapGestures { field.requestFocus() } } // beside the text, such as on the magnifier
             .background(colors.surface, CORNERS).border(1.dp, colors.outline, CORNERS).heightIn(min = 48.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -131,7 +136,7 @@ fun SearchField(query: String, hint: String, back: (() -> Unit)? = null, change:
         else Icon(painterResource(R.drawable.ic_search), null, Modifier.padding(start = 14.dp, end = 10.dp), tint = colors.onSurfaceVariant)
         BasicTextField(
             query, change,
-            Modifier.weight(1f).padding(vertical = 12.dp).semantics { contentDescription = hint },
+            Modifier.weight(1f).focusRequester(field).padding(vertical = 12.dp).semantics { contentDescription = hint },
             singleLine = true,
             textStyle = MaterialTheme.typography.bodyLarge.copy(color = colors.onBackground),
             cursorBrush = SolidColor(colors.primary),
@@ -148,6 +153,9 @@ fun SearchField(query: String, hint: String, back: (() -> Unit)? = null, change:
         if (query.isNotEmpty()) IconTap(R.drawable.ic_close, "Clear") { change("") }
     }
 }
+
+/** Touches stay here and don't go through to what lies behind. */
+fun Modifier.keepsTouches() = pointerInput(Unit) {}
 
 /** Back does [undo], once it has put the keyboard away. */
 @OptIn(ExperimentalLayoutApi::class)
@@ -191,11 +199,11 @@ fun WordTap(text: String, modifier: Modifier = Modifier, tap: () -> Unit) = Box(
     Alignment.CenterStart,
 ) { Text(text, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge) }
 
-/** A line of text with [link] in it, coloured to show that it can be tapped, and underlined because the words around it are as light. */
+/** A line of text with [link] in it, coloured to show that it can be tapped. */
 @Composable
 fun linkIn(before: String, link: String, after: String = "") = buildAnnotatedString {
     append(before)
-    withStyle(SpanStyle(color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Medium, textDecoration = TextDecoration.Underline)) { append(link) }
+    withStyle(SpanStyle(color = MaterialTheme.colorScheme.secondary, fontWeight = FontWeight.Medium)) { append(link) }
     append(after)
 }
 

@@ -4,6 +4,7 @@ import android.app.Activity
 import android.app.Instrumentation.ActivityResult
 import android.content.Intent
 import android.view.KeyEvent
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
@@ -33,7 +34,6 @@ import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.text.TextLayoutResult
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.Lifecycle
@@ -41,7 +41,6 @@ import androidx.test.platform.app.InstrumentationRegistry
 import java.io.File
 import org.junit.After
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -124,17 +123,18 @@ class FlowTest {
         tapResult(borrower.name)
         val line = rule.onNodeWithText(before + to.name + after).performScrollTo().assertHeightIsAtLeast(48.dp)
         val text = look(line)
-        val link = look(rule.onNodeWithText("Edit")).style.color // as all words that can be tapped
-        assertEquals(
-            listOf(Triple(to.name, link, TextDecoration.Underline)),
-            text.text.spanStyles.map { Triple(text.text.substring(it.start, it.end), it.item.color, it.item.textDecoration) },
-        )
-        assertNotEquals("the words around it", link, text.style.color)
+        val link = text.text.spanStyles.single()
+        assertEquals(to.name, text.text.substring(link.start, link.end))
+        assertEquals("set apart by its colour alone", null, link.item.textDecoration)
+        val button = look(rule.onNodeWithText("Edit")).style.color
+        assertTrue("more colourful than a button", colourful(link.item.color) > colourful(button) + .15f)
         line.performClick()
         onPage(to.name)
         back()
         line.assertIsDisplayed()
     }
+
+    private fun colourful(color: Color) = color.run { maxOf(red, green, blue) - minOf(red, green, blue) }
 
     private fun look(text: SemanticsNodeInteraction) =
         mutableListOf<TextLayoutResult>().also { found -> text.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(found) } }.single().layoutInput

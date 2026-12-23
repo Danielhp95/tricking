@@ -106,6 +106,7 @@ private suspend fun PointerInputScope.gestures(state: GraphState, scope: Corouti
     var tappedOn = 0L
     awaitEachGesture {
         val down = awaitFirstDown()
+        val stops = state.running
         scope.launch { state.stop() }
         val again = down.uptimeMillis - tappedOn < viewConfiguration.doubleTapTimeoutMillis && (down.position - tappedAt).getDistance() < 48.dp.toPx()
         val speed = VelocityTracker().apply { addPosition(down.uptimeMillis, down.position) }
@@ -129,16 +130,18 @@ private suspend fun PointerInputScope.gestures(state: GraphState, scope: Corouti
             pressed.singleOrNull()?.let { speed.addPosition(it.uptimeMillis, it.position) } ?: speed.resetTracking()
         }
         val up = currentEvent.changes.first()
+        var one = false
         when {
+            up.isConsumed -> {} // Android has taken the touch over, as for a swipe back
             moved -> if (fingers == 1 && !again) speed.calculateVelocity().let { scope.launch { state.fling(it.x, it.y) } }
             again -> scope.launch { state.zoomTo(2.2f, up.position.x, up.position.y) }
-            else -> {
+            !stops -> {
                 tap(up.position)
                 tappedAt = up.position
-                tappedOn = up.uptimeMillis
+                one = true
             }
         }
-        if (moved || again) tappedOn = 0
+        tappedOn = if (one) up.uptimeMillis else 0
     }
 }
 

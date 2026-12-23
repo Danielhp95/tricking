@@ -240,13 +240,22 @@ class GraphState(
         moved = camera?.move(dx, dy)?.zoomed(by, x, y)?.held()
     }
 
+    /** Whether it still runs on, for the eye, after the finger has left it. */
+    var running = false
+        private set
+
     suspend fun fling(vx: Float, vy: Float) = moves.mutate {
         val speed = hypot(vx, vy)
         var last = 0f
-        if (speed > 0) AnimationState(0f, speed).animateDecay(exponentialDecay(2.2f)) {
-            val gone = value
-            moved = camera?.move((gone - last) * vx / speed, (gone - last) * vy / speed)?.held()
-            last = gone
+        try {
+            if (speed > 0) AnimationState(0f, speed).animateDecay(exponentialDecay(2.2f)) {
+                val gone = value
+                moved = camera?.move((gone - last) * vx / speed, (gone - last) * vy / speed)?.held()
+                last = gone
+                running = velocity > 2 * edge
+            }
+        } finally {
+            running = false
         }
     }
 
