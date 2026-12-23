@@ -1,0 +1,135 @@
+package dev.dani.tricking
+
+import android.content.pm.ActivityInfo
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasStateDescription
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isHeading
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.pinch
+import dev.dani.tricking.ui.GraphData
+import dev.dani.tricking.ui.GraphState
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.Rule
+
+class GraphTest {
+    @get:Rule val rule = createAndroidComposeRule<MainActivity>()
+    private val app get() = rule.activity.application as App
+    private val graph get() = rule.onNodeWithContentDescription("Graph of 568 tricks")
+
+    @After fun standUpAgain() = rule.runOnUiThread { rule.activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED }
+
+    private fun back() = rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+    private fun onPage(name: String) = rule.onNode(isHeading() and hasText(name)).assertIsDisplayed()
+    private fun find(text: String, name: String, field: String = "Find a trick") {
+        rule.onNodeWithContentDescription(field).performTextReplacement(text)
+        rule.onAllNodes(hasText(name) and hasClickAction() and !hasSetTextAction())[0].performClick()
+    }
+    private fun assertPicked(name: String) = rule.waitUntil(5_000) {
+        rule.onAllNodes(hasContentDescription("Graph of 568 tricks") and hasStateDescription(name)).fetchSemanticsNodes().size == 1
+    }
+    private fun openGraph() {
+        rule.onNodeWithText("Graph").performClick()
+        graph.assertIsDisplayed()
+        assertPicked("Nothing picked")
+    }
+
+    @Test fun aTrickIsFoundOnTheGraphAndOpened() {
+        openGraph()
+        find("b twist", "Butterfly Twist")
+        assertPicked("Butterfly Twist")
+        rule.onNodeWithText("1 prerequisite · 13 follow-ups").assertIsDisplayed()
+        rule.onNodeWithText("Open").performClick()
+        onPage("Butterfly Twist")
+        back()
+        assertPicked("Butterfly Twist") // as it was left
+        back()
+        assertPicked("Nothing picked")
+        rule.onNodeWithText("Open").assertDoesNotExist()
+        back()
+        rule.onNodeWithText("Pop Tornado").assertIsDisplayed() // the list of tricks
+    }
+
+    @Test fun seeInGraphShowsWhereATrickIsAndBackReturns() {
+        find("b twist", "Butterfly Twist", "Search tricks")
+        rule.onNodeWithText("See in graph").performClick()
+        assertPicked("Butterfly Twist")
+        find("cork", "Corkscrew") // looking on from there
+        assertPicked("Corkscrew")
+        back()
+        onPage("Butterfly Twist")
+        rule.onNodeWithText("See in graph").performClick()
+        rule.onNodeWithContentDescription("Back").performClick()
+        onPage("Butterfly Twist")
+    }
+
+    @Test fun theWayBetweenTwoTricks() {
+        val way = app.catalogue.links.way("butterfly-twist", "full-twist")!!
+        openGraph()
+        find("b twist", "Butterfly Twist")
+        rule.onNodeWithText("Way to another trick").performClick()
+        rule.onNodeWithText("From Butterfly Twist").assertIsDisplayed()
+        find("full twist", "Full Twist", "Way to which trick?")
+        rule.onNodeWithText("${way.size - 1} steps to Full Twist").assertIsDisplayed()
+        val steps = rule.onNode(hasText("→", substring = true)).fetchSemanticsNode().config[SemanticsProperties.Text].joinToString("")
+        assertEquals(way.map { app.catalogue.byId.getValue(it).name }, steps.replace('\u00A0', ' ').replace('\u2011', '-').split(" → ", " ← "))
+        rule.onNodeWithContentDescription("Close").performClick()
+        rule.onNodeWithText("Way to another trick").assertIsDisplayed()
+        assertPicked("Butterfly Twist")
+    }
+
+    @Test fun aTapPicksADotAndTheWholeGraphComesBack() {
+        openGraph()
+        val size = graph.fetchSemanticsNode().size
+        val field = rule.onNodeWithContentDescription("Find a trick").fetchSemanticsNode().boundsInRoot
+        val density = rule.density.density
+        // where the dot has to be on the whole graph, under the search field
+        val where = GraphState(app.catalogue, app.graph).apply {
+            size(size.width.toFloat(), size.height.toFloat(), closest = 1.7f * density, edge = 30 * density)
+            coveredTop = field.bottom - graph.fetchSemanticsNode().boundsInRoot.top + 20 * density
+        }.camera!!
+        val dot = app.graph.index.getValue("full-twist")
+        graph.performTouchInput { down(Offset(where.screenX(app.graph.x[dot]), where.screenY(app.graph.y[dot]))); up() }
+        assertPicked("Full Twist")
+        rule.onNodeWithText("Whole graph").performClick()
+        rule.onNodeWithText("Whole graph").assertDoesNotExist()
+        assertPicked("Full Twist")
+        rule.onNodeWithText("Graph").performClick() // the open tab: as at the start
+        assertPicked("Nothing picked")
+    }
+
+    @Test fun twoFingersZoomAndOneMoves() {
+        openGraph()
+        rule.onNodeWithText("Whole graph").assertDoesNotExist()
+        graph.performTouchInput { pinch(center - Offset(60f, 0f), center - Offset(300f, 0f), center + Offset(60f, 0f), center + Offset(300f, 0f)) }
+        rule.onNodeWithText("Whole graph").assertIsDisplayed()
+        graph.performTouchInput { down(center); repeat(5) { moveBy(Offset(60f, 60f)) }; up() }
+        assertPicked("Nothing picked") // a finger that moves doesn't pick
+        rule.onNodeWithText("Whole graph").performClick()
+        rule.onNodeWithText("Whole graph").assertDoesNotExist()
+    }
+
+    @Test fun whatIsPickedStaysWhenThePhoneIsTurned() {
+        openGraph()
+        find("b twist", "Butterfly Twist")
+        assertPicked("Butterfly Twist")
+        rule.runOnUiThread { rule.activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE }
+        rule.waitUntil(8_000) { graph.fetchSemanticsNode().size.run { width > height } }
+        assertPicked("Butterfly Twist")
+        rule.onNodeWithText("1 prerequisite · 13 follow-ups").assertIsDisplayed()
+        assertTrue(GraphData(app.catalogue, wide = true).run { right - left > bottom - top })
+    }
+}

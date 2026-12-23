@@ -80,20 +80,20 @@ val EDGE = 20.dp
 /** The corners of everything that can be tapped or typed in. */
 val CORNERS = RoundedCornerShape(8.dp)
 
-/** One of the two main screens, over the tabs. The other tab opens the other, and this one goes back to the top of [list]. */
+/** One of the main screens, over the tabs. Another tab opens another, and the tab of this one goes back to its [start]. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun Tabs(here: String, list: LazyListState, other: () -> Unit, screen: @Composable () -> Unit) {
+fun Tabs(here: String, start: suspend () -> Unit, open: (String) -> Unit, screen: @Composable () -> Unit) {
     val scope = rememberCoroutineScope()
     Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)).imePadding()) {
         Box(Modifier.weight(1f)) { screen() }
         if (WindowInsets.isImeVisible) return@Column // the keyboard is where the tabs would be
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         Row(Modifier.fillMaxWidth().navigationBarsPadding()) {
-            for (tab in listOf("Tricks", "Glossary")) {
+            for (tab in listOf("Tricks", "Graph", "Glossary")) {
                 val selected = tab == here
                 Column(
-                    Modifier.weight(1f).selectable(selected, role = Role.Tab) { if (selected) scope.launch { list.animateScrollToItem(0) } else other() },
+                    Modifier.weight(1f).selectable(selected, role = Role.Tab) { if (selected) scope.launch { start() } else open(tab) },
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Box(Modifier.size(56.dp, 2.dp).background(if (selected) MaterialTheme.colorScheme.primary else Color.Transparent))
@@ -108,8 +108,9 @@ fun Tabs(here: String, list: LazyListState, other: () -> Unit, screen: @Composab
     }
 }
 
+/** A search. On a page over the main screens it has the way [back] at its start. */
 @Composable
-fun SearchField(query: String, hint: String, change: (String) -> Unit) {
+fun SearchField(query: String, hint: String, back: (() -> Unit)? = null, change: (String) -> Unit) {
     val focus = LocalFocusManager.current
     val colors = MaterialTheme.colorScheme
     Row(
@@ -117,7 +118,8 @@ fun SearchField(query: String, hint: String, change: (String) -> Unit) {
             .background(colors.surface, CORNERS).border(1.dp, colors.outline, CORNERS).heightIn(min = 48.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(painterResource(R.drawable.ic_search), null, Modifier.padding(start = 14.dp, end = 10.dp), tint = colors.onSurfaceVariant)
+        if (back != null) IconTap(R.drawable.ic_back, "Back", tap = back)
+        else Icon(painterResource(R.drawable.ic_search), null, Modifier.padding(start = 14.dp, end = 10.dp), tint = colors.onSurfaceVariant)
         BasicTextField(
             query, change,
             Modifier.weight(1f).padding(vertical = 12.dp).semantics { contentDescription = hint },

@@ -12,7 +12,11 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -28,16 +32,20 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import dev.dani.tricking.ui.EditScreen
 import dev.dani.tricking.ui.GlossaryScreen
+import dev.dani.tricking.ui.GraphData
+import dev.dani.tricking.ui.GraphScreen
 import dev.dani.tricking.ui.Tabs
 import dev.dani.tricking.ui.TrickScreen
 import dev.dani.tricking.ui.TrickingTheme
 import dev.dani.tricking.ui.TricksScreen
+import dev.dani.tricking.ui.rememberGraph
 import java.io.File
 
 class App : Application() {
     val catalogue by lazy { Catalogue.parse(assets.open("index.json").bufferedReader().use { it.readText() }) }
     val tricks by lazy { catalogue.trickSearch() }
     val terms by lazy { catalogue.termSearch() }
+    val graph by lazy { GraphData(catalogue) }
     val greenlights by lazy { GreenlightStore(File(filesDir, "greenlights.json")) }
 }
 
@@ -54,7 +62,7 @@ class MainActivity : ComponentActivity() {
         val edits by app.greenlights.edits.collectAsStateWithLifecycle()
         val quick = tween<Float>(140)
         val glide = tween<IntOffset>(220)
-        fun NavBackStackEntry.isTab() = destination.route in setOf("tricks", "glossary")
+        fun NavBackStackEntry.isTab() = destination.route in setOf("tricks", "graph", "glossary")
         NavHost(
             nav, "tricks", Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
             // A page comes in from the right and leaves to it. A tab only fades.
@@ -65,13 +73,25 @@ class MainActivity : ComponentActivity() {
         ) {
             composable("tricks") { here ->
                 val list = rememberLazyListState()
-                Tabs("Tricks", list, { nav.tab("glossary") }) {
+                Tabs("Tricks", { list.animateScrollToItem(0) }, { nav.tab(it) }) {
                     TricksScreen(app.catalogue, app.tricks, list, open = { nav.go(here, "trick/${it.id}") })
+                }
+            }
+            composable("graph") { here ->
+                val graph = rememberGraph(app.catalogue, app.graph)
+                Tabs("Graph", { graph.start() }, { nav.tab(it) }) {
+                    GraphScreen(graph, app.catalogue, app.tricks, open = { nav.go(here, "trick/${it.id}") })
+                }
+            }
+            composable("graph/{id}") { here ->
+                val graph = rememberGraph(app.catalogue, app.graph, app.trick(here)?.id)
+                Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
+                    GraphScreen(graph, app.catalogue, app.tricks, open = { nav.go(here, "trick/${it.id}") }, back = { nav.leave(here) })
                 }
             }
             composable("glossary") { here ->
                 val list = rememberLazyListState()
-                Tabs("Glossary", list, { nav.tab("tricks") }) {
+                Tabs("Glossary", { list.animateScrollToItem(0) }, { nav.tab(it) }) {
                     GlossaryScreen(app.catalogue, app.terms, list, open = { nav.go(here, "trick/${it.id}") })
                 }
             }
@@ -80,6 +100,7 @@ class MainActivity : ComponentActivity() {
                 TrickScreen(
                     trick, app.catalogue, edits[trick.id] ?: trick.greenlights,
                     open = { nav.go(here, "trick/$it") },
+                    inGraph = { nav.go(here, "graph/${trick.id}") },
                     edit = { nav.go(here, "edit/${trick.id}") },
                     back = { nav.leave(here) },
                 )
@@ -112,7 +133,8 @@ class MainActivity : ComponentActivity() {
         if (page.onScreen) popBackStack()
     }
 
-    private fun NavHostController.tab(route: String) = navigate(route) {
+    /** Opens a main screen by the name on its tab. */
+    private fun NavHostController.tab(name: String) = navigate(name.lowercase()) {
         popUpTo("tricks") { saveState = true }
         launchSingleTop = true
         restoreState = true

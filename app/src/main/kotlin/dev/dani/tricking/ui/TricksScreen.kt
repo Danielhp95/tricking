@@ -89,7 +89,7 @@ private fun Categories(all: List<Category>, chosen: String?, choose: (String?) -
 }
 
 @Composable
-private fun TrickRow(trick: Trick, category: String?, open: (Trick) -> Unit) = Row(
+fun TrickRow(trick: Trick, category: String?, open: (Trick) -> Unit) = Row(
     Modifier.fillMaxWidth().clickable { open(trick) }.heightIn(min = 48.dp).padding(horizontal = EDGE, vertical = 10.dp),
     verticalAlignment = Alignment.CenterVertically,
 ) {

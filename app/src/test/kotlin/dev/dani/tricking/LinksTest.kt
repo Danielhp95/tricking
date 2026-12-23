@@ -35,6 +35,12 @@ class LinksTest {
         assertEquals(emptyMap<String, Int>(), some.after("triple"))
     }
 
+    @Test fun `how far every trick is, whichever way the links run`() {
+        val some = links("kick > twist > double", "kick > round", "roll > flip")
+        assertEquals(mapOf("twist" to 0, "kick" to 1, "double" to 1, "round" to 2), some.steps(listOf("twist")))
+        assertEquals("from the nearest of several", mapOf("double" to 0, "kick" to 0, "twist" to 1, "round" to 1), some.steps(listOf("double", "kick")))
+    }
+
     @Test fun `any two connected tricks of the site are at most 12 steps apart`() {
         val site = Links(shipped.tricks)
         val twist = shipped.tricks.mapNotNull { site.way("butterfly-twist", it.id) }

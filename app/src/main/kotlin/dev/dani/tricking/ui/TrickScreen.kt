@@ -34,7 +34,9 @@ import dev.dani.tricking.Trick
 import dev.dani.tricking.Tutorial
 
 @Composable
-fun TrickScreen(trick: Trick, catalogue: Catalogue, greenlights: List<String>, open: (String) -> Unit, edit: () -> Unit, back: () -> Unit) = Page(trick.name, back) {
+fun TrickScreen(trick: Trick, catalogue: Catalogue, greenlights: List<String>, open: (String) -> Unit, inGraph: () -> Unit, edit: () -> Unit, back: () -> Unit) = Page(
+    trick.name, back, action = { WordTap("See in graph", tap = inGraph) },
+) {
     Quiet("${trick.category} · ${trick.group}", Modifier.padding(horizontal = EDGE, vertical = 2.dp))
     if (trick.aka.isNotEmpty()) Quiet("Also: " + trick.aka.joinToString(", "), Modifier.padding(horizontal = EDGE))
 

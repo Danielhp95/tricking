@@ -13,6 +13,17 @@ class Links(tricks: List<Trick>) {
     /** Every trick that builds on [id], with how many links on it is. */
     fun after(id: String) = reach(id, down)
 
+    /** How many links away every trick is from [ids], in whichever direction they run. */
+    fun steps(ids: Collection<String>): Map<String, Int> {
+        val steps = ids.associateWithTo(LinkedHashMap()) { 0 }
+        val todo = ArrayDeque(ids)
+        while (todo.isNotEmpty()) {
+            val here = todo.removeFirst()
+            for (next in up[here].orEmpty() + down[here].orEmpty()) if (steps.putIfAbsent(next, steps.getValue(here) + 1) == null) todo += next
+        }
+        return steps
+    }
+
     private fun reach(id: String, links: Map<String, List<String>>): Map<String, Int> {
         val steps = linkedMapOf(id to 0)
         val todo = ArrayDeque(listOf(id))

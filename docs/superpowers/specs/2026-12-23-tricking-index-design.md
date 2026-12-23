@@ -26,7 +26,11 @@ should read at a glance.
 - Greenlights drafted for every trick, editable in the app.
 - Links to YouTube tutorials for every trick, in English, Spanish, French or
   Chinese.
-- A glossary of tricking terms (hyper, snapu, ...).
+- A glossary of tricking terms (hyper, snapu, ...), each clip with a link to its
+  trick.
+- A graph of all tricks: what connects with what and which way, how far two
+  tricks are from each other, and where a trick is. Above all it reads clearly,
+  with as few lines, dots and names over each other as possible.
 - Minimal interface, short text, Caracole's colours and shapes.
 - Everything works offline from the first launch, except opening a tutorial.
 
@@ -114,7 +118,24 @@ also has a YouTube search link, which is all a rare variation gets when nobody
 has made a tutorial for it. The links need a connection; the app itself still
 asks for no internet permission, because YouTube opens them.
 
-**Glossary.** A second tab, grouped as the site groups it (Variations,
+**Graph.** The second tab. Every trick is a dot, bigger the more tricks build on
+it, and a line runs from each trick to those that need it, thick where it starts
+and thin where it ends. Where the dots go is worked out once, on the computer, for
+the fewest crossings, with no line over another trick's dot. Names appear as you
+zoom in: hubs first, and a small trick's only once it covers no other dot.
+
+- Tap a trick, or find it by name, and its links gather around it: prerequisites
+  under it, follow-ups over it, all with names, in rows where nothing overlaps.
+  The rest steps back, the more the further it is.
+- A card shows how many it has of each and opens the trick's page. "Way to another
+  trick" lights the shortest way between two and counts its steps.
+- "See in graph" on a trick's page opens the graph there, and back returns. It
+  shows for a moment where the trick is on the whole graph, then moves in.
+- On its side, the phone shows the graph on its side.
+- One finger moves and two zoom. Everything the graph tells is also on the tricks'
+  pages, for those who can't see it.
+
+**Glossary.** The third tab, grouped as the site groups it (Variations,
 Transitions, Stances) plus general terms. One line per term, with a clip where
 Loopkicks has one. Covers the roughly 40 terms Loopkicks defines plus common ones it skips,
 such as snapu.

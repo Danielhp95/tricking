@@ -47,7 +47,7 @@ fun GlossaryScreen(catalogue: Catalogue, search: Search<Term>, list: LazyListSta
     }
 
     Column(Modifier.fillMaxSize()) {
-        SearchField(query, "Search terms", ::show)
+        SearchField(query, "Search terms", change = ::show)
         if (searching && found.isEmpty()) Quiet("No match for “${query.trim().take(40)}”", Modifier.padding(EDGE))
         LazyColumn(Modifier.fillMaxSize(), list, PaddingValues(bottom = 24.dp)) {
             if (searching) items(found, { it.term }) { row(it) }
