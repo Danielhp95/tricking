@@ -73,7 +73,9 @@ O_s0LcUZl1U = "talks over a recording; there are better ones"
 # The videos for a trick, chosen by hand from those found, best first. None at all: the page uses the base trick's, or a search.
 [pick]
 aerial = ["uioRo5S3SAM", "d39xLrtOtFQ", "LUF8tQR_Plo"]
+aerial-scissor = ["tNd2GUU89_I", "bf0Wt3H5s6Y"]
 cartwheel = ["miVdKl3Ih2Q", "bxAckD4PiTI", "GAbIx6oQAv4"]
+gainer-arabian = ["WOAz7NsonOo", "9Ii1plJQy0Q"]
 one-handed-cartwheel = ["E87oiDd1L10", "QvJveqtCe-0", "o-CaG74wgh8"]
 swing-900 = ["Lav5eDXej34", "Gi7yVq-OQLc", "JUlTMPWRt4U"]
 pop-360 = ["8gpI93X8CZ0", "_CMPi45t-30", "peyxDmWkVuo"]
@@ -287,7 +289,7 @@ id = "bf0Wt3H5s6Y"
 title = "AERIAL | Trick of the Week #6"
 channel = "Mastering Tricking 22"
 seconds = 684
-tricks = ["kaydem"]
+tricks = ["kaydem", "aerial-scissor", "blasterscoot"]
 
 [[extra]]
 id = "bf8C4_8btQM"
@@ -1103,3 +1105,18 @@ channel = "Back Handspring Academy"
 seconds = 206
 views = 9450
 tricks = ["double-layout"]
+
+[[extra]]
+id = "9_PlLSQLV_4"
+title = "The Coolest Cartwheel Variation"
+channel = "GAVIN JAY"
+seconds = 217
+views = 1071
+tricks = ["cartwheel-twist"]
+
+[[extra]]
+id = "eMM9QXJfuOQ"
+title = "Parte 1: Illusion, Shuriken"
+channel = "Ciro Movs"
+seconds = 308
+tricks = ["pop-360-shuriken"]

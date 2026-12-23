@@ -71,7 +71,14 @@ data class Catalogue(
 
     val links by lazy { Links(tricks) }
 
-    fun trickSearch() = Search(tricks, nicknames, { it.builtOn }) { listOf(it.name) + it.aka }
+    /** A nickname that stands for a whole name ("backflip" for Back Tuck) is a name of the trick too, so it may be misspelt or half typed. */
+    fun trickSearch(): Search<Trick> {
+        val short = nicknames.entries.groupBy({ it.value }, { it.key })
+        return Search(tricks, nicknames, { it.builtOn }) { trick ->
+            val names = listOf(trick.name) + trick.aka
+            names + names.flatMap { short[Search.words(it).joinToString(" ")].orEmpty() }
+        }
+    }
 
     fun termSearch() = Search(glossary.flatMap { it.terms }) { it.term.split(", ") }
 

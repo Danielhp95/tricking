@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -26,6 +27,8 @@ import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBarsIgnoringVisibility
+import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyListState
@@ -44,13 +47,17 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -59,6 +66,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
@@ -228,6 +236,25 @@ fun HeadingAnd(text: String, action: String, tap: () -> Unit) =
         WordTap(action, align = TextAlign.End, tap = tap)
     }
 
+/** Where the system's bars and the camera are, also while the bars are hidden. */
+@OptIn(ExperimentalLayoutApi::class)
+val BARS: WindowInsets @Composable get() = WindowInsets.systemBarsIgnoringVisibility.union(WindowInsets.displayCutout)
+
+private val LocalOver = staticCompositionLocalOf { mutableStateOf<(@Composable () -> Unit)?>(null) }
+
+/** Whether something covers the page. */
+val covered @Composable get() = LocalOver.current.value != null
+
+/** Covers the page it is on with [content], for as long as it is called. */
+@Composable
+fun OverPage(content: @Composable () -> Unit) {
+    var over by LocalOver.current
+    DisposableEffect(content) {
+        over = content
+        onDispose { over = null }
+    }
+}
+
 /** The largest size at which a name fits its room in the bar with every word whole. */
 private data object WholeWords : TextAutoSize {
     override fun TextAutoSizeLayoutScope.getFontSize(constraints: Constraints, text: AnnotatedString) =
@@ -240,12 +267,25 @@ private data object WholeWords : TextAutoSize {
 /** A page over the main screens. Its title moves up into the bar once it has scrolled away, and its text runs on under the gesture bar. */
 @Composable
 fun Page(title: String, back: () -> Unit, action: @Composable () -> Unit = {}, content: @Composable ColumnScope.() -> Unit) {
+    val over = remember { mutableStateOf<(@Composable () -> Unit)?>(null) }
+    Layout({
+        CompositionLocalProvider(LocalOver provides over) { UncoveredPage(title, back, action, content) }
+        over.value?.invoke()
+    }) { all, constraints ->
+        // Under a cover the page is not laid out, so it comes back scrolled as it was, however the phone was turned.
+        val top = all.last().measure(constraints)
+        layout(top.width, top.height) { top.place(0, 0) }
+    }
+}
+
+@Composable
+private fun UncoveredPage(title: String, back: () -> Unit, action: @Composable () -> Unit, content: @Composable ColumnScope.() -> Unit) {
     val colors = MaterialTheme.colorScheme
     val scroll = rememberScrollState()
     var titleHeight by remember { mutableIntStateOf(0) }
     val away by remember { derivedStateOf { titleHeight in 1..scroll.value } }
     val inBar by animateFloatAsState(if (away) 1f else 0f, tween(140))
-    Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)).imePadding()) {
+    Column(Modifier.fillMaxSize().windowInsetsPadding(BARS.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)).imePadding()) {
         Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(start = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             IconTap(R.drawable.ic_back, "Back", tap = back)
             Text( // a screen reader has the title below, scrolled away or not
@@ -256,7 +296,7 @@ fun Page(title: String, back: () -> Unit, action: @Composable () -> Unit = {}, c
             action()
         }
         HorizontalDivider(Modifier.graphicsLayer { alpha = inBar }, color = colors.outlineVariant)
-        Column(Modifier.weight(1f).verticalScroll(scroll).navigationBarsPadding().padding(bottom = 32.dp)) {
+        Column(Modifier.weight(1f).verticalScroll(scroll).windowInsetsPadding(BARS.only(WindowInsetsSides.Bottom)).padding(bottom = 32.dp)) {
             Text(
                 title, Modifier.onSizeChanged { titleHeight = it.height }.padding(horizontal = EDGE).semantics { heading() },
                 color = colors.onBackground, style = MaterialTheme.typography.headlineMedium,

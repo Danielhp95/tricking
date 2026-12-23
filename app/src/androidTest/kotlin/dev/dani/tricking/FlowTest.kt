@@ -14,6 +14,7 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasClickAction
@@ -300,6 +301,37 @@ class FlowTest {
         back()
         onPage("Butterfly Twist")
         assertEquals(null, stored["butterfly-twist"])
+    }
+
+    @Test fun yourOwnGreenlightsComeBackAfterAResetAndOneMoreLetter() {
+        editTwist()
+        field(0).performTextReplacement("Mine")
+        val mine = fields()
+        rule.onNodeWithText("Reset").performClick()
+        field(1).performTextInput("x")
+        rule.onNodeWithText("Undo reset").performClick()
+        assertEquals(mine, fields())
+        rule.waitUntil(3_000) { stored["butterfly-twist"] == mine }
+    }
+
+    @Test fun aRemovedGreenlightComesBackWhereItWas() {
+        editTwist()
+        rule.onNodeWithContentDescription("Remove “${twist.greenlights[1]}”").performClick()
+        field(0).performTextReplacement("Mine") // what is typed since then stays
+        rule.onNodeWithText("Add").performScrollTo().performClick()
+        rule.onNodeWithContentDescription("Remove “”").performClick() // nothing to bring back there
+        rule.onNodeWithText("Undo").performClick()
+        assertEquals(listOf("Mine") + twist.greenlights.drop(1), fields())
+        rule.onNodeWithText("Undo").assertDoesNotExist()
+    }
+
+    @Test fun nextGoesToTheNextLineEveryTime() {
+        editTwist()
+        repeat(2) {
+            field(0).performClick()
+            field(0).performImeAction()
+            field(1).assertIsFocused()
+        }
     }
 
     @Test fun greenlightsCanBeDraggedIntoAnotherOrder() {

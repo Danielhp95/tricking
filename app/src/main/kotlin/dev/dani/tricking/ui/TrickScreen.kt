@@ -42,7 +42,7 @@ fun TrickScreen(trick: Trick, catalogue: Catalogue, greenlights: List<String>, o
     Quiet(dotted(trick.category, trick.group), Modifier.padding(horizontal = EDGE, vertical = 2.dp))
     if (trick.aka.isNotEmpty()) Quiet("Also: " + trick.aka.joinToString(", "), Modifier.padding(horizontal = EDGE))
 
-    if (trick.clip != null) Clip(trick.clip, "${trick.name} clip", Modifier.padding(top = 14.dp))
+    if (trick.clip != null) ClipWithRow(trick.clip, "${trick.name} clip", Modifier.padding(top = 14.dp))
     else Quiet("Loopkicks has no working clip for this trick.", Modifier.padding(start = EDGE, end = EDGE, top = 20.dp))
     if (trick.about.isNotEmpty()) Quiet(trick.about, Modifier.padding(start = EDGE, end = EDGE, top = 14.dp))
     val context = LocalContext.current

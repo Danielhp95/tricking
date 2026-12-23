@@ -96,6 +96,19 @@ class SearchTest {
         if (wrong.isNotEmpty()) fail("${wrong.size} of ${meant.size}:\n" + wrong.joinToString("\n"))
     }
 
+    @Test fun `a nickname may be misspelt or half typed too`() {
+        val meant = mapOf(
+            "bakflip" to "Back Tuck", "backfilp" to "Back Tuck", "backfli" to "Back Tuck", "frontflp" to "Front Tuck", "moonkik" to "Gainer Hook",
+            "ariell" to "Aerial", "arie" to "Aerial", "helicoptr" to "Helicoptero", "flashkik" to "Flash Kick", "whackknif" to "Wackknife",
+        )
+        assertEquals(meant, meant.mapValues { (query, _) -> search.find(query).firstOrNull()?.name })
+    }
+
+    @Test fun `more than one of a trick is still that trick`() {
+        for (one in listOf("b twist", "btwist", "butterfly twist", "gainer", "cork", "aerial", "webster", "cheat 900", "full twist"))
+            assertEquals("${one}s", search.find(one).first().name, search.find(one + "s").first().name)
+    }
+
     @Test fun `every trick is found first by its own name`() {
         val wrong = shipped.tricks.filter { search.find(it.name).firstOrNull() != it }
         assertEquals(emptyList<String>(), wrong.map { "${it.name}: ${search.find(it.name).firstOrNull()?.name}" })

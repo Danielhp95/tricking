@@ -21,13 +21,16 @@ class Search<T>(
     private val things: List<T>,
     private val nicknames: Map<String, String> = emptyMap(),
     private val weight: (T) -> Int = { 0 },
-    private val namesOf: (T) -> List<String>,
+    namesOf: (T) -> List<String>,
 ) {
     /** One name of a thing, as places in [vocabulary]. */
     private class Name(val thing: Int, val words: IntArray, val cost: Float)
 
     private val vocabulary: List<String>
     private val names: List<Name>
+
+    /** How many words a thing's own name has. */
+    private val lengths = IntArray(things.size)
 
     /** One-word nicknames by the word they stand for: "double" -> dub, dbl. */
     private val shortFor: Map<String, Set<String>> = nicknames.entries
@@ -39,6 +42,7 @@ class Search<T>(
         val places = LinkedHashMap<String, Int>()
         names = things.flatMapIndexed { i, thing ->
             namesOf(thing).flatMapIndexed { n, name ->
+                if (n == 0) lengths[i] = words(name).size
                 setOf(words(name), spellOut(words(name))).map { version ->
                     Name(i, version.map { places.getOrPut(it) { places.size } }.toIntArray(), if (n == 0) 0f else OTHER_NAME)
                 }
@@ -50,7 +54,7 @@ class Search<T>(
     /** The [wanted] things that fit [query], best first. With nothing typed: all of them, in their own order. */
     fun find(query: String, wanted: (T) -> Boolean = { true }): List<T> {
         if (query.none(Char::isLetterOrDigit)) return things.filter(wanted)
-        val typed = words(query.take(LONGEST_QUERY))
+        val typed = words(query.take(LONGEST_QUERY).replace(NUMBERS, "$1"))
         if (typed.isEmpty()) return emptyList()
         val scores = FloatArray(things.size)
         score(Typed(typed), 0f, scores)
@@ -60,7 +64,7 @@ class Search<T>(
         return things.indices.filter { scores[it] >= cut && wanted(things[it]) }
             .sortedWith(
                 compareByDescending<Int> { (scores[it] * 1000).roundToInt() }
-                    .thenBy { words(namesOf(things[it]).first()).size }
+                    .thenBy { lengths[it] }
                     .thenByDescending { weight(things[it]) }
                     .thenBy { it },
             )
@@ -187,7 +191,7 @@ class Search<T>(
         if (typed == word) return 1f
         if (typed in shortFor[word].orEmpty()) return .97f
         if (word.startsWith(typed)) return if (n == 1) .7f else .86f + .12f * n / length
-        if (n == length + 1 && typed.startsWith(word)) return .85f // "corks"
+        if (n == length + 1 && typed.startsWith(word)) return if (typed.last() == 's') .95f else .85f // "corks"
         var best = 0f
         if (min(n, length) >= 3) {
             val whole = max(n, length)
@@ -244,5 +248,6 @@ class Search<T>(
         }
 
         private val WORD = Regex("[a-z]+|[0-9]+")
+        private val NUMBERS = Regex("([0-9])s\\b", RegexOption.IGNORE_CASE) // "540s"
     }
 }

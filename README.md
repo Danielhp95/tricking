@@ -29,6 +29,7 @@ Tricktionary.
 - Finds a trick by its name, a nickname or a misspelling: "b twist", "gms" and "touchdwon raiz" all work.
 - Shows, for each of the 568 tricks: the clip, the description, the prerequisites and the follow-ups as links, its page
   on Loopkicks' site, and tutorials on YouTube, in English, Spanish, French or Chinese.
+- Plays the clip in full screen, and goes through it frame by frame.
 - Draws the tricks as a graph: what each one needs, what it leads to, and the shortest way between two. "See in graph"
   on a trick's page shows where it is.
 - Lists greenlights for each trick: three to six short cues to check yourself against. You can edit them. They are
