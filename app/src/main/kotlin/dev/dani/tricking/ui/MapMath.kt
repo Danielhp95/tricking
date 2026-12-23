@@ -33,15 +33,15 @@ data class Camera(val x: Float, val y: Float, val scale: Float, val width: Float
 /**
  * From which scale on each name has room. Names keep their size while the map grows, and the first ones come first: a
  * name waits until it can no longer touch one before it, so none comes and goes as the map moves.
- * [down] is how many pixels below its place the middle of a name stands.
+ * [down] is how many pixels below its place the middle of a name stands, at most.
  */
 fun roomFor(x: FloatArray, y: FloatArray, widths: FloatArray, down: FloatArray, height: Float): FloatArray {
     val from = FloatArray(x.size)
     for (i in x.indices) for (j in 0 until i) {
         // They stand clear of each other once they are far enough apart either across or down.
         val dy = y[i] - y[j]
-        val apart = (down[i] - down[j]) * if (dy < 0) -1 else 1
-        val clear = min((widths[i] + widths[j]) / 2 / abs(x[i] - x[j]), max(0f, height - apart) / abs(dy))
+        val closer = max(0f, (down[j] - down[i]) * if (dy < 0) -1 else 1)
+        val clear = min((widths[i] + widths[j]) / 2 / abs(x[i] - x[j]), (height + closer) / abs(dy))
         if (from[j] < clear) from[i] = max(from[i], clear)
     }
     return from
