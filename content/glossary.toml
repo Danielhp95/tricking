@@ -1,0 +1,106 @@
+# The app's glossary. One short line per term; "clip" names a trick, or a clip from fixes.toml.
+
+[[section]]
+name = "Basics"
+terms = [
+  { term = "Inside leg", text = "The leg that round-kicks. Right leg if you spin left." },
+  { term = "Outside leg", text = "The leg that hooks. Left leg if you spin left." },
+  { term = "Swing leg", text = "The first leg to leave the floor." },
+  { term = "Takeoff leg", text = "The leg you jump from." },
+  { term = "DOM", text = "Direction of movement: where you travel through a combo." },
+  { term = "Target", text = "Where the kick points. Usually side-on to your DOM." },
+  { term = "Numbers", text = "720, 1080 and 1440 end in a hook. 540, 900 and 1260 end in a round." },
+  { term = "Vertical kick", text = "You spin upright and kick, without flipping.", clip = "cheat-900" },
+  { term = "Inside trick", text = "You tip over chest down, as in a cartwheel or butterfly.", clip = "aerial" },
+  { term = "Outside trick", text = "You tip over chest up, as in a raiz.", clip = "raiz" },
+  { term = "Cheat", text = "A turning step into the jump, as in a tornado.", clip = "tornado" },
+  { term = "Swing", text = "Jump off one foot while the other leg swings through.", clip = "gainer-flash" },
+  { term = "Wrap", text = "One foot crosses behind the other to take off.", clip = "wrap-full" },
+  { term = "Tak", text = "A cheat step into a wrap full.", clip = "tak-full" },
+  { term = "Setup", text = "A move that builds speed for the next one.", clip = "scoot" },
+  { term = "Set", text = "Lift arms and chest straight up before you flip or spin." },
+  { term = "Spot", text = "Fix your eyes on the target or the floor." },
+  { term = "Axis", text = "The line your body turns around. Off-axis means tilted." },
+  { term = "Chamber", text = "Knee up and bent, ready to kick." },
+  { term = "Eagle", text = "The open shape just before you land in complete." },
+  { term = "Tuck", text = "Knees pulled to the chest.", clip = "back-tuck" },
+  { term = "Pike", text = "Legs straight, folded at the hips.", clip = "back-pike" },
+  { term = "Layout", text = "Body straight all the way round.", clip = "double-layout" },
+  { term = "Full", text = "One twist in a flip. A double full has two.", clip = "full-twist" },
+  { term = "Compasso", text = "A spinning hook kick with a hand on the floor." },
+  { term = "Spin hook", text = "A hook kick after a full turn on the floor." },
+  { term = "In, out", text = "The first and second flip of a double.", clip = "full-in-back-out" },
+  { term = "Shant", text = "An extra tilted flip before landing.", clip = "gainer-in-shant-out" },
+  { term = "TKT", text = "True Kick Terminology: names kicks by the turn done in the air." },
+]
+
+[[section]]
+name = "Stances"
+terms = [
+  { term = "Complete", text = "Land on the outside leg, back to your DOM. The usual landing.", clip = "stance-complete" },
+  { term = "Hyper", text = "Land on the inside leg, back to your DOM. Once meant any landing on the kicking leg.", clip = "stance-hyper" },
+  { term = "Mega", text = "Land on the outside leg, facing your DOM.", clip = "stance-mega" },
+  { term = "Semi", text = "Land on the inside leg, facing your DOM.", clip = "stance-semi" },
+  { term = "Turbo", text = "Land the kick on both feet.", clip = "pop-360" },
+  { term = "Backside", text = "Your back faces your DOM.", clip = "backside-900" },
+  { term = "Frontside", text = "Your chest faces your DOM.", clip = "pop-tornado" },
+]
+
+[[section]]
+name = "Variations"
+terms = [
+  { term = "Round", text = "Inside-leg kick with the hip turned over.", clip = "corkscrew-round" },
+  { term = "Hook, hyperhook", text = "Outside-leg kick. Lands in hyper.", clip = "boxcutter" },
+  { term = "Swipe", text = "Round kick that lands on the kicking leg, in hyper.", clip = "corkscrew-swipe" },
+  { term = "Snapu", text = "A swipe with an extra twist before landing.", clip = "snapu" },
+  { term = "Shuriken", text = "Outside crescent that lands on the kicking leg.", clip = "corkscrew-shuriken" },
+  { term = "Illusion", text = "A shuriken that lands on both feet.", clip = "illusion-twist" },
+  { term = "Jackknife, swipeknife", text = "Inside kick, then a hyperhook. Jackknife upright, swipeknife tilted.", clip = "corkscrew-swipeknife" },
+  { term = "Feilong", text = "Outside kick, then an inside kick.", clip = "full-feilong" },
+  { term = "McDirty", text = "A feilong that finishes with a snapu.", clip = "corkscrew-mcdirty" },
+  { term = "Gyro, kyro", text = "One more spin after the kick, before landing.", clip = "540-gyro" },
+  { term = "Shurikane", text = "Shuriken, hyperhook, then one more hook.", clip = "shurikane" },
+  { term = "Wackknife", text = "Two or three quick kicks with little spin. Often lands turbo.", clip = "butterfly-twist-wackknife" },
+  { term = "Doubleleg, pike, parafuso", text = "Both legs together sweep like a windscreen wiper.", clip = "corkscrew-doubleleg" },
+  { term = "Switchblade", text = "A doubleleg, then a hyperhook.", clip = "corkscrew-doubleleg-hyperhook" },
+  { term = "Hawkeye", text = "Inside leg hooks back against the spin.", clip = "butterfly-twist-hawkeye" },
+  { term = "Twist kick", text = "Round kick aimed back the way it came.", clip = "butterfly-twist-twist-kick" },
+  { term = "Scissor", text = "Twist kick while you flip away from it. Lands in mega.", clip = "gainer-scissor" },
+  { term = "Late round, late hook", text = "One more kick on a second small flip, as the trick is landing.", clip = "gainer-late-round" },
+  { term = "Late swipe, frappe", text = "One more swipe on that second small flip.", clip = "frappe" },
+  { term = "Axe", text = "Straight leg chops down from above.", clip = "butterfly-twist-axe" },
+  { term = "Switch", text = "One leg passes the other in the air and lands.", clip = "gainer-switch" },
+  { term = "Sidewinder", text = "Arched back, outside leg reaching wide to pull the twist.", clip = "gainer-sidewinder" },
+  { term = "Crowd awakener, x-out", text = "Split kick at the crowd.", clip = "corkscrew-crowd-awakener" },
+  { term = "Dragonfly", text = "Side kick in the air, before the twist.", clip = "dragonfly-corkscrew" },
+  { term = "Rodeo, squirrel", text = "Arched back holding one ankle. Squirrel holds both.", clip = "rodeo-corkscrew" },
+  { term = "Rocketboi", text = "Pike with one hand on the opposite ankle, the other reaching out.", clip = "rocketboi" },
+  { term = "Tai fighter", text = "Feilong that grabs the round foot before kicking.", clip = "pop-tai-fighter" },
+  { term = "Terada grab", text = "Grab the hook leg with both hands, then chop it down.", clip = "terada-grab" },
+  { term = "Cobra", text = "Arched back before landing.", clip = "full-cobra" },
+  { term = "Peter Pan", text = "Hands on hips.", clip = "peter-pan-double-corkscrew" },
+  { term = "Handcuff", text = "Hands held behind the back, as if cuffed.", clip = "handcuff-corkscrew" },
+  { term = "Outstretched, star", text = "Arms held wide.", clip = "outstretched-corkscrew" },
+  { term = "Ironman, full up", text = "The twist stalls on the way up.", clip = "full-up" },
+]
+
+[[section]]
+name = "Transitions"
+terms = [
+  { term = "Punch", text = "Land on two feet and jump straight off both." },
+  { term = "Pop", text = "Land one foot at a time, then jump off both." },
+  { term = "Reverse-pop", text = "Land on two feet, then take off one foot at a time." },
+  { term = "Bound", text = "A two-footed transition with a small extra step." },
+  { term = "Swingthrough", text = "The free leg swings past the standing leg into the next trick." },
+  { term = "Backswing", text = "A swing backward into gainers and corks. Comes from complete." },
+  { term = "Frontswing", text = "A swing forward into aerials and raizes. Comes from mega or semi." },
+  { term = "Masterswing", text = "The outside leg swings across into a GMS. Comes from hyper." },
+  { term = "Wrapthrough", text = "The outside leg wraps behind the standing leg. Comes from hyper." },
+  { term = "Missleg", text = "The free leg drops as if to land, then rebounds up." },
+  { term = "Rapid", text = "Land on one foot and jump off it at once." },
+  { term = "Carrythrough", text = "A swingthrough with a pivot or small step." },
+  { term = "Vanish", text = "Step out in the order you landed: left-right, left-right." },
+  { term = "Reversal", text = "Step out in the opposite order: left-right, right-left." },
+  { term = "Redirect", text = "A reversal with one extra step." },
+  { term = "Skip", text = "A vanish with a hop in between." },
+]

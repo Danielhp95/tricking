@@ -1,0 +1,787 @@
+# Corrections to the YouTube tutorials that tools/tutorials.py finds.
+
+# What teachers call a trick, besides its name and other names.
+[names]
+full-twist = ["Full", "Backflip 360"]
+gainer-flash = ["Gainer"]
+snapu = ["Snapuswipe"]
+gainer-tuck = ["Standing Gainer"]
+tornado-sidekick = ["360 Side Kick"]
+butterfly-twist-shuriken = ["Shuriken Twist"]
+
+# Channels whose "breakdowns" show tricks rather than teach them.
+[channels]
+drop = ["Best of Tricking"]
+tricking = ["Johzuke", "BAHT", "Move With Mendoza", "Trickbox Project", "Kojos Trick Lab", "Zak Ferguson", "federico00"]
+
+# The languages to keep besides English. The app names them beside the teacher.
+[languages]
+keep = ["Spanish", "French", "Chinese"]
+
+# The teachers, or single videos by their ids, that are not in English.
+[languages.teachers]
+Spanish = ["T-man Tricking", "Pandinus LR", "pandinus000", "Ciro Movs", "soulflip .freerun", "pkresorteoficial 👽", "Cheer Channel TV"]
+Polish = ["Trickbox Project"]
+Hindi = ["HYPERHOOK AASHISH [OFFICIAL]", "AMIT ALL FLIP Return", "Trickster obaid "]
+Japanese = ["Taka Sakurai", "きよしろーという。", "kiyoshiro"]
+Portuguese = ["Brasil Trix", "Borrachinha - Capoeira", "Professora Borrachinha", "Mikael Combate"]
+German = ["Spinnenmann", "Maxi & Fausi"]
+Russian = ["Это - Tricking!", "Vitaly Mairon"]
+Czech = ["Attila3run"]
+Thai = ["Hopper Blog"]
+
+# Tricks that share a name with something else: a video must also say it is about tricking.
+[ambiguous]
+names = ["slice", "lonestar", "frappe", "popcorn", "sheep-shearer", "butter-knife", "macaron", "scrubba", "sideswipe", "spyder", "sidewinder",
+         "tornado", "machine", "cali-roll", "swing-360", "hurricane-kick", "scoot", "boxcutter", "lotus-doubleleg", "transformer"]
+
+# Videos that match but do not teach the trick.
+[drop]
+1OpBrFtKm6k = "a macaco"
+Qq82ixkBIWs = "a cheat 720 by another name"
+cqyJ9zeXJmE = "shows it, does not teach it"
+yU00IsQigwI = "kite surfing"
+PunDXFcRm_k = "shows it, does not teach it"
+RTq9nQh6xvM = "the dance valdez, from sitting"
+eLYAZ0BzNj0 = "animates a stick figure"
+ZsPwVuVsQyY = "a video game"
+gV8HCX3uurM = "a tornado kick by another name"
+m553M4xbBj8 = "shows a combo"
+PpSBLtt-iiY = "Van Damme's jump spin kick"
+j_bvkFLXWFs = "a knife trick"
+DIHeqElKu1I = "shows it, does not teach it"
+rQtzVztS09s = "the dance valdez, from sitting"
+uScED2vykXs = "the dance valdez, from sitting"
+J7f_X3hjU5I = "the dance valdez, from sitting"
+oCW_Pf30ddU = "about the fighter Kimbo Slice"
+A8nRUU1vMhU = "a spider cartwheel"
+AaOToVH_88w = "a combo"
+pcF8vPTFOeI = "the same video uploaded twice"
+
+# The videos for a trick, chosen by hand from those found, best first. None at all: the page uses the base trick's, or a search.
+[pick]
+aerial = ["uioRo5S3SAM", "d39xLrtOtFQ", "LUF8tQR_Plo"]
+cartwheel = ["miVdKl3Ih2Q", "bxAckD4PiTI", "GAbIx6oQAv4"]
+one-handed-cartwheel = ["E87oiDd1L10", "QvJveqtCe-0"]
+pop-360 = ["8gpI93X8CZ0", "_CMPi45t-30", "peyxDmWkVuo"]
+pop-tornado = ["Ld8MpflmDF0", "9W1GLuNuMws", "jts9ZMaYMfA"]
+pop-540 = ["NaTcvpNECEw"]
+tornado = ["_WHdL-YjoA8", "b0kc_Xu7qQQ", "E5-i_WUnglo"]
+skip-hook = ["cV7elaFlreY", "oWksGyIgJZE", "bG6GQN8tKK0"]
+front-tuck = ["VsqsGzLVpPA", "85AC_VUyTak", "z2Lcq2KIIAc"]
+butterfly-kick = ["z3sTXIEsmCs", "6_-K7LwLV2Q", "bu_F7trIlrs"]
+butterfly-twist = ["ahOFZ-to8XY", "Zb9O2Gcq7sc", "F88oPiATPq8"]
+corkscrew = ["-VCnHIsfEAQ", "pn6_vTVeDY4", "_zKnLJATnT4"]
+boxcutter = ["9x7PnzC3TNY", "l65jYRQbluE", "VmAuyedkqDo"]
+corkscrew-round = ["Lav5eDXej34", "7lHZasdHS2c", "8rLNVLOq6iw"]
+gainer-flash = ["3P88hOx1L3o", "jCwVGUauTIo", "NpKYvL5hjF0"]
+arabian = ["UIh1h8GMSaA", "YiYf_vzz3ng", "P4aaH4vCgLg"]
+full-twist = ["nvdZ5U2OOEY", "bQLAJ3IrR-Y", "RZrSNPmVcJE"]
+
+# Videos found by hand: ones the search missed, or that teach more tricks than their title says.
+[[extra]]
+id = "sFIdwUIl6HI"
+title = "15 SECOND TUTORIAL: BROKEN RAIZ"
+channel = "Movement Center NL"
+seconds = 31
+tricks = ["broken-touchdown-raiz"]
+
+[[extra]]
+id = "33xtPD6vVWs"
+title = "Tutorial - How to do a GOOD Barani (front flip half twist) w/ Olympic Silver Medallist David Morris"
+channel = "David Morris Aerial Skier"
+seconds = 448
+tricks = ["front-half"]
+
+[[extra]]
+id = "gkTVcd8I20s"
+title = "Barani tutorial, AKA front half-EASY FLIP!"
+channel = "Flipping Awesome Tricks"
+seconds = 424
+tricks = ["front-half"]
+
+[[extra]]
+id = "vxdr4vY_QnQ"
+title = "Front twisting tutorial: how to half, full, rudi."
+channel = "Tumble Sensei"
+seconds = 201
+tricks = ["front-half", "front-full"]
+
+[[extra]]
+id = "B9GLpbqsQ3c"
+title = "Front Full Twist Just Like A Gymnast!"
+channel = "Toby McCarthy"
+seconds = 390
+tricks = ["front-full"]
+
+[[extra]]
+id = "AqNG7a-97ns"
+title = "Frontflip + Twist | How to Frontfull (easiest way)"
+channel = "Chris Flipz"
+seconds = 339
+tricks = ["front-full"]
+
+[[extra]]
+id = "oLZFbbbRbuE"
+title = "How to Webster 180/Aerial Twist Off Anything  - Freerunning Tutorial"
+channel = "Huan Lin"
+seconds = 187
+tricks = ["webster-half"]
+
+[[extra]]
+id = "BE5tzOcem64"
+title = "Feilong - Tricking Tutorial"
+channel = "Andrew Bennett (Tricking Basics)"
+seconds = 361
+tricks = ["pop-feilong"]
+
+[[extra]]
+id = "hqndVpbiwuI"
+title = "Feilong Roundhouse Kick Tutorial (Scott 'Boyka' Adkins Signature Move) | GNT How to"
+channel = "Ginger Ninja Trickster"
+seconds = 287
+tricks = ["pop-feilong"]
+
+[[extra]]
+id = "9W1GLuNuMws"
+title = "Introduction Into Vertical Spin Kicks | Pop 180 Crescent | Pop Tornado | Fei-Long"
+channel = "Mastering Tricking 22"
+seconds = 254
+tricks = ["pop-feilong", "pop-tornado"]
+
+[[extra]]
+id = "Wp8LFD3sRGg"
+title = "Pop 360 Kicks | Green Belt Tricking"
+channel = "Mastering Tricking 22"
+seconds = 566
+tricks = ["backside-720"]
+
+[[extra]]
+id = "TD6qu_MEKrc"
+title = "Learning The Cheat 1260 Kick"
+channel = "Drekn"
+seconds = 259
+tricks = ["cheat-1260"]
+
+[[extra]]
+id = "Ed9pkO2lBYs"
+title = "How to Swing 180 Round | Tricking Tutorial"
+channel = "Upraiz Tricking"
+seconds = 206
+tricks = ["skip-tornado"]
+
+[[extra]]
+id = "FYaDpotnKwM"
+title = "TUTORIAL: Corkscrew D-Leg Twist"
+channel = "BAHT"
+seconds = 55
+tricks = ["corkscrew-doubleleg-twist"]
+
+[[extra]]
+id = "2HI5QogtSmI"
+title = "Helicoptero Variation Tricking Tutorial - Aerial / Popflash / Gainer Heli"
+channel = "Johzuke"
+seconds = 251
+tricks = ["aerial-helicoptero", "gainer-helicoptero", "flash-helicoptero"]
+
+[[extra]]
+id = "KMGdYv_bM_k"
+title = "DOUBLE LEG VARIATION - TRICKING TUTORIAL (Pop, Full and Cork D-leg)"
+channel = "Johzuke"
+seconds = 275
+tricks = ["full-doubleleg", "corkscrew-doubleleg"]
+
+[[extra]]
+id = "q_ePNNwjz8w"
+title = "How to Front Flip|Axe Kick Front Flip|Scissors Front Flip|by Infinite Tutorials"
+channel = "Infinite Tutorials"
+seconds = 80
+tricks = ["front-axe"]
+
+[[extra]]
+id = "WXsFkRtP5C0"
+title = "SHURIKEN Variation - Tricking TUTORIAL (Full, B-twist, Cork and more)"
+channel = "Johzuke"
+seconds = 530
+tricks = ["full-shuriken", "butterfly-twist-shuriken", "corkscrew-shuriken", "pop-360-shuriken"]
+
+[[extra]]
+id = "s2ckO8MeOlA"
+title = "Valdez Tutorial at All American Flames Gymnastix"
+channel = "Dom Lewis"
+seconds = 261
+tricks = ["valdez"]
+
+[[extra]]
+id = "rO-MVbsk8pI"
+title = "backhandspring tutorial + valdez and variations"
+channel = "Frost"
+seconds = 654
+tricks = ["valdez"]
+
+[[extra]]
+id = "08bHqQ9k6_U"
+title = "TAK+Takuraba TUTORIAL"
+channel = "Vaios Skretas"
+seconds = 442
+tricks = ["tak-full"]
+
+[[extra]]
+id = "7lHZasdHS2c"
+title = "How to Dragonfly Cork Round | Tricking Tutorial"
+channel = "Mastering Tricking 22"
+seconds = 740
+tricks = ["dragonfly-corkscrew", "corkscrew-round"]
+
+[[extra]]
+id = "wcZXFKCGKqY"
+title = "Dragonfly Variation Swing Tutorial"
+channel = "Mastering Tricking 22"
+seconds = 258
+tricks = ["dragonfly-corkscrew"]
+
+[[extra]]
+id = "Lav5eDXej34"
+title = "Swing 900 & Corkscrew Roundhouse Tutorial | GNT How to"
+channel = "Ginger Ninja Trickster"
+seconds = 239
+tricks = ["corkscrew-round"]
+
+[[extra]]
+id = "3n8WR-cgssQ"
+title = "HOW TO HYPERCORK | TRICKING TUTORIAL"
+channel = "4EVER FLYING"
+seconds = 236
+tricks = ["corkscrew-hyper"]
+
+[[extra]]
+id = "OSSGIlHxo0g"
+title = "TUTORIAL: Cork Swipe Knife"
+channel = "BAHT"
+seconds = 67
+tricks = ["corkscrew-swipe"]
+
+[[extra]]
+id = "yc4hcRGws90"
+title = "Learn Cork Swipeknife and Cork Switchblade in 1 MINUTE!!!"
+channel = "Zak Ferguson"
+seconds = 65
+tricks = ["corkscrew-swipeknife"]
+
+[[extra]]
+id = "bf0Wt3H5s6Y"
+title = "AERIAL | Trick of the Week #6"
+channel = "Mastering Tricking 22"
+seconds = 684
+tricks = ["kaydem"]
+
+[[extra]]
+id = "bf8C4_8btQM"
+title = "M. Guthrie - tutorial rocket boi"
+channel = "powermovetricks"
+seconds = 362
+tricks = ["rocketboi"]
+
+[[extra]]
+id = "_Dl5q0adwks"
+title = "Back Flip Full Down Tutorial By Bob Reese"
+channel = "Bob Reese"
+seconds = 58
+tricks = ["full-down"]
+
+[[extra]]
+id = "d5XorVrG2xM"
+title = "TUMBLING PROGRESIONES - PATADA GIRO KICK FULL/ DOUBLE"
+channel = "Cheer Channel TV"
+seconds = 387
+tricks = ["kick-full"]
+
+[[extra]]
+id = "XOjc0ZSq2T8"
+title = "FULL IRONMAN - Tutorial de Tricking en Español"
+channel = "T-man Tricking"
+seconds = 133
+tricks = ["full-up"]
+
+[[extra]]
+id = "EFyrcXRlzgg"
+title = "Wrap Triple Full Tips | Trick Tips Tuesday 2"
+channel = "Mastering Tricking 22"
+seconds = 788
+tricks = ["wrap-triple-full", "wrap-double-full"]
+
+[[extra]]
+id = "AGmmJUiyRTA"
+title = "BACK TWISTING TUTORIAL! How to Single, Double, and Triple Full!"
+channel = "lel m8"
+seconds = 391
+tricks = ["triple-full"]
+
+[[extra]]
+id = "Jirjo7fQul4"
+title = "Triple Full, Cork, & B-Twist Tricking Tips | Student of the Community"
+channel = "Mastering Tricking 22"
+seconds = 511
+tricks = ["triple-full"]
+
+[[extra]]
+id = "6vABjNJQvpg"
+title = "Gainer Tutorial (pkout)"
+channel = "PKOUT_Tutorials"
+seconds = 148
+tricks = ["gainer-tuck"]
+
+[[extra]]
+id = "Wr96V5ZHN28"
+title = "GAINER TUTORIAL"
+channel = "Anthoz97"
+seconds = 370
+tricks = ["gainer-tuck"]
+
+[[extra]]
+id = "uioRo5S3SAM"
+title = "How To Aerial | Tricking Tutorial"
+channel = "Mastering Tricking 22"
+seconds = 521
+tricks = ["aerial"]
+
+[[extra]]
+id = "d39xLrtOtFQ"
+title = "Aerial Tutorial (No Handed Cartwheel) | GNT How to"
+channel = "Ginger Ninja Trickster"
+seconds = 280
+tricks = ["aerial"]
+
+[[extra]]
+id = "miVdKl3Ih2Q"
+title = "Cartwheel Tutorial (For Beginners to Advanced) | GNT How to"
+channel = "Ginger Ninja Trickster"
+seconds = 222
+tricks = ["cartwheel"]
+
+[[extra]]
+id = "bxAckD4PiTI"
+title = "Basic Tricking | Cartwheel | The Mastering Series"
+channel = "Mastering Tricking 22"
+seconds = 287
+tricks = ["cartwheel"]
+
+[[extra]]
+id = "8gpI93X8CZ0"
+title = "How to Pop 360 Kick | A Tricking Tutorial for a Cool and Easy Beginner Trick"
+channel = "Zak Ferguson"
+seconds = 854
+tricks = ["pop-360"]
+
+[[extra]]
+id = "peyxDmWkVuo"
+title = "Pop 360 Tutorial : Tricking : Learn Martial Arts Tricking Here!"
+channel = "Connor Simon"
+seconds = 264
+tricks = ["pop-360"]
+
+[[extra]]
+id = "Ld8MpflmDF0"
+title = "How to Pop 180 Round | Tricking Tutorial"
+channel = "Upraiz Tricking"
+seconds = 148
+tricks = ["pop-tornado"]
+
+[[extra]]
+id = "_WHdL-YjoA8"
+title = "How to Tornado Kick | A Step by Step Tutorial for Tricking"
+channel = "Zak Ferguson"
+seconds = 543
+tricks = ["tornado"]
+
+[[extra]]
+id = "E5-i_WUnglo"
+title = "Tornado Kick Tutorial | Yellow Belt Tricking"
+channel = "Mastering Tricking 22"
+seconds = 657
+tricks = ["tornado"]
+
+[[extra]]
+id = "oWksGyIgJZE"
+title = "Skip hook tutorial-Tricking Ireland"
+channel = "TrickingIreland"
+seconds = 155
+tricks = ["skip-hook"]
+
+[[extra]]
+id = "bG6GQN8tKK0"
+title = "Introduction to Tricking Series - Step Over Hook"
+channel = "Andrew Bennett (Tricking Basics)"
+seconds = 433
+tricks = ["skip-hook"]
+
+[[extra]]
+id = "hwCng8uR9OI"
+title = "How to Transformer (Machine) | Tricking Basics Tutorial"
+channel = "Upraiz Tricking"
+seconds = 153
+tricks = ["machine"]
+
+[[extra]]
+id = "VsqsGzLVpPA"
+title = "How to Front Tuck | Front Flip Tricking Tutorial"
+channel = "Mastering Tricking 22"
+seconds = 601
+tricks = ["front-tuck"]
+
+[[extra]]
+id = "z3sTXIEsmCs"
+title = "Butterfly Kick Tutorial (B-Kick) | GNT How to"
+channel = "Ginger Ninja Trickster"
+seconds = 173
+tricks = ["butterfly-kick"]
+
+[[extra]]
+id = "Zb9O2Gcq7sc"
+title = "HOW TO BTWIST | Butterfly Twist | Tricking Tutorial"
+channel = "Plan Zero"
+seconds = 411
+tricks = ["butterfly-twist"]
+
+[[extra]]
+id = "F88oPiATPq8"
+title = "How to Butterfly Twist | Tricking Tutorial"
+channel = "Mastering Tricking 22"
+seconds = 649
+tricks = ["butterfly-twist"]
+
+[[extra]]
+id = "-VCnHIsfEAQ"
+title = "How to Cork | An In Depth Corkscrew Tutorial For Tricking"
+channel = "Zak Ferguson"
+seconds = 2420
+tricks = ["corkscrew"]
+
+[[extra]]
+id = "pn6_vTVeDY4"
+title = "HOW TO CORK l The easy way"
+channel = "Kojos Trick Lab"
+seconds = 274
+tricks = ["corkscrew"]
+
+[[extra]]
+id = "VmAuyedkqDo"
+title = "TUTORIAL: Cork Hyperhook (Boxcutter Kick)"
+channel = "BAHT"
+seconds = 61
+tricks = ["boxcutter"]
+
+[[extra]]
+id = "3P88hOx1L3o"
+title = "HOW TO GAINER FLASH (Cheat Gainer / Kick The Moon) | Tricking Tutorial"
+channel = "Plan Zero"
+seconds = 375
+tricks = ["gainer-flash"]
+
+[[extra]]
+id = "jCwVGUauTIo"
+title = "How to Gainer Flash | Tricking Tutorial"
+channel = "Zak Ferguson"
+seconds = 912
+tricks = ["gainer-flash"]
+
+[[extra]]
+id = "UIh1h8GMSaA"
+title = "Standing Arabian Tutorial (Back Flip 180) | Fraser Malik How to"
+channel = "Ginger Ninja Trickster"
+seconds = 137
+tricks = ["arabian"]
+
+[[extra]]
+id = "YiYf_vzz3ng"
+title = "Learn to Arabian in 5 Minutes | Easy Flips Tutorial"
+channel = "Plan Zero"
+seconds = 272
+tricks = ["arabian"]
+
+[[extra]]
+id = "bQLAJ3IrR-Y"
+title = "Cart Full TUTORIAL"
+channel = "Johzuke"
+seconds = 512
+tricks = ["full-twist"]
+
+[[extra]]
+id = "tNd2GUU89_I"
+title = "Tutorial para el Scissor (Aerial+Gainer)"
+channel = "Ciro Movs"
+seconds = 218
+tricks = ["aerial-scissor"]
+
+[[extra]]
+id = "jRrV93i1Iog"
+title = "Touchdown A-Twist/B-Twist Tutorial"
+channel = "Mastering Tricking 22"
+seconds = 550
+tricks = ["touchdown-butterfly-twist"]
+
+[[extra]]
+id = "ZjGE7PNXiio"
+title = "DANIEL STERLING vOL. 4 TEACHING THE DOUBLE LEG VERTICAL SIDEKICK"
+channel = "Black and Blue Video"
+seconds = 316
+tricks = ["doubleleg-sidekick"]
+
+[[extra]]
+id = "q71AptmfVok"
+title = "Mastering the Helicoptero Cartwheel (Soft Acrobatics, Capoeira)"
+channel = "Nil Teisner"
+seconds = 863
+tricks = ["helicoptero"]
+
+[[extra]]
+id = "JR36Pddg6es"
+title = "How to Full on Trampoline + How to Full Round and Full Dleg!"
+channel = "Zak Ferguson"
+seconds = 1100
+tricks = ["full-round"]
+
+[[extra]]
+id = "KOwE6pe8eVQ"
+title = "Tumbling Tutorial: the Double Arabian"
+channel = "Tumble Sensei"
+seconds = 271
+tricks = ["double-arabian"]
+
+[[extra]]
+id = "sO2Qgh_4OuE"
+title = "BACKSIDE 900 HYPER na trampolinie [TUTORIAL] PL"
+channel = "Trickbox Project"
+seconds = 255
+tricks = ["backside-900-hyper"]
+
+[[extra]]
+id = "lIqk9sUHww0"
+title = "CARTWHEEL backside 720 feilong/pop feilong [TUTORIAL] PL"
+channel = "Trickbox Project"
+seconds = 160
+tricks = ["backside-900-feilong"]
+
+[[extra]]
+id = "mU1czO-a1ig"
+title = "POP 540 KICK [TUTORIAL] PL"
+channel = "Trickbox Project"
+seconds = 201
+tricks = ["pop-540"]
+
+[[extra]]
+id = "NaTcvpNECEw"
+title = "Tutorial Pop 540"
+channel = "Pandinus LR"
+seconds = 78
+tricks = ["pop-540"]
+
+[[extra]]
+id = "uNj_wSAI9gU"
+title = "SAILOR GUMBI [TUTORIAL] PL"
+channel = "Trickbox Project"
+seconds = 168
+tricks = ["sailor-gumbi"]
+
+[[extra]]
+id = "oVxn5e55LtQ"
+title = "M. Guthrie - tutorial touchdown full"
+channel = "powermovetricks"
+seconds = 438
+tricks = ["touchdown-full"]
+
+[[extra]]
+id = "GGbU-kFx8eM"
+title = "Td full twist tutorial"
+channel = "Taka Sakurai"
+seconds = 368
+tricks = ["touchdown-full"]
+
+[[extra]]
+id = "mexwvWbt7G4"
+title = "full mega round tutorial by taka"
+channel = "Taka Sakurai"
+seconds = 173
+tricks = ["full-late-round"]
+
+[[extra]]
+id = "5KUVa4ncUJU"
+title = "Learn This Epic Flip I Stole From the Trickers (Full Broken Tutorial)"
+channel = "GAVIN JAY"
+seconds = 194
+tricks = ["broken-full"]
+
+[[extra]]
+id = "8IlJf540faI"
+title = "M. Guthrie - tutorial c9 dleg twist"
+channel = "powermovetricks"
+seconds = 380
+tricks = ["cheat-900-doubleleg-twist"]
+
+[[extra]]
+id = "8o5oHbecc7o"
+title = "21. Tutorial Swing 360 ( wushu kung fu )"
+channel = "Pandinus LR"
+seconds = 130
+tricks = ["swing-360"]
+
+[[extra]]
+id = "MrB9sfF9664"
+title = "Tips for Full-In Back-Out (Trampoline Edition)"
+channel = "Chris Cernohous"
+seconds = 187
+tricks = ["full-in-back-out"]
+
+[[extra]]
+id = "86RjPBgrnlw"
+title = "How to do a Machine|Transformer|Gorilla Tricking Tutorial"
+channel = "Zak Ferguson"
+seconds = 584
+tricks = ["machine"]
+
+[[extra]]
+id = "CFjQfbSf7rA"
+title = "FULL D LEG TWIST TUTORIAL// KITETRICKING"
+channel = "kitetricking"
+seconds = 124
+tricks = ["full-doubleleg-twist"]
+
+[[extra]]
+id = "E7BOTLVnkwQ"
+title = "BLASTERSCOOT [TUTORIAL] PL"
+channel = "Trickbox Project"
+seconds = 208
+tricks = ["blasterscoot"]
+
+[[extra]]
+id = "J4sDPNoU4nY"
+title = "BACKSIDE 1260 na trampolinie [TUTORIAL] PL"
+channel = "Trickbox Project"
+seconds = 308
+tricks = ["backside-1260"]
+
+[[extra]]
+id = "iovTmTdXDEI"
+title = "BACKSIDE 720 [TUTORIAL] PL"
+channel = "Trickbox Project"
+seconds = 242
+tricks = ["backside-720"]
+
+[[extra]]
+id = "nitiU-5Clg8"
+title = "54. Tutorial Backside 720"
+channel = "Pandinus LR"
+seconds = 115
+tricks = ["backside-720"]
+
+[[extra]]
+id = "K7omtOLktyc"
+title = "Double backflip tutorial(trampoline)"
+channel = "Chris Cernohous"
+seconds = 205
+tricks = ["double-back-tuck"]
+
+[[extra]]
+id = "G1WGQrQmdFo"
+title = "Au trocado//A-twist gumbi tutorial PL"
+channel = "Trickbox Project"
+seconds = 172
+tricks = ["aerial-twist-gumbi"]
+
+[[extra]]
+id = "vjhK9RP20DY"
+title = "15 SECOND TUTORIAL: CHEAT 720 DOUBLE"
+channel = "Movement Center NL"
+seconds = 30
+tricks = ["cheat-720-double"]
+
+[[extra]]
+id = "JkdwZD3oIRU"
+title = "How to Aerial Scissor / Au Tesoura (Tutorial in Portuguese)"
+channel = "Brasil Trix"
+seconds = 400
+tricks = ["aerial-scissor"]
+
+[[extra]]
+id = "vTq4-fo2dwI"
+title = "Matt Federico b-twist Shuriken Tutorial"
+channel = "federico00"
+seconds = 151
+tricks = ["butterfly-twist-shuriken"]
+
+[[extra]]
+id = "cb_o2cp_iDw"
+title = "Mastering E-Kick | Tips & Combos"
+channel = "Mastering Tricking 22"
+seconds = 567
+tricks = ["e-kick"]
+
+[[extra]]
+id = "FGRcq4QiX0Y"
+title = "78. E kick Tutorial"
+channel = "Pandinus LR"
+seconds = 136
+tricks = ["e-kick"]
+
+[[extra]]
+id = "8EvkT6L2Rbk"
+title = "Tips on Cork SnapuSwipe | Student of the Community"
+channel = "Mastering Tricking 22"
+seconds = 749
+tricks = ["corkscrew-snapu"]
+
+[[extra]]
+id = "_GFD5TjWfbA"
+title = "How to Butterknife | 3 Method Tricking Tutorial for Butterfly Hook"
+channel = "Zak Ferguson"
+seconds = 1136
+tricks = ["butter-knife"]
+
+[[extra]]
+id = "lB4QH1mSRrs"
+title = "TUTORIAL: Frontswing Kackroll (Caliroll)"
+channel = "BAHT"
+seconds = 150
+tricks = ["cali-roll"]
+
+[[extra]]
+id = "zPdCcVgl3fE"
+title = "M. Guthrie - tutorial crash moon"
+channel = "powermovetricks"
+seconds = 356
+tricks = ["crashmoon"]
+
+[[extra]]
+id = "Tj9xWecBOf0"
+title = "[TBT] Flashknife tutorial [S02E63]"
+channel = "Trickbox Project"
+seconds = 90
+tricks = ["flash-knife"]
+
+[[extra]]
+id = "lIypsxXuRPs"
+title = "[TBT] Fullswipe tutorial [S02E29]"
+channel = "Trickbox Project"
+seconds = 112
+tricks = ["full-swipe"]
+
+[[extra]]
+id = "j70x5pUW8Dg"
+title = "[TBT] Fullswipe knife tutorial [S02E30]"
+channel = "Trickbox Project"
+seconds = 213
+tricks = ["full-swipeknife"]
+
+[[extra]]
+id = "litZcT0NCjc"
+title = "How to Palm Kick | Tricking Tutorial"
+channel = "Zak Ferguson"
+seconds = 666
+tricks = ["palmkick"]
+
+[[extra]]
+id = "cANbltQ-_Jg"
+title = "Easily learn how to PALM KICK - Beginner Tricking Tutorial by William Irizarry"
+channel = "William Irizarry"
+seconds = 89
+tricks = ["palmkick"]

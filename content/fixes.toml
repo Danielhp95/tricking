@@ -1,0 +1,28 @@
+# What Loopkicks' site gets wrong, put right here.
+
+# Clips whose address on the page differs from the real one.
+[clips]
+360-dive-roll = "forward/frontflip/360Diveroll.mp4"
+720-dive-roll = "forward/frontflip/720Diveroll.mp4"
+full-mcdirty = "backward/full/fullMcDirty.mp4"
+
+# Prerequisites of one trick, replaced outright.
+[needs_of]
+swing-900-sidekick = ["Swing 900"]  # the page names the trick itself
+
+# Prerequisites as written on the site -> the name of the trick they mean.
+[needs]
+"Backisde 900 Hyper" = "Backside 900 Hyper"
+"Dragonfly Double Corkcrew" = "Dragonfly Double Corkscrew"
+"Backwards Roll" = "Backward Roll"
+"Foward Roll" = "Forward Roll"
+"Full In" = "Full-In Back-Out"
+"Gainer" = "Gainer Flash"
+"Wrap Full Shuriken Cutter" = "Wrap Full Shuriken Hyperhook"
+
+# Clips the glossary uses that belong to no trick.
+[glossary_clips]
+stance-complete = "learnmore-stances/leftCorkscrewComplete.mp4"
+stance-hyper = "learnmore-stances/leftCorkscrewHyper.mp4"
+stance-mega = "learnmore-stances/leftCorkscrewMega.mp4"
+stance-semi = "learnmore-stances/leftCorkscrewSemi.mp4"

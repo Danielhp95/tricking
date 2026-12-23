@@ -1,0 +1,58 @@
+# Vertical Kicks: Swing
+
+skip-hook
+- Wind up, swing knee up and over
+- Jump as the knee rises
+- Whip head over shoulder, find the target
+- Switch legs in the air, chamber sideways
+- Kick once hips face away, drag it across
+- Lean torso back, not down, to balance
+
+skip-tornado
+- Step round, back to target, arms behind you
+- Swing arms and kicking leg through together
+- Jump and turn, finding the target
+- Chamber the knee just before you kick
+- Round kick, toes pointed
+
+swing-360
+- Swing knee up and over as you pivot
+- Jump off the support leg, spot the target
+- Sweep the outside leg high, hips open
+- Keep the inside leg bent and tight
+- Drive the kicking foot down behind you
+- Land both feet together
+
+swing-900
+- Step or scoot in, swing inside leg up
+- Let the knee lead, then jump
+- Arms folded in, knees tight
+- Lean back slightly, spot the target
+- Turn the outside knee out, hips open
+- Round kick from chamber, land on ball of foot
+
+swing-900-sidekick < swing-900
+- Spot the target a touch earlier
+- Chamber the knee high, hips side-on
+- Push the heel straight out, foot flat
+- Pull the knee back before you land
+
+swing-900-knife < swing-900
+- Round kick early, at the top
+- Snap it back, keep hook leg tucked
+- Whip head round to the target again
+- Hook through, land on the inside leg
+
+swing-1080
+- Swing inside leg up, then jump
+- Fold arms in, stay tucked
+- Eyes on target, chest stays up
+- Pump inside knee to line up hips
+- Find the target again, drive heel through
+- Chamber again, land on the inside leg
+
+swing-1260 < swing-900
+- Swing bigger, jump taller
+- Stay wrapped through a second full spin
+- Keep the chest up: no flip
+- Round kick on the last spot

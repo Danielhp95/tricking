@@ -1,0 +1,217 @@
+# Vertical Kicks: Pop. A line "trick < base" means: everything the base needs, and these.
+# Core tricks follow published tutorials; variations are drafts.
+
+pop-tornado
+- Wind up away from the spin, then dip
+- Jump off both feet, arms up
+- Look round, arms in, legs together
+- Stay tight until you see the target
+- Lift outside knee, then turn it out
+- Switch legs, round kick through the target
+
+pop-360
+- Eyes on target, feet close, quick dip
+- Jump up hard, then whip eyes to target
+- Lift a straight outside leg, toes pointed
+- Sweep it right across, knee to the sky
+- Swipe it down, land both feet together
+
+pop-360-shuriken < pop-360
+- Kick a beat earlier, still rising
+- Swing the leg over and straight down
+- Tuck the inside leg out of the way
+- Land on the kicking foot alone
+
+pop-feilong
+- Jump up before you lift the legs
+- Drive hips and shoulders up, spot the target
+- Throw a high, floaty outside crescent
+- Turn that hip out as the leg drops
+- Let the drop drive your inside knee up
+- Round kick through, land on the outside leg
+
+pop-feilong-knife < pop-feilong
+- Snap the round out and back fast
+- Keep turning: head leads, hips follow
+- Chamber the outside knee high again
+- Hook heel through, land on the inside leg
+
+pop-540 < pop-tornado
+- Drive outside knee up, then across
+- Kick at the top of the jump
+- Carry the kick through, don't stop it
+- Tuck the outside leg out of the way
+- Land on ball of kicking foot, still turning
+
+backside-720
+- Start backside, arms wound away from the spin
+- Jump off both feet, inside knee drives up
+- Turn head, arms and hips together
+- Spot the target, chamber the hook
+- Lean back slightly, hook through the target
+- Pull arms against the kick to hang
+
+backside-900
+- Dip with chest up, arms wound back
+- Jump straight up before you spin
+- Throw rear hip through, wrap arms tight
+- Stay tall and tight, never lean back
+- Raise the knee just before facing the target
+- Round kick late, land on the outside leg
+
+backside-900-sidekick < backside-900
+- Spot the target a touch earlier
+- Chamber the knee high, hips side-on
+- Push the heel straight out, foot flat
+- Pull the knee back before you land
+
+backside-900-feilong < backside-900
+- Open slightly early to fit two kicks
+- Sweep a straight outside leg across first
+- Turn that hip out as it drops
+- Let the drop drive the round kick
+
+pop-720
+- Carry speed in, arms wound back
+- Jump off both feet, pull in tight
+- Look over your shoulder, keep turning
+- Pump inside knee to open the hips
+- Spot the target again before you hook
+- Tip back slightly, drive the heel through
+
+pop-720-double < pop-720
+- Throw the first outside kick on the rise
+- Straighten it, then fold it fast
+- Keep the head turning between kicks
+- Chamber high again, hook heel through
+
+pop-360-gyro < pop-360
+- Set higher than a normal Pop 360
+- Finish the kick before you twist again
+- Pull the leg down under you
+- Snap arms in, look over your shoulder
+- Stay upright, land on both feet
+
+backside-900-hyper < backside-900
+- Kick at the top, not coming down
+- Carry the kick through and down
+- Tuck the outside leg out of the way
+- Land on ball of kicking foot, still turning
+
+backside-1080
+- Arms wound back, feet planted until takeoff
+- Drive rear hip through, pull arms in
+- Spot the target once, keep spinning
+- Spot again, pump the inside knee
+- Hook with the outside leg, still high
+- Chamber again, land on the inside leg
+
+backside-900-knife < backside-900
+- Round kick early, at the top
+- Snap it back, don't let it hang
+- Keep the hook leg tucked until then
+- Whip head round to the target again
+- Hook through, land on the inside leg
+
+pop-900
+- Carry speed in, arms wound back
+- Jump straight up before you spin
+- Wrap tight, ankles crossed, core braced
+- Spot once, keep turning, spot again
+- Pump outside knee to turn the hips
+- Round kick last, land on the outside leg
+
+pop-360-gyro-round < pop-360-gyro
+- Rise first: you need all the height
+- Stay wrapped until you see the target
+- Lift the outside knee, turn that hip out
+- Round kick through, land on the outside leg
+
+pop-360-gyro-doubleleg < pop-360-gyro
+- Keep legs together through the extra spin
+- See the target, lift both legs
+- Sweep them across, toes pointed
+- Push the feet down under you
+
+pop-900-hyper < pop-900
+- Kick a beat earlier than usual
+- Carry the round through and down
+- Tuck the outside leg out of the way
+- Land on ball of kicking foot, still turning
+
+pop-1080 < pop-720
+- Set taller, chest up, before you wrap
+- Cross ankles and squeeze everything
+- Let the target go past once more
+- Hold the hook until you see it again
+
+backside-900-gyro < backside-900-hyper
+- Kick at the very top, leave time
+- Wait for the kick to come down
+- Pull the kicking leg under you
+- Wrap arms low and tight, look round
+- Land on the outside leg
+
+backside-1080-shuriken < backside-1080
+- Kick a straight crescent, not a hook
+- Lift it while you are still rising
+- Swing it over and straight down
+- Tuck the inside leg out of the way
+- Land on the kicking foot
+
+backside-1260
+- Shoulders up, chest up, eyes on target
+- Cross ankles, squeeze core and glutes
+- Keep spinning past the 900 and 1080 points
+- See target, pump outside knee, hips turn
+- Drive the round through, chamber again
+- Land on ball of outside foot
+
+backside-1260-feilong < backside-1260
+- Open slightly early to fit two kicks
+- Sweep a straight outside leg across first
+- Turn that hip out as it drops
+- Let the drop drive the round kick
+
+backside-1260-wackknife < backside-1260
+- Open your arms to stop the spin
+- Hips and chest square to the target
+- Swing the inside leg across, outside to in
+- Switch from the hips, outside leg kicks out
+- Land on the inside leg
+
+pop-1260 < pop-900
+- Set taller: height buys the extra spin
+- Stay wrapped through the second spot
+- Kick only when the target comes round again
+- Open arms to stop the turn
+
+backside-1440 < backside-1080
+- Set higher, and wait before you wrap
+- Squeeze ankles, glutes and core
+- Let the target pass twice before hooking
+- Drive the heel through, land inside leg
+
+backside-1260-knife < backside-1260
+- Round kick early, while still high
+- Snap it straight back to chamber
+- Whip head round to the target again
+- Hook through, land on the inside leg
+
+backside-1260-feilong-knife < backside-1260-feilong
+- Keep the crescent and round quick
+- Snap the round straight back to chamber
+- Let the head lead the turn
+- Hook through, land on the inside leg
+
+pop-1440 < pop-1080
+- More run-up, same straight set
+- Stay wrapped through one more spin
+- Hook only when you see the target
+- Open arms to stop the turn
+
+backside-1620 < backside-1260
+- Turn all your speed into height
+- Wrap the instant you leave the floor
+- Stay rigid: any bend kills the spin
+- Kick on the last spot, not before

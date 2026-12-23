@@ -1,0 +1,2817 @@
+{
+ "360-cartwheel-twist": {
+  "w": 640,
+  "h": 640,
+  "seconds": 7.73
+ },
+ "360-dive-roll": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.32
+ },
+ "540": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.77
+ },
+ "540-gyro": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.7
+ },
+ "540-gyroknife": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.31
+ },
+ "720-dive-roll": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.96
+ },
+ "aerial": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.34
+ },
+ "aerial-helicoptero": {
+  "w": 640,
+  "h": 640,
+  "seconds": 7.8
+ },
+ "aerial-hook": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.74
+ },
+ "aerial-mega": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.42
+ },
+ "aerial-scissor": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 3.48
+ },
+ "aerial-sidewinder": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.83
+ },
+ "aerial-twist": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.16
+ },
+ "aerial-twist-doubleleg": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 3.94
+ },
+ "aerial-twist-gumbi": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.54
+ },
+ "aerial-twist-gumbi-helicoptero": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 9.58
+ },
+ "arabian": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.91
+ },
+ "arabian-axe": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.87
+ },
+ "arabian-half": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.92
+ },
+ "arabian-pike-snapu": {
+  "w": 720,
+  "h": 720,
+  "seconds": 8.83
+ },
+ "arabian-scissor": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.28
+ },
+ "arabian-scissor-half": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.16
+ },
+ "arabian-scissor-hyperhook": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.41
+ },
+ "arabian-scissor-round": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.24
+ },
+ "arabian-unhalf-in-back-out": {
+  "w": 640,
+  "h": 640,
+  "seconds": 7.33
+ },
+ "arabian-x-out": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.97
+ },
+ "back-handspring": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.24
+ },
+ "back-in-rocketboi-out": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.94
+ },
+ "back-in-squirrel-out": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.67
+ },
+ "back-in-x-out": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.24
+ },
+ "back-pike": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.87
+ },
+ "back-tuck": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.17
+ },
+ "backside-1080": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.57
+ },
+ "backside-1080-shuriken": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.6
+ },
+ "backside-1260": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.74
+ },
+ "backside-1260-feilong": {
+  "w": 640,
+  "h": 360,
+  "seconds": 8.07
+ },
+ "backside-1260-feilong-knife": {
+  "w": 720,
+  "h": 720,
+  "seconds": 9.7
+ },
+ "backside-1260-knife": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.96
+ },
+ "backside-1260-wackknife": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 7.64
+ },
+ "backside-1440": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.8
+ },
+ "backside-1620": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.97
+ },
+ "backside-720": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.07
+ },
+ "backside-900": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 7.74
+ },
+ "backside-900-feilong": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.54
+ },
+ "backside-900-gyro": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.48
+ },
+ "backside-900-hyper": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.64
+ },
+ "backside-900-knife": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.77
+ },
+ "backside-900-sidekick": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 3.5
+ },
+ "blasterscoot": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.34
+ },
+ "boxcutter": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.74
+ },
+ "boxcutter-turbo": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.21
+ },
+ "broken-full": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 3.6
+ },
+ "broken-scrubba": {
+  "w": 640,
+  "h": 360,
+  "seconds": 4.83
+ },
+ "broken-touchdown-raiz": {
+  "w": 640,
+  "h": 640,
+  "seconds": 4.73
+ },
+ "butter-knife": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.0
+ },
+ "butterfly-kick": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.97
+ },
+ "butterfly-kick-helicoptero": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 3.9
+ },
+ "butterfly-kick-helicoptero-round": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.84
+ },
+ "butterfly-kick-late-hook": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.92
+ },
+ "butterfly-kick-scissor": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.11
+ },
+ "butterfly-kick-switch": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.64
+ },
+ "butterfly-kick-switch-hyperhook": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.31
+ },
+ "butterfly-kick-terada-grab": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.51
+ },
+ "butterfly-twist": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.01
+ },
+ "butterfly-twist-axe": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.34
+ },
+ "butterfly-twist-double-round": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.3
+ },
+ "butterfly-twist-doubleleg": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.31
+ },
+ "butterfly-twist-doubleleg-twist": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.54
+ },
+ "butterfly-twist-feilong-swipe": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 8.24
+ },
+ "butterfly-twist-hawkeye": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.27
+ },
+ "butterfly-twist-hyper": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.34
+ },
+ "butterfly-twist-hyperhook": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 7.31
+ },
+ "butterfly-twist-in": {
+  "w": 640,
+  "h": 360,
+  "seconds": 13.3
+ },
+ "butterfly-twist-knife": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.6
+ },
+ "butterfly-twist-round": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.67
+ },
+ "butterfly-twist-round-late-round": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.58
+ },
+ "butterfly-twist-shurikane": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 7.53
+ },
+ "butterfly-twist-shuriken": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.31
+ },
+ "butterfly-twist-shuriken-hyperhook": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.87
+ },
+ "butterfly-twist-shuriken-twist": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.64
+ },
+ "butterfly-twist-snapu": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.77
+ },
+ "butterfly-twist-swipe": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.94
+ },
+ "butterfly-twist-twist-kick": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.71
+ },
+ "butterfly-twist-wackknife": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.32
+ },
+ "cali-roll": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.97
+ },
+ "cartwheel": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 14.61
+ },
+ "cartwheel-late-swipe": {
+  "w": 640,
+  "h": 640,
+  "seconds": 8.5
+ },
+ "cartwheel-twist": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 7.11
+ },
+ "cheat-1080": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.57
+ },
+ "cheat-1080-double": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 3.97
+ },
+ "cheat-1080-shuriken": {
+  "w": 640,
+  "h": 360,
+  "seconds": 10.7
+ },
+ "cheat-1260": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 7.77
+ },
+ "cheat-1260-double": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.3
+ },
+ "cheat-1260-doubleleg": {
+  "w": 640,
+  "h": 360,
+  "seconds": 10.3
+ },
+ "cheat-1260-hyper": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.0
+ },
+ "cheat-1440": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 9.63
+ },
+ "cheat-1620": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.67
+ },
+ "cheat-720": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.87
+ },
+ "cheat-720-double": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.71
+ },
+ "cheat-720-shuriken": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.79
+ },
+ "cheat-720-turbo": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 3.59
+ },
+ "cheat-720-twist": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.23
+ },
+ "cheat-720-twist-broken": {
+  "w": 640,
+  "h": 360,
+  "seconds": 8.37
+ },
+ "cheat-720-twist-hyperhook": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.04
+ },
+ "cheat-720-twist-round": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.67
+ },
+ "cheat-900": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 7.01
+ },
+ "cheat-900-crowd-awakener": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.97
+ },
+ "cheat-900-crowd-awakener-knife": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.27
+ },
+ "cheat-900-double": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.92
+ },
+ "cheat-900-double-hyper": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.5
+ },
+ "cheat-900-double-knife": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.87
+ },
+ "cheat-900-doubleleg": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.67
+ },
+ "cheat-900-doubleleg-twist": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.09
+ },
+ "cheat-900-feilong": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 3.88
+ },
+ "cheat-900-gyro": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.2
+ },
+ "cheat-900-hyper": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.6
+ },
+ "cheat-900-knife": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.0
+ },
+ "cheat-900-paraknife": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.74
+ },
+ "cheat-900-rodeo": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.96
+ },
+ "cheat-900-sidekick": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.63
+ },
+ "cheat-double-hook": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 7.07
+ },
+ "cheat-feilong": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 8.07
+ },
+ "corkscrew": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.01
+ },
+ "corkscrew-crowd-awakener": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.54
+ },
+ "corkscrew-crowd-awakener-hyper": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.51
+ },
+ "corkscrew-crowd-awakener-knife": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.47
+ },
+ "corkscrew-crowd-awakener-round": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.46
+ },
+ "corkscrew-doubleleg": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.34
+ },
+ "corkscrew-doubleleg-hyperhook": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.73
+ },
+ "corkscrew-doubleleg-late-round": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 10.24
+ },
+ "corkscrew-doubleleg-twist": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.36
+ },
+ "corkscrew-feilong": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 7.84
+ },
+ "corkscrew-feilong-knife": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.13
+ },
+ "corkscrew-kyro": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.55
+ },
+ "corkscrew-mcdirty": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.57
+ },
+ "corkscrew-round": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.17
+ },
+ "corkscrew-shuriken": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.44
+ },
+ "corkscrew-shuriken-kyro": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 8.98
+ },
+ "corkscrew-sidewinder": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 7.81
+ },
+ "corkscrew-skullsnapper": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.59
+ },
+ "corkscrew-snapu": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.57
+ },
+ "corkscrew-snapu-hyper": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.91
+ },
+ "corkscrew-swipe": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.81
+ },
+ "corkscrew-swipe-late-round": {
+  "w": 720,
+  "h": 720,
+  "seconds": 8.33
+ },
+ "corkscrew-swipe-late-swipe": {
+  "w": 720,
+  "h": 720,
+  "seconds": 9.93
+ },
+ "corkscrew-swipeknife": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.05
+ },
+ "corkscrew-wackknife": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.2
+ },
+ "crackknife": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 3.74
+ },
+ "crashmoon": {
+  "w": 640,
+  "h": 360,
+  "seconds": 8.17
+ },
+ "crowd-awakener": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.97
+ },
+ "crowd-awakener-knife": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.92
+ },
+ "dive-roll": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 7.14
+ },
+ "donut-boy": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.76
+ },
+ "donut-boy-hyperhook": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.34
+ },
+ "double-aerial-twist": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 3.84
+ },
+ "double-arabian": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.71
+ },
+ "double-back-tuck": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 3.67
+ },
+ "double-butterfly-twist": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 9.61
+ },
+ "double-butterfly-twist-hyper": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.04
+ },
+ "double-butterfly-twist-round": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.34
+ },
+ "double-butterfly-twist-snapu": {
+  "w": 720,
+  "h": 406,
+  "seconds": 11.3
+ },
+ "double-corkscrew": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 7.67
+ },
+ "double-corkscrew-doubleleg": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.37
+ },
+ "double-corkscrew-doubleleg-twist": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 8.28
+ },
+ "double-corkscrew-round": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.31
+ },
+ "double-corkscrew-shuriken": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.2
+ },
+ "double-corkscrew-shuriken-cutter": {
+  "w": 640,
+  "h": 360,
+  "seconds": 7.37
+ },
+ "double-corkscrew-snapu": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.42
+ },
+ "double-corkscrew-wackknife": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.4
+ },
+ "double-doubleleg": {
+  "w": 640,
+  "h": 360,
+  "seconds": 7.7
+ },
+ "double-full": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.87
+ },
+ "double-full-crowd-awakener": {
+  "w": 640,
+  "h": 360,
+  "seconds": 6.23
+ },
+ "double-full-doubleleg": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.31
+ },
+ "double-full-doubleleg-double-twist": {
+  "w": 640,
+  "h": 360,
+  "seconds": 7.1
+ },
+ "double-full-doubleleg-twist": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.34
+ },
+ "double-full-hyperhook": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 9.44
+ },
+ "double-full-in-back-out": {
+  "w": 640,
+  "h": 360,
+  "seconds": 11.57
+ },
+ "double-full-mcdirty": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 8.58
+ },
+ "double-full-round": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.37
+ },
+ "double-full-shurikane": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 8.64
+ },
+ "double-full-shuriken-hyperhook": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.96
+ },
+ "double-full-shuriken-hyperhook-turbo": {
+  "w": 640,
+  "h": 360,
+  "seconds": 5.53
+ },
+ "double-full-snapu": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.8
+ },
+ "double-full-snapu-twist": {
+  "w": 640,
+  "h": 360,
+  "seconds": 6.23
+ },
+ "double-full-swipe": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.9
+ },
+ "double-full-swipeknife": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.78
+ },
+ "double-gainer": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.11
+ },
+ "double-layout": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.87
+ },
+ "double-nike": {
+  "w": 640,
+  "h": 640,
+  "seconds": 7.8
+ },
+ "double-peter-pan-butterfly-twist": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.26
+ },
+ "double-sideflip": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 9.84
+ },
+ "doubleleg": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.5
+ },
+ "doubleleg-double-twist": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.43
+ },
+ "doubleleg-rodeo": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.08
+ },
+ "doubleleg-sidekick": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.67
+ },
+ "doubleleg-twist": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.4
+ },
+ "doubleleg-twist-round": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 3.27
+ },
+ "doubleleg-x-out": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.87
+ },
+ "doubleleg-x-out-hyperhook": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.12
+ },
+ "dragonfly-boxcutter": {
+  "w": 640,
+  "h": 360,
+  "seconds": 7.53
+ },
+ "dragonfly-corkscrew": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.61
+ },
+ "dragonfly-corkscrew-doubleleg": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 7.84
+ },
+ "dragonfly-corkscrew-feilong-knife": {
+  "w": 640,
+  "h": 360,
+  "seconds": 8.6
+ },
+ "dragonfly-corkscrew-round": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.21
+ },
+ "dragonfly-corkscrew-sidewinder-late-round": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 10.34
+ },
+ "dragonfly-corkscrew-swipeknife": {
+  "w": 640,
+  "h": 360,
+  "seconds": 7.17
+ },
+ "dragonfly-double-corkscrew": {
+  "w": 640,
+  "h": 360,
+  "seconds": 6.27
+ },
+ "dragonfly-double-corkscrew-hyperhook": {
+  "w": 640,
+  "h": 360,
+  "seconds": 8.07
+ },
+ "dragonfly-double-corkscrew-round": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.57
+ },
+ "dragonfly-hyperhook": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.8
+ },
+ "dragonfly-moonkick": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.88
+ },
+ "dragonfly-shuriken-cutter": {
+  "w": 640,
+  "h": 360,
+  "seconds": 7.63
+ },
+ "dragonfly-triple-corkscrew": {
+  "w": 640,
+  "h": 360,
+  "seconds": 10.6
+ },
+ "e-kick": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.17
+ },
+ "envergado": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.67
+ },
+ "envergado-double-twist": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 8.94
+ },
+ "envergado-twist": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.0
+ },
+ "feilong-snapu": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.91
+ },
+ "filipino": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.11
+ },
+ "flash-helicoptero": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 8.48
+ },
+ "flash-kick": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.41
+ },
+ "flash-knife": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.8
+ },
+ "frappe": {
+  "w": 640,
+  "h": 360,
+  "seconds": 6.9
+ },
+ "front-axe": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.71
+ },
+ "front-half": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.2
+ },
+ "front-handspring": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.3
+ },
+ "front-pike": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.7
+ },
+ "front-tuck": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.44
+ },
+ "front-x-out": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 3.24
+ },
+ "full-cobra": {
+  "w": 640,
+  "h": 360,
+  "seconds": 4.53
+ },
+ "full-cobra-twist": {
+  "w": 640,
+  "h": 360,
+  "seconds": 5.6
+ },
+ "full-crowd-awakener": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.2
+ },
+ "full-crowd-awakener-snapu": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.88
+ },
+ "full-doubleleg": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.81
+ },
+ "full-doubleleg-double-twist": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.59
+ },
+ "full-doubleleg-hawkeye": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.1
+ },
+ "full-doubleleg-hyperhook": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.47
+ },
+ "full-doubleleg-twist": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.93
+ },
+ "full-doubleleg-twist-doubleleg": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.34
+ },
+ "full-down": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.04
+ },
+ "full-elbow-gumbi": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.67
+ },
+ "full-feilong": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.17
+ },
+ "full-feilong-double": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.36
+ },
+ "full-feilong-knife": {
+  "w": 640,
+  "h": 360,
+  "seconds": 6.57
+ },
+ "full-feilong-late-swipeknife": {
+  "w": 720,
+  "h": 406,
+  "seconds": 10.97
+ },
+ "full-gumbi": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.01
+ },
+ "full-hyper": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 7.17
+ },
+ "full-hyperhook": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.34
+ },
+ "full-hyperhook-turbo": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.97
+ },
+ "full-in-back-out": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.47
+ },
+ "full-in-back-out-hyper": {
+  "w": 720,
+  "h": 406,
+  "seconds": 9.53
+ },
+ "full-in-full-out": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 9.61
+ },
+ "full-kyro": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.91
+ },
+ "full-late-round": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.96
+ },
+ "full-mcdirty": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.2
+ },
+ "full-pike": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.37
+ },
+ "full-pike-round": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.04
+ },
+ "full-rocketboi": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.11
+ },
+ "full-round": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.37
+ },
+ "full-scissor": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 3.78
+ },
+ "full-shurikane": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 7.68
+ },
+ "full-shuriken": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.12
+ },
+ "full-shuriken-hyperhook": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.57
+ },
+ "full-shuriken-hyperhook-feilong": {
+  "w": 640,
+  "h": 360,
+  "seconds": 5.47
+ },
+ "full-snapu": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.48
+ },
+ "full-snapu-doubleleg": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.92
+ },
+ "full-snapu-hyper": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.72
+ },
+ "full-snapu-hyperhook": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 8.44
+ },
+ "full-snapu-in-back-out": {
+  "w": 640,
+  "h": 640,
+  "seconds": 6.3
+ },
+ "full-snapu-round": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 2.67
+ },
+ "full-snapu-snapu": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 7.44
+ },
+ "full-snapu-swipe": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.64
+ },
+ "full-snapu-twist": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.04
+ },
+ "full-swipe": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 7.17
+ },
+ "full-swipe-late-round": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 8.64
+ },
+ "full-swipeknife": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.4
+ },
+ "full-tai-fighter": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.09
+ },
+ "full-tai-fighter-hyperhook": {
+  "w": 720,
+  "h": 720,
+  "seconds": 9.57
+ },
+ "full-tai-fighter-knife": {
+  "w": 640,
+  "h": 360,
+  "seconds": 5.97
+ },
+ "full-terada-grab": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.77
+ },
+ "full-twist": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.9
+ },
+ "full-up": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.27
+ },
+ "full-up-crowd-awakener": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.07
+ },
+ "full-up-doubleleg": {
+  "w": 640,
+  "h": 360,
+  "seconds": 9.14
+ },
+ "full-up-hyperhook": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.21
+ },
+ "full-up-rocketboi-twist": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.91
+ },
+ "full-up-twist": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.57
+ },
+ "full-wackknife": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.71
+ },
+ "full-wackknife-hyperhook": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.61
+ },
+ "full-wackknife-round": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.94
+ },
+ "gainer-arabian": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.17
+ },
+ "gainer-arabian-grab-crowd-awakener": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.64
+ },
+ "gainer-figure-4": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 3.0
+ },
+ "gainer-figure-4-sidekick": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.37
+ },
+ "gainer-flash": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.81
+ },
+ "gainer-helicoptero": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 8.44
+ },
+ "gainer-hook": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.37
+ },
+ "gainer-in-shant-out": {
+  "w": 640,
+  "h": 640,
+  "seconds": 10.7
+ },
+ "gainer-kyro": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.08
+ },
+ "gainer-late-round": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.71
+ },
+ "gainer-rocketboi": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.97
+ },
+ "gainer-scissor": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.4
+ },
+ "gainer-scissor-late-round": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 2.7
+ },
+ "gainer-scissor-round": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.48
+ },
+ "gainer-scissor-swipe": {
+  "w": 720,
+  "h": 720,
+  "seconds": 9.67
+ },
+ "gainer-scissor-twist": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 7.21
+ },
+ "gainer-sidewinder": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.67
+ },
+ "gainer-switch": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 2.1
+ },
+ "gainer-switch-half": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 2.88
+ },
+ "gainer-switch-hawkeye": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.33
+ },
+ "gainer-switch-hyperhook": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.55
+ },
+ "gainer-triple": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.27
+ },
+ "gainer-tuck": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.31
+ },
+ "gainer-wackknife": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.57
+ },
+ "gainer-x-out": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.67
+ },
+ "grand-master-arabian": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.74
+ },
+ "grand-master-rocketboi": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.77
+ },
+ "grand-master-scissor": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.2
+ },
+ "grand-master-scoot": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.41
+ },
+ "grand-master-swipe": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.37
+ },
+ "grand-master-swipeknife": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.97
+ },
+ "grand-master-twist": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.34
+ },
+ "grand-master-twist-doubleleg": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.52
+ },
+ "gumbi": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 8.14
+ },
+ "handcuff-360-dive-roll": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 7.61
+ },
+ "handcuff-corkscrew": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.24
+ },
+ "helicoptero": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 7.05
+ },
+ "helicoptero-e-kick": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.91
+ },
+ "hurricane-kick": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.94
+ },
+ "illusion-twist": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.54
+ },
+ "inward-360-dive-roll": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.77
+ },
+ "ironman-full-snapu": {
+  "w": 640,
+  "h": 640,
+  "seconds": 12.27
+ },
+ "jackknife": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.9
+ },
+ "jackknife-1080": {
+  "w": 720,
+  "h": 720,
+  "seconds": 5.57
+ },
+ "jackknife-shuriken": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.07
+ },
+ "jackknife-turbo": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.54
+ },
+ "janitor-flip": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 3.57
+ },
+ "janitor-scissor-twist": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.94
+ },
+ "janitor-twist": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.67
+ },
+ "kaydem": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.77
+ },
+ "kick-double-full": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.54
+ },
+ "kick-full": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 8.84
+ },
+ "kick-full-doubleleg": {
+  "w": 640,
+  "h": 360,
+  "seconds": 7.34
+ },
+ "kick-full-snapu": {
+  "w": 640,
+  "h": 360,
+  "seconds": 8.07
+ },
+ "lonestar": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 7.21
+ },
+ "lonestar-hyperhook": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 7.11
+ },
+ "lonestar-scissor": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.24
+ },
+ "lonestar-twist": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.24
+ },
+ "lotus-crowd-awakener": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.67
+ },
+ "lotus-doubleleg": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 3.97
+ },
+ "lotus-doubleleg-hyperhook": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.25
+ },
+ "lotus-late-round": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.37
+ },
+ "lotus-rodeo": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.67
+ },
+ "lotus-shuriken": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.27
+ },
+ "macaron": {
+  "w": 640,
+  "h": 360,
+  "seconds": 6.2
+ },
+ "machine": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.47
+ },
+ "masterscoot": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.91
+ },
+ "masterscoot-twist": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.34
+ },
+ "masterswipe": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.21
+ },
+ "masterswipe-helicoptero": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.96
+ },
+ "one-elbow-cartwheel-twist": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.44
+ },
+ "one-handed-cartwheel": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.8
+ },
+ "one-handed-cartwheel-twist": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.94
+ },
+ "outstretched-boxcutter": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.0
+ },
+ "outstretched-corkscrew": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 3.17
+ },
+ "palmkick": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.0
+ },
+ "palmkick-kyro": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.6
+ },
+ "palmkick-scissor-swipe": {
+  "w": 640,
+  "h": 360,
+  "seconds": 5.93
+ },
+ "parafuso": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.54
+ },
+ "parafuso-gyro": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 3.7
+ },
+ "parafuso-hawkeye": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.74
+ },
+ "parafuso-twist-kick": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.11
+ },
+ "paraknife": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.12
+ },
+ "peter-pan-double-corkscrew": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.24
+ },
+ "pop-1080": {
+  "w": 640,
+  "h": 360,
+  "seconds": 7.87
+ },
+ "pop-1260": {
+  "w": 480,
+  "h": 270,
+  "seconds": 4.64
+ },
+ "pop-1440": {
+  "w": 640,
+  "h": 360,
+  "seconds": 8.13
+ },
+ "pop-360": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.21
+ },
+ "pop-360-gyro": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.14
+ },
+ "pop-360-gyro-doubleleg": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.8
+ },
+ "pop-360-gyro-round": {
+  "w": 720,
+  "h": 720,
+  "seconds": 6.1
+ },
+ "pop-360-shuriken": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.57
+ },
+ "pop-540": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.67
+ },
+ "pop-720": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.0
+ },
+ "pop-720-double": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.47
+ },
+ "pop-900": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 7.07
+ },
+ "pop-900-hyper": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.08
+ },
+ "pop-donut-boy": {
+  "w": 640,
+  "h": 360,
+  "seconds": 5.27
+ },
+ "pop-donut-boy-round": {
+  "w": 640,
+  "h": 360,
+  "seconds": 5.53
+ },
+ "pop-feilong": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 7.97
+ },
+ "pop-feilong-knife": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.04
+ },
+ "pop-snapu": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.75
+ },
+ "pop-swipeknife": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.68
+ },
+ "pop-tai-fighter": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.51
+ },
+ "pop-tornado": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.84
+ },
+ "popcorn": {
+  "w": 640,
+  "h": 360,
+  "seconds": 6.07
+ },
+ "popcorn-hyper": {
+  "w": 640,
+  "h": 360,
+  "seconds": 4.7
+ },
+ "quad-corkscrew": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.87
+ },
+ "quad-full": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.76
+ },
+ "raiz": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.64
+ },
+ "raiz-hyperhook": {
+  "w": 640,
+  "h": 360,
+  "seconds": 4.1
+ },
+ "raiz-hyperhook-turbo": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.9
+ },
+ "raiz-in": {
+  "w": 640,
+  "h": 360,
+  "seconds": 5.43
+ },
+ "raiz-reversao": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.04
+ },
+ "raiz-shurikane": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 9.18
+ },
+ "reversao": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.31
+ },
+ "rocketboi": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 3.25
+ },
+ "rocketboi-full-doubleleg-rocketboi": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.88
+ },
+ "rocketboi-round": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 3.13
+ },
+ "rocketboi-scissor-snapu": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 3.3
+ },
+ "rocketboi-scissor-switch": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.81
+ },
+ "rodeo-backflip": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.77
+ },
+ "rodeo-backflip-full-down": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 8.34
+ },
+ "rodeo-boxcutter": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.97
+ },
+ "rodeo-corkscrew": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.87
+ },
+ "rodeo-corkscrew-shuriken-cutter": {
+  "w": 720,
+  "h": 720,
+  "seconds": 10.33
+ },
+ "rodeo-corkscrew-snapu": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.64
+ },
+ "rodeo-corkscrew-twist": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.24
+ },
+ "rodeo-full": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 7.81
+ },
+ "rodeo-full-doubleleg": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.34
+ },
+ "rodeo-full-hyperhook": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.24
+ },
+ "rodeo-full-round": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.59
+ },
+ "rodeo-full-shuriken": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.81
+ },
+ "rodeo-full-snapu": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.51
+ },
+ "rodeo-full-wackknife": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 3.47
+ },
+ "rodeo-gainer-switch": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 9.36
+ },
+ "rodeo-grand-master-swipe": {
+  "w": 640,
+  "h": 360,
+  "seconds": 5.57
+ },
+ "rodeo-janitor-twist": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.68
+ },
+ "rodeo-snapu": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.6
+ },
+ "roundoff": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 8.27
+ },
+ "russian-front": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.9
+ },
+ "sailor-gumbi": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.97
+ },
+ "sailor-moon": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.44
+ },
+ "sailor-moon-doubleleg": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 3.3
+ },
+ "sailor-moon-doubleleg-twist": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.63
+ },
+ "sailor-moon-hawkeye": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.64
+ },
+ "sailor-moon-hyperhook": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.54
+ },
+ "sailor-moon-late-round": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.3
+ },
+ "sailor-moon-reversao": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.71
+ },
+ "sailor-moon-round": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.31
+ },
+ "sailor-moon-snapu": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.4
+ },
+ "sailor-moon-twist": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.0
+ },
+ "sailor-moon-wackknife": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.47
+ },
+ "scoot": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.14
+ },
+ "scoot-hyper": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.17
+ },
+ "scoot-twist": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 9.24
+ },
+ "scrubba": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.21
+ },
+ "shattermoon": {
+  "w": 640,
+  "h": 360,
+  "seconds": 8.4
+ },
+ "sheep-shearer": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.3
+ },
+ "shurikane": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.07
+ },
+ "shurikane-late-hook": {
+  "w": 720,
+  "h": 406,
+  "seconds": 11.4
+ },
+ "shuriken-cutter": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.67
+ },
+ "shuriken-cutter-scissor": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 7.47
+ },
+ "sideflip": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.77
+ },
+ "sideflip-round": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.27
+ },
+ "sideswipe": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.37
+ },
+ "sideswipe-late-round": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.8
+ },
+ "sideswipe-late-swipe": {
+  "w": 640,
+  "h": 640,
+  "seconds": 4.77
+ },
+ "sidewinder": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.01
+ },
+ "sketchdown-raiz": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.04
+ },
+ "skip-hook": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 7.61
+ },
+ "slice": {
+  "w": 640,
+  "h": 640,
+  "seconds": 4.27
+ },
+ "snapu": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 3.87
+ },
+ "snapu-doubleleg": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.54
+ },
+ "snapu-hyperhook": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 7.63
+ },
+ "snapu-round": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.14
+ },
+ "snapu-twist": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.44
+ },
+ "snatch-cannon": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.56
+ },
+ "spyder": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.77
+ },
+ "spyder-twist": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.4
+ },
+ "spyder-twist-round": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 3.87
+ },
+ "stance-complete": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 2.57
+ },
+ "stance-hyper": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 2.27
+ },
+ "stance-mega": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 2.2
+ },
+ "stance-semi": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 2.5
+ },
+ "straddle-corkscrew": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 2.4
+ },
+ "superman-front": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.44
+ },
+ "swing-1080": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.87
+ },
+ "swing-1260": {
+  "w": 640,
+  "h": 360,
+  "seconds": 4.73
+ },
+ "swing-360": {
+  "w": 720,
+  "h": 720,
+  "seconds": 5.44
+ },
+ "swing-900": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 7.44
+ },
+ "swing-900-knife": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.71
+ },
+ "swing-900-sidekick": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.84
+ },
+ "swipeknife": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.27
+ },
+ "swipeknife-turbo": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.83
+ },
+ "tak-double-full": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.13
+ },
+ "tak-double-full-hyper": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.24
+ },
+ "tak-double-full-hyperhook": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.17
+ },
+ "tak-double-full-round": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.3
+ },
+ "tak-double-full-touchdown": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.96
+ },
+ "tak-full": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.54
+ },
+ "tak-full-hyperhook": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.94
+ },
+ "tak-full-kyro": {
+  "w": 640,
+  "h": 640,
+  "seconds": 12.7
+ },
+ "tak-full-pizzaboy": {
+  "w": 640,
+  "h": 360,
+  "seconds": 8.43
+ },
+ "tak-full-round": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.74
+ },
+ "tak-full-shuriken-hyperhook": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 3.71
+ },
+ "tak-full-swipe": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.34
+ },
+ "tak-full-wackknife": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.12
+ },
+ "tak-rodeo-full": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.61
+ },
+ "tak-triple-full": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.47
+ },
+ "takuraba": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.4
+ },
+ "takuraba-scissor": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.41
+ },
+ "terada-full": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.31
+ },
+ "terada-grab": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.97
+ },
+ "terada-grab-in-shant-out": {
+  "w": 480,
+  "h": 270,
+  "seconds": 6.2
+ },
+ "tornado": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.47
+ },
+ "tornado-double": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.0
+ },
+ "tornado-hawkeye": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.47
+ },
+ "tornado-sidekick": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.81
+ },
+ "touchdown-aerial-twist": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.4
+ },
+ "touchdown-butterfly-twist": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.4
+ },
+ "touchdown-corkscrew": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.43
+ },
+ "touchdown-full": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 3.97
+ },
+ "touchdown-quat": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.31
+ },
+ "touchdown-raiz": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.31
+ },
+ "touchdown-raiz-roll": {
+  "w": 568,
+  "h": 320,
+  "seconds": 6.1
+ },
+ "touchdown-raiz-twist": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.8
+ },
+ "touchdown-tak-full": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.27
+ },
+ "touchdown-wrap-full": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 3.8
+ },
+ "touchup-double-butterfly-twist": {
+  "w": 640,
+  "h": 360,
+  "seconds": 6.77
+ },
+ "triple-aerial-twist": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 8.56
+ },
+ "triple-butterfly-twist": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 8.71
+ },
+ "triple-corkscrew": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.84
+ },
+ "triple-corkscrew-round": {
+  "w": 720,
+  "h": 406,
+  "seconds": 3.73
+ },
+ "triple-flash-kick-full": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 7.94
+ },
+ "triple-full": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.94
+ },
+ "triple-full-hyper": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.01
+ },
+ "triple-full-hyperhook": {
+  "w": 720,
+  "h": 406,
+  "seconds": 11.8
+ },
+ "triple-full-round": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 9.58
+ },
+ "triple-full-shuriken-hyperhook": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 9.44
+ },
+ "twist-knife": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.7
+ },
+ "valdez": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.4
+ },
+ "wackest-knife": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.4
+ },
+ "wackknife": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.04
+ },
+ "wackknife-doubleleg": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.0
+ },
+ "wackknife-round": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 3.4
+ },
+ "wackknife-turbo": {
+  "w": 640,
+  "h": 360,
+  "seconds": 5.67
+ },
+ "webster": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.17
+ },
+ "webster-axe": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.61
+ },
+ "webster-half": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.11
+ },
+ "webster-hyperhook": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.37
+ },
+ "webster-x-out": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.24
+ },
+ "wrap-arabian": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.52
+ },
+ "wrap-arabian-scissor": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 3.92
+ },
+ "wrap-double-full": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.57
+ },
+ "wrap-double-full-mega": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.34
+ },
+ "wrap-double-full-snapu": {
+  "w": 720,
+  "h": 406,
+  "seconds": 8.2
+ },
+ "wrap-full": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.51
+ },
+ "wrap-full-doubleleg": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.74
+ },
+ "wrap-full-hyper": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.81
+ },
+ "wrap-full-hyperhook": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.6
+ },
+ "wrap-full-late-round": {
+  "w": 640,
+  "h": 640,
+  "seconds": 8.0
+ },
+ "wrap-full-pike": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 4.7
+ },
+ "wrap-full-round": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.64
+ },
+ "wrap-full-shurikane": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 7.73
+ },
+ "wrap-full-shuriken-hyperhook": {
+  "w": 640,
+  "h": 360,
+  "seconds": 4.97
+ },
+ "wrap-full-snapu": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.47
+ },
+ "wrap-full-swipe": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.87
+ },
+ "wrap-full-swipeknife": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 6.26
+ },
+ "wrap-triple-full": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.54
+ },
+ "x-out": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.11
+ },
+ "x-out-full": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.11
+ },
+ "x-out-in-back-out": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 5.37
+ }
+}

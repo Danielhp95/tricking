@@ -1,0 +1,488 @@
+# Corkscrew
+
+corkscrew
+- Begin with arms and swing leg behind you
+- Swing a straight leg and both arms together
+- Drive your hips forward and open
+- Let the leg finish rising before you twist
+- Look over your shoulder, pull your arms in
+- Spot the floor, open, reach the takeoff leg down
+
+touchdown-corkscrew < corkscrew
+- Start twisting before you reach down
+- Look over your shoulder for the floor
+- Reach one hand down, arm long and strong
+- Push through it as the legs come over
+
+corkscrew-hyper < corkscrew
+- Stay wrapped past the usual landing
+- Fold the outside leg out of the way
+- Reach the inside foot down under you
+- Land on the ball of it, still turning
+
+gainer-kyro < gainer-hook
+- Hook early, near the top
+- Pull the hooking leg down under you
+- Wrap arms tight again, look round
+- Land on the outside leg, in complete
+
+corkscrew-round
+- Drive the swing knee up first, then jump
+- Lift both shoulders, keep your chest up
+- Wrap your arms, squeeze your knees together
+- Find your target, turn the other knee out
+- Open your arms as you whip the round
+- Land on the ball of your takeoff foot, pivoting
+
+corkscrew-shuriken < corkscrew
+- Twist early, open a touch sooner
+- Kick a straight crescent, not a hook
+- Swing it over and straight down
+- Tuck inside leg, land on the kicking foot
+
+corkscrew-doubleleg < corkscrew
+- Twist early: the legs need room
+- Keep the legs glued as you turn
+- See the target, lift both legs
+- Sweep them across, push feet down to land
+
+corkscrew-feilong < corkscrew
+- Twist early: two kicks to fit
+- Sweep a straight outside leg across first
+- Turn that hip out as it drops
+- Let the drop drive the round kick
+- Land on the outside leg
+
+rodeo-corkscrew < corkscrew
+- Swing higher: the grab needs time
+- Fold the heels up behind you, arch
+- Catch one ankle, chest up
+- Let go, snap in to finish the twist
+
+dragonfly-corkscrew
+- Swing a straight leg, don't chamber it yet
+- Once airborne, chamber the swing leg, arms in
+- At the peak, side kick along your twist axis
+- Throw your arms open to stall the twist
+- Pull everything in, look into the twist
+- Open into complete with your chest up
+
+dragonfly-corkscrew-round < dragonfly-corkscrew
+- Side kick a touch earlier, then rip in
+- Stay wrapped until you see the target
+- Lift the outside knee, turn that hip out
+- Round kick through, land on the outside leg
+
+dragonfly-corkscrew-doubleleg < dragonfly-corkscrew
+- Side kick a touch earlier, then rip in
+- Keep the legs glued as you turn
+- See the target, lift both legs
+- Sweep them across, push feet down to land
+
+corkscrew-crowd-awakener < corkscrew
+- Twist early: the split needs room
+- Open facing the crowd, legs thrown wide
+- Chest up, arms out with the legs
+- Snap the legs in, find your feet
+
+corkscrew-crowd-awakener-round < corkscrew-crowd-awakener
+- Split early, near the top
+- Snap the inside knee back in, chambered
+- Keep turning, spot the target
+- Round kick through, land on the outside leg
+
+outstretched-corkscrew < corkscrew
+- Swing and set harder than usual
+- Instead of wrapping, reach both arms wide
+- Twist from the hips, legs long and squeezed
+- Hold the star until you see the floor
+
+straddle-corkscrew < corkscrew
+- Swing and set harder than usual
+- Leave the legs apart over the top
+- Twist from the chest and arms, hips high
+- Close the legs to land on the outside leg
+
+handcuff-corkscrew < corkscrew
+- Swing the arms up for the set as usual
+- Hands behind your back as you turn
+- Twist from the shoulders and hips
+- Wrap the legs tighter to make up for it
+
+corkscrew-wackknife < corkscrew
+- Twist early: the kicks need room
+- Open your arms to stop the spin
+- Keep the hips square to the target
+- Swing the inside leg across, outside to in
+- Switch from the hips, outside leg kicks out
+
+gainer-arabian-grab-crowd-awakener < gainer-arabian
+- Swing higher: a grab and a split
+- Grab early, let go once you're over
+- Throw the legs wide at the crowd
+- Snap them in, find your feet
+
+gainer-sidewinder < gainer-flash
+- Swing over the top before you twist
+- Arch, chest open, arms wide
+- Leave the outside leg long behind you
+- Hold it still, turn around it
+- Turn the foot out to land in complete
+
+donut-boy
+- Swing through like a corkscrew, chest up
+- Throw over the side, not straight back
+- Lift both legs into a tight pike
+- Hold behind the legs, turn from the hips
+- Stay folded until you see the floor
+- Open, land on the outside leg
+
+corkscrew-swipe
+- Swing hip-high or higher, eyes on your target
+- Keep your chest up, so you don't over-invert
+- Pump the takeoff knee up to lift the hips
+- Turn the hips over, kick through the target
+- Let the kicking leg pass the other
+- Land on that leg with a strong knee
+
+boxcutter
+- Set a cork: chest up, eyes on target
+- Spin fast and early, slightly tucked
+- Pump the swing knee to line up your hips
+- Find your target before releasing the hook
+- Drive the heel through, everything else tucked
+- Land on the swing leg, hips still opening
+
+dragonfly-boxcutter < dragonfly-corkscrew
+- Side kick a touch earlier, then rip in
+- Fold the outside knee as you turn
+- Whip head round to the target
+- Hook through, land on the inside leg
+
+corkscrew-swipeknife < corkscrew-swipe
+- Swipe as early as you can
+- Keep the outside knee tucked until then
+- Whip head round to the target
+- Hook through, land on the inside leg
+
+dragonfly-corkscrew-swipeknife < dragonfly-corkscrew
+- Side kick a touch earlier, then rip in
+- Swipe at the target, hips still high
+- Keep the outside knee tucked until then
+- Whip head round to the target
+- Hook through, land on the inside leg
+
+corkscrew-doubleleg-hyperhook < corkscrew-doubleleg
+- Sweep the doubleleg early and small
+- Fold both knees straight after
+- Whip head round to the target
+- Hook through, land on the inside leg
+
+shuriken-cutter < boxcutter
+- Kick the crescent early, still rising
+- Let that leg swing under, don't land it
+- Fold the knee, keep the hips turning
+- Hook through, land on the inside leg
+
+dragonfly-shuriken-cutter < dragonfly-boxcutter
+- Kick the crescent early, still rising
+- Let that leg swing under, don't land it
+- Fold the knee, keep the hips turning
+- Hook through, land on the inside leg
+
+rodeo-boxcutter < rodeo-corkscrew
+- Grab early, let go at the top
+- Fold the outside knee as you turn
+- Whip head round to the target
+- Hook through, land on the inside leg
+
+corkscrew-feilong-knife < corkscrew-feilong
+- Feilong early: three kicks to fit
+- Snap the round back, don't let it hang
+- Keep the outside knee tucked until then
+- Whip head round to the target
+- Hook through, land on the inside leg
+
+rodeo-corkscrew-shuriken-cutter < rodeo-boxcutter
+- Kick the crescent early, still rising
+- Let that leg swing under, don't land it
+- Fold the knee, keep the hips turning
+- Hook through, land on the inside leg
+
+corkscrew-crowd-awakener-hyper < corkscrew-crowd-awakener
+- Split early, near the top
+- Snap the legs in, keep turning
+- Fold the outside leg out of the way
+- Land on the inside leg, still turning
+
+corkscrew-crowd-awakener-knife < corkscrew-crowd-awakener
+- Split early, near the top
+- Snap both knees in, keep turning
+- Whip head round to the target
+- Hook through, land on the inside leg
+
+outstretched-boxcutter < boxcutter
+- Swing and set harder than usual
+- Instead of wrapping, reach both arms wide
+- Keep them wide right through the hook
+- Let the head and hips bring you round
+
+dragonfly-corkscrew-feilong-knife < dragonfly-corkscrew
+- Side kick early: three more kicks to fit
+- Sweep the outside leg, let it drive the round
+- Snap the round back, don't let it hang
+- Keep the outside knee tucked until then
+- Whip head round to the target
+- Hook through, land on the inside leg
+
+donut-boy-hyperhook < donut-boy
+- Pike early, let go near the top
+- Fold the outside knee as you turn
+- Whip head round to the target
+- Hook through, land on the inside leg
+
+boxcutter-turbo < boxcutter
+- Kick a straight crescent, not a hook
+- Open your arms to slow the turn
+- Bring the inside leg down beside it
+- Land both feet at once, chest to DOM
+
+corkscrew-swipe-late-round < corkscrew-swipe
+- Swipe early, keep flipping after it
+- Reach the outside foot down first, in mega
+- Fold the kicking knee straight back
+- Snap a second round as you land
+
+corkscrew-doubleleg-late-round < corkscrew-doubleleg
+- Sweep the doubleleg early, keep flipping
+- Reach the outside foot down early
+- Keep the inside knee chambered as you touch
+- Snap the round kick as you land
+
+dragonfly-corkscrew-sidewinder-late-round < gainer-sidewinder
+- Once airborne, chamber the swing leg
+- Side kick, then arch into the sidewinder
+- Keep flipping as the twist finishes
+- Reach the outside foot down early
+- Keep the inside knee chambered as you touch
+- Snap the round kick as you land
+
+gainer-scissor-late-round < gainer-scissor
+- Scissor early, keep flipping after it
+- Reach the outside foot down early
+- Keep the inside knee chambered as you touch
+- Snap the round kick as you land
+
+shuriken-cutter-scissor < shuriken-cutter
+- Crescent and hook early and small
+- Bring the inside knee up as the hook drops
+- Round kick it, hips flipping away
+- Land on the outside leg, facing your DOM
+
+corkscrew-swipe-late-swipe < corkscrew-swipe-late-round
+- Let the chest drop into a second flip
+- Push off the standing leg as you touch
+- Carry the late kick right over
+- Land on the kicking leg, hand ready
+
+double-corkscrew
+- Plant with your weight right over that leg
+- Swing and set like a single, don't rush
+- Lift your chest, shrug both shoulders up
+- Once airborne, look over your shoulder, arms tight
+- Snap the legs together, squeeze everything
+- Open only after seeing the floor twice
+
+double-corkscrew-round < double-corkscrew
+- Twist faster: two turns and a kick
+- Stay wrapped until you see the target
+- Lift the outside knee, turn that hip out
+- Round kick through, land on the outside leg
+
+double-corkscrew-shuriken < double-corkscrew
+- Twist faster, open a touch sooner
+- Kick a straight crescent, not a hook
+- Swing it over and straight down
+- Tuck inside leg, land on the kicking foot
+
+double-corkscrew-doubleleg < double-corkscrew
+- Twist faster: two turns and a sweep
+- Keep the legs glued as you turn
+- See the target, lift both legs
+- Sweep them across, push feet down to land
+
+corkscrew-snapu < corkscrew
+- Twist early: another turn to fit
+- Swipe small as you pass the target
+- Pull the kicking leg in to the other
+- Wrap arms tight again, look round
+- Land on the outside leg, in complete
+
+corkscrew-doubleleg-twist < corkscrew-doubleleg
+- Sweep the doubleleg early, at the top
+- Keep the legs squeezed as they drop
+- Snap from pike to straight, arms in
+- Look round last, land on the outside leg
+
+corkscrew-mcdirty < corkscrew-feilong
+- Feilong early, keep the round small
+- Pull the kicking leg in to the other
+- Wrap arms tight again, look round
+- Land on the outside leg, in complete
+
+rodeo-corkscrew-twist < rodeo-corkscrew
+- Grab early, let go at the top
+- Wrap hard, ankles crossed, squeeze
+- Stay wrapped past the first floor spot
+- Open late, land on the outside leg
+
+rodeo-corkscrew-snapu < rodeo-corkscrew
+- Grab early, let go at the top
+- Swipe small as you pass the target
+- Pull the kicking leg in to the other
+- Wrap arms tight again, look round
+- Land on the outside leg, in complete
+
+corkscrew-kyro < boxcutter
+- Hook early, near the top
+- Pull the hooking leg down under you
+- Wrap arms tight again, look round
+- Land on the outside leg, in complete
+
+corkscrew-sidewinder < corkscrew
+- Finish the first twist near the top
+- Open long: arched back, arms wide
+- Leave the outside leg long behind you
+- Hold it still, turn around it
+- Turn the foot out to land in complete
+
+corkscrew-shuriken-kyro < shuriken-cutter
+- Crescent and hook early, while still high
+- Pull the hooking leg down under you
+- Wrap arms tight again, look round
+- Land on both feet, back to your DOM
+
+corkscrew-skullsnapper < corkscrew
+- Swing and set higher than usual
+- Instead of staying long, tuck the knees in
+- Arms tight round them, keep twisting
+- See the floor twice, then kick open
+
+gainer-scissor-twist < gainer-scissor
+- Scissor early, at the top
+- Snap the legs together as they pass
+- Wrap arms tight, look round
+- Land on the outside leg, in complete
+
+dragonfly-double-corkscrew < dragonfly-corkscrew
+- Swing higher: two twists after the kick
+- Wrap hard, ankles crossed, squeeze
+- Stay wrapped past the first floor spot
+- Open late, land on the outside leg
+
+dragonfly-double-corkscrew-round < dragonfly-double-corkscrew
+- Twist faster: two turns and a kick
+- Stay wrapped until you see the target
+- Lift the outside knee, turn that hip out
+- Round kick through, land on the outside leg
+
+peter-pan-double-corkscrew < double-corkscrew
+- Swing the arms up for the set as usual
+- Snap both hands to your hips, elbows in
+- Twist from the shoulders and hips
+- Wrap the legs tighter to make up for it
+
+corkscrew-snapu-hyper < corkscrew-snapu
+- Stay wrapped past the usual landing
+- Fold the outside leg out of the way
+- Reach the inside foot down under you
+- Land on the ball of it, still turning
+
+sheep-shearer < double-corkscrew
+- Twist faster: two turns and a hook
+- Fold the outside knee as you turn
+- Whip head round to the target
+- Hook through, land on the inside leg
+
+double-corkscrew-shuriken-cutter < sheep-shearer
+- Kick the crescent early, still rising
+- Let that leg swing under, don't land it
+- Fold the knee, keep the hips turning
+- Hook through, land on the inside leg
+
+dragonfly-double-corkscrew-hyperhook < dragonfly-double-corkscrew
+- Twist faster: two turns and a hook
+- Fold the outside knee as you turn
+- Whip head round to the target
+- Hook through, land on the inside leg
+
+double-corkscrew-wackknife < double-corkscrew
+- Twist faster: the kicks need room
+- Open your arms to stop the spin
+- Keep the hips square to the target
+- Swing the inside leg across, outside to in
+- Switch from the hips, outside leg kicks out
+
+shurikane < shuriken-cutter
+- Kick the crescent as early as you can
+- Hook small and fast, don't land it
+- Keep the inside leg tucked, hips turning
+- Hook once more, land on the inside leg
+
+triple-corkscrew
+- Swing to hip height or above, watching your foot
+- Keep the chest tall, don't throw your head back
+- Push through your takeoff toes, squeeze that glute
+- Wait for hips at head height, then rip
+- Cross your ankles, brace your core
+- Spot the floor each twist, land on forefeet
+
+dragonfly-triple-corkscrew < dragonfly-double-corkscrew
+- Set higher: height buys the third twist
+- Wrap all at once, at the top
+- Squeeze legs, glutes and arms throughout
+- Pass two floor spots, open on the third
+
+triple-corkscrew-round < triple-corkscrew
+- Twist faster: three turns and a kick
+- Stay wrapped until you see the target
+- Lift the outside knee, turn that hip out
+- Round kick through, land on the outside leg
+
+double-corkscrew-snapu < double-corkscrew
+- Twist faster: two turns, then a swipe
+- Swipe small as you pass the target
+- Pull the kicking leg in to the other
+- Wrap arms tight again, look round
+- Land on the outside leg, in complete
+
+double-corkscrew-doubleleg-twist < double-corkscrew-doubleleg
+- Sweep the doubleleg early, at the top
+- Keep the legs squeezed as they drop
+- Snap from pike to straight, arms in
+- Look round last, land on the outside leg
+
+snatch-cannon < corkscrew
+- Swing and set as high as you can
+- Twist at once, finish it in flip one
+- Arms from the twist straight to the shins
+- Tuck hard for the second flip
+- Spot the floor the second time, then open
+
+shurikane-late-hook < shurikane
+- Kick all three early and small
+- Keep flipping as the last hook passes
+- Reach the inside foot down, knee soft
+- Hook once more, low, as you land
+
+quad-corkscrew < triple-corkscrew
+- Set higher than your best triple
+- Wrap at once, no slack in the legs
+- Pass three floor spots, open on the fourth
+- Arms out hard to stop, knees soft
+
+peter-pan-corkscrew < corkscrew
+- Swing the arms up for the set as usual
+- Snap both hands to your hips, elbows in
+- Twist from the shoulders and hips
+- Wrap the legs tighter to make up for it

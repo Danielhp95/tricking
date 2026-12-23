@@ -1,0 +1,818 @@
+# Inside Tricks: Butterfly, Aerial, Masterswing, Wrap, Tak
+
+# Butterfly
+
+butterfly-kick
+- Step into a wide lunge, weight back first
+- Sweep the chest low in a U shape
+- Kick the swing leg straight up behind you
+- Jump off the other, lifting chest and arms
+- Stay flat: chest to the floor, eyes forward
+- Switch legs, land on the swing leg
+
+butter-knife < butterfly-kick
+- Keep turning as the first leg passes
+- Fold the other knee, roll the hips over
+- Stay flat until the hook has gone
+- Hook it across, land on the inside leg
+
+butterfly-kick-switch < butterfly-kick
+- Jump higher: the swap needs air time
+- Leave the swing leg up, hips level
+- Bring the other leg past it, straight down
+- Land on the leg you jumped from
+
+butterfly-kick-switch-hyperhook < butterfly-kick-switch
+- Swap early, still rising
+- Instead of landing, keep the hips turning
+- Whip head round to the target
+- Hook through, land on the inside leg
+
+butterfly-kick-terada-grab < butter-knife
+- Fold the hooking heel up behind you early
+- Catch that foot with both hands
+- Hold it until you see the target
+- Let go and hook, land on the inside leg
+
+illusion-twist < butterfly-kick
+- Get airborne first, then start the twist
+- Pull arms to your shoulder, legs together
+- Open up the moment you see the target
+- Sweep a big crescent, inside to outside
+- Land softly, both feet nearly together
+
+butterfly-kick-scissor < butterfly-kick
+- Kick the legs higher, hips tipping over the top
+- Kick the inside leg back the way it came
+- Flip away from the kick, legs split
+- Land on the outside leg, facing your DOM
+
+butterfly-kick-late-hook < butterfly-kick
+- Stay flat and turn a little further
+- Reach the swing leg down, knee soft
+- Keep the other knee folded as you touch
+- Hook it through late and low
+
+butterfly-kick-helicoptero < butterfly-kick
+- Kick the hips up, almost over your head
+- Float upside down a moment, legs apart
+- Pull the first leg back as the other falls
+- Sweep both legs in one big circle
+- Land on the outside leg, facing your DOM
+
+butterfly-twist
+- Dip the chest very low
+- Chest low before weight goes on the jumping leg
+- Carry the chest round to the side before takeoff
+- Kick the swing leg up as the chest lifts
+- Once airborne, pull both arms in to spin
+- Look over your shoulder, find the floor, open up
+
+touchdown-butterfly-twist < butterfly-twist
+- Keep the chest lower than in a plain twist
+- Start twisting before you reach for the floor
+- Reach one long arm down, hand lands first
+- Put real weight on that hand
+- Push through the shoulder, lift the chest
+
+butterfly-twist-shuriken < butterfly-twist
+- Open a touch early, hips still high
+- Kick a straight crescent, not a hook
+- Swing it over and straight down
+- Tuck inside leg, land on the kicking foot
+
+butterfly-twist-round < butterfly-twist
+- Set it bigger and faster: the kick needs room
+- Keep the chest higher than in a plain twist
+- Look at the target, not the floor
+- Lift the outside knee, turn that hip out
+- Round kick through, land on the outside leg
+
+butterfly-twist-doubleleg < butterfly-twist
+- Wrap faster: the legs need room
+- Keep the legs glued as you turn
+- See the target, lift both legs
+- Sweep them across, push feet down to land
+
+butterfly-kick-helicoptero-round < butterfly-kick-helicoptero
+- Circle the legs early, keep flipping
+- Reach the outside foot down early
+- Keep the inside knee chambered as you touch
+- Snap the round kick as you land
+
+butterfly-twist-double-round < butterfly-twist-round
+- First round low and early, chest still tipped
+- Snap back only the lower leg
+- Keep the knee high, keep turning
+- Second round through, same leg
+
+butterfly-twist-twist-kick < butterfly-twist
+- Wrap faster: the kick needs room
+- Stop the turn as you see the target
+- Lift the inside knee, hip open
+- Round kick back the way it came
+- Land on the outside leg
+
+butterfly-twist-hawkeye < butterfly-twist
+- Wrap faster: the kick needs room
+- Open your arms to stop the turn
+- Lift the inside knee across you
+- Hook that heel back against the spin
+- Land on the outside leg
+
+butterfly-twist-axe < butterfly-twist
+- Wrap faster: the kick needs room
+- Open facing the target, chest up
+- Throw the kicking leg up, straight
+- Chop the heel down in front of you
+
+sidewinder
+- Set up like a butterfly kick, chest sideways
+- Drive the swing leg high before leaving the floor
+- Keep driving that heel, hips and back open
+- Hold the other leg still, turn around it
+- Find the floor, ride the kick down
+- Turn the foot out to land in complete
+
+butterfly-twist-wackknife < butterfly-twist
+- Wrap faster: the kicks need room
+- Open your arms to stop the spin
+- Keep the hips square to the target
+- Swing the inside leg across, outside to in
+- Switch from the hips, outside leg kicks out
+
+butterfly-twist-hyper < butterfly-twist
+- Stay wrapped past the usual landing
+- Fold the outside leg out of the way
+- Reach the inside foot down under you
+- Land on the ball of it, still turning
+
+butterfly-twist-swipe < butterfly-twist-round
+- Kick earlier, hips still high
+- Carry the kick through and down
+- Tuck the outside leg out of the way
+- Land on ball of kicking foot, still turning
+
+butterfly-twist-hyperhook < butterfly-twist
+- Jump harder than for a plain twist
+- Keep driving the swing leg up as you wrap
+- Tuck small, then whip the hook out big
+- Whip head round to the target
+- Hook through, land on the inside leg
+
+butterfly-twist-feilong-swipe < butterfly-twist-swipe
+- Open early: two kicks to fit
+- Sweep a straight outside leg across first
+- Let its drop drive the swipe
+- Keep the hips high between the kicks
+
+butterfly-twist-shuriken-hyperhook < butterfly-twist-hyperhook
+- Kick the crescent early, still rising
+- Let that leg swing under, don't land it
+- Fold the knee, keep the hips turning
+- Hook through, land on the inside leg
+
+butterfly-twist-knife < butterfly-twist-round
+- Round kick early, at the top
+- Snap it back, don't let it hang
+- Keep the outside knee tucked until then
+- Whip head round to the target
+- Hook through, land on the inside leg
+
+butterfly-twist-round-late-round < butterfly-twist-round
+- First round early and high, keep flipping
+- Reach the outside foot down first, in mega
+- Fold the kicking knee straight back
+- Snap a second round as you land
+
+double-butterfly-twist
+- Dip low from a wide stance
+- Drive the swing leg high, let hips rise
+- Push off through the toes
+- Rip the arms across the instant you're airborne
+- Cross your ankles, squeeze glutes and core
+- Hold the wrap, then open and reach down
+
+touchup-double-butterfly-twist < double-butterfly-twist
+- Dip until the inside hand reaches the floor
+- Touch and push, don't lean on it
+- Let the legs rise before the hand leaves
+- Pull that hand in to start the twist
+
+double-peter-pan-butterfly-twist < double-butterfly-twist
+- Swing the arms up for the set as usual
+- Snap both hands to your hips, elbows in
+- Twist from the shoulders and hips
+- Wrap the legs tighter to make up for it
+
+double-butterfly-twist-round < double-butterfly-twist
+- Wrap faster: two twists and a kick
+- Stay wrapped until you see the target
+- Lift the outside knee, turn that hip out
+- Round kick through, land on the outside leg
+
+butterfly-twist-snapu < butterfly-twist-round
+- Swipe small as you pass the target
+- Pull the kicking leg in to the other
+- Wrap arms tight again, look round
+- Land on the outside leg, in complete
+
+butterfly-twist-shuriken-twist < butterfly-twist-shuriken
+- Kick the crescent earlier, hips high
+- Let that leg swing under, don't land it
+- Wrap arms and legs tight again
+- Look round, land on the outside leg
+
+butterfly-twist-doubleleg-twist < butterfly-twist-doubleleg
+- Sweep the doubleleg early, at the top
+- Keep the legs squeezed as they drop
+- Snap from pike to straight, arms in
+- Look round last, land on the outside leg
+
+double-butterfly-twist-hyper < double-butterfly-twist
+- Stay wrapped past the usual landing
+- Fold the outside leg out of the way
+- Reach the inside foot down under you
+- Land on the ball of it, still turning
+
+butterfly-twist-shurikane < butterfly-twist-shuriken-hyperhook
+- Kick the crescent as early as you can
+- Hook small and fast, don't land it
+- Keep the inside leg tucked, hips turning
+- Hook once more, land on the inside leg
+
+triple-butterfly-twist < double-butterfly-twist
+- Set higher: height buys the third twist
+- Wrap all at once, at the top
+- Squeeze legs, glutes and arms throughout
+- Pass two floor spots, open on the third
+
+double-butterfly-twist-snapu < double-butterfly-twist
+- Wrap faster: two twists, then a kick
+- Swipe small as you pass the target
+- Pull the kicking leg in to the other
+- Wrap arms tight again, look round
+- Land on the outside leg, in complete
+
+butterfly-twist-in < butterfly-twist
+- Throw the hips higher than ever
+- Finish the twist early, near the top
+- Tuck hard, head back, keep flipping
+- Spot the floor, open, hands ready
+
+# Aerial
+
+blasterscoot
+- Start with your back to the target
+- Drop the chest low, away from the kicking leg
+- Plant the opposite hand by your standing foot
+- Whip the back leg round in a fast circle
+- Finish the full turn exactly where you started
+
+kaydem < blasterscoot
+- Dip just as low, hands off the floor
+- Kick the back leg harder to carry you round
+- Keep the blasterscoot's shape and speed
+- Pivot a full turn on the standing foot
+
+cartwheel
+- Start turned about 45° off your target
+- Dip the chest fast as the swing leg kicks
+- Plant the hands wide, keep travelling
+- Push the floor away through your shoulders
+- Pull the legs together, stand up fast
+
+cartwheel-late-swipe < cartwheel
+- Push off the hands, keep the chest low
+- Reach the outside foot down first
+- Keep the inside knee chambered as you touch
+- Swipe right over, land on the kicking leg
+
+roundoff
+- Lunge long, arms by your ears
+- Reach far forward before your hands touch
+- Swing the back leg over, hard and straight
+- Turn late, second hand pointing back behind you
+- Snap the legs together just past vertical
+- Push through your shoulders, land chest up
+
+one-handed-cartwheel < cartwheel
+- Kick harder than for two hands
+- Plant only the hand nearest the floor
+- Swing the free arm as in an aerial
+- Push hard off that one hand
+- Drive the kicking leg down to land
+
+palmkick
+- Lean in along a line, as for a cartwheel
+- Plant only the far hand
+- Keep your eyes on the target
+- Open your hips, snap the hook kick
+- Land on one foot, chest coming up
+
+helicoptero
+- Enter like a normal cartwheel
+- Pause upside down, hips high, legs apart
+- Pull the first leg back as the other falls
+- Sweep both legs in one big circle
+- Keep pushing tall through your second arm
+- Land on the opposite leg first
+
+helicoptero-e-kick < helicoptero
+- Keep one hand down, arm loaded, after the circle
+- Keep your eyes on the target
+- Fold the hooking knee, hips over the hand
+- Hook sharply, push the floor away to stand
+
+aerial
+- Step long, dip the chest low
+- Swing the arms down, then up behind you
+- Drive the swing leg up, hard and straight
+- Jump hard off the front foot
+- Switch legs at the top, force the kick down
+- Watch the floor, finish chest up
+
+aerial-hook < aerial
+- Spot the target as the legs pass over
+- Keep the trailing knee bent
+- Turn the hips over to the target
+- Hook through, land on the inside leg
+
+aerial-mega < aerial
+- Leave the swing leg up as you come over
+- Bring the takeoff leg past it, straight down
+- Turn slightly further than usual
+- Land on the outside leg, facing your DOM
+
+aerial-scissor < aerial-mega
+- Set higher: the legs need time
+- Get the hips right over the top
+- Kick the inside leg back the way it came
+- Flip away from the kick, legs split
+
+aerial-helicoptero < aerial
+- Set higher, hips over your head
+- Float upside down a moment, legs apart
+- Pull the first leg back as the other falls
+- Sweep both legs in one big circle
+- Land on the outside leg, facing your DOM
+
+macaron < aerial
+- Set as high as you can, chest lifts first
+- Tuck tight, flip on past the landing
+- Spot the target as you come round again
+- Unfold the outside leg, hook it through
+- Land on the inside leg, hand ready
+
+cartwheel-twist < cartwheel
+- Attack it: faster, with a harder kick
+- Push hard off the floor through your shoulders
+- Bring the legs together as the hands leave
+- Look over your shoulder, pull the arms in
+- Spot the floor, open up, land in complete
+
+one-handed-cartwheel-twist < one-handed-cartwheel
+- Kick harder still, hips over the hand
+- Push off a straight arm as the legs pass
+- Pull the arms in, legs together
+- Look over your shoulder, land in complete
+
+one-elbow-cartwheel-twist < one-handed-cartwheel-twist
+- Instead of the hand, put the forearm down
+- Dip low enough to place it, not drop
+- Kick up harder: an elbow can't push much
+- Head clear, shoulder over the elbow
+
+palmkick-kyro < palmkick
+- Kick over faster, hips high over the hand
+- Push off the floor as the hook passes
+- Pull the hooking leg down under you
+- Wrap arms tight again, look round
+- Land on the outside leg, in complete
+
+palmkick-scissor-swipe < palmkick
+- Kick over faster, hips high over the hand
+- Push off, leave the outside leg behind
+- Swipe the inside leg over past it
+- Land on the kicking leg, hand ready
+
+aerial-twist
+- Plant the takeoff foot well ahead to block
+- Kick the swing leg over your head first
+- Throw your arm over and down, not around
+- Jump, then pull the arms to your shoulder
+- Squeeze the legs together as you twist
+- Spot the floor, open, reach the landing leg
+
+touchdown-aerial-twist < aerial-twist
+- Start twisting before you reach down
+- Look over your shoulder for the floor
+- Reach one hand down, arm long and strong
+- Push through it as the legs come over
+
+aerial-twist-gumbi < aerial-twist
+- Twist early, keep the hips high
+- Look back for the floor as you finish
+- Reach hand one down, then hand two
+- Load straight arms, chest to the sky
+- Kick over the top, finish chest up
+
+aerial-twist-gumbi-helicoptero < aerial-twist-gumbi
+- Stay on the hands, hips high, legs apart
+- Pull the first leg back as the other falls
+- Sweep both legs in one big circle
+- Push tall through the second arm to stand
+
+aerial-twist-doubleleg < aerial-twist
+- Wrap faster: the legs need room
+- Keep the legs glued as you turn
+- See the target, lift both legs
+- Sweep them across, push feet down to land
+
+aerial-sidewinder < aerial
+- Kick over the top before you twist
+- Arch, chest open, arms wide
+- Leave the outside leg long behind you
+- Hold it still, turn around it
+- Turn the foot out to land in complete
+
+double-aerial-twist < aerial-twist
+- Block harder, hips right over your head
+- Wrap hard, ankles crossed, squeeze
+- Stay wrapped past the first floor spot
+- Open late, land on the outside leg
+
+triple-aerial-twist < double-aerial-twist
+- Set higher: height buys the third twist
+- Wrap all at once, at the top
+- Squeeze legs, glutes and arms throughout
+- Pass two floor spots, open on the third
+
+# Masterswing
+
+scoot
+- Start low in a lunge, leaning forward
+- Plant the near hand far out, fingers sideways
+- Push off the front leg, kick the back through
+- Get the shoulder over the hand, then push
+- Look back the way you came to turn
+- Finish chest up, trailing leg lifted
+
+masterscoot
+- Push forward hard off the front leg
+- Throw the chest over first, leg right behind
+- Plant hand one with fingers pointing back
+- Reach hand two over the top, not around
+- Kick the back leg through hard
+- Push off both hands, stand up tall
+
+inward-360-dive-roll < 360-dive-roll
+- Instead of a jog, masterswing into it
+- Turn inward as the leg swings through
+- Get the hips over your head early
+- Chin in, roll across one shoulder
+
+scoot-hyper < scoot
+- Turn the hips a little further over
+- Fold the outside leg out of the way
+- Reach the inside foot down under you
+- Land with your back to the DOM
+
+masterswipe
+- Come out of a cartwheel, trailing leg still up
+- Swing that leg up without planting it
+- Push the hips back toward the cartwheel
+- Look over your shoulder at the landing spot
+- Plant both hands, cartwheel over
+- Land on the leg you jumped from
+
+sketchdown-raiz
+- Swing the outside leg across, stay low
+- Sit back over the standing foot
+- Throw one arm over, eyes follow the hand
+- Plant it behind you, arm long and strong
+- Push the hips to the sky, legs over
+- Come up chest first, one foot then other
+
+masterswipe-helicoptero < masterswipe
+- Pause upside down, hips high, legs apart
+- Pull the first leg back as the other falls
+- Sweep both legs in one big circle
+- Push tall through the second arm
+- Land on the outside leg, facing your DOM
+
+scoot-twist < scoot
+- Kick the legs higher than in a scoot
+- Push off the hand as the hips pass
+- Pull the arms in, legs together
+- Look round, land on the outside leg
+
+masterscoot-twist < masterscoot
+- Kick through harder, hips over the hands
+- Push off straight arms as the legs pass
+- Pull the arms in, legs together
+- Look round, land on the outside leg
+
+grand-master-scoot
+- Finish the cartwheel tall, trailing leg still up
+- Swing that leg through hard, never planting it
+- Jump up off the other, arms high
+- Get the hips over your head: no hands
+- Let the swing leg pass over first
+- Reach it down, land in complete
+
+grand-master-swipe
+- Finish the cartwheel tall, trailing leg still up
+- Swing that straight leg up hard, never planting it
+- Push the hips back toward the cartwheel
+- Spring off the ball of your foot
+- Switch legs at the peak, eyes on the floor
+- Land on the foot you jumped from
+
+grand-master-rocketboi < grand-master-swipe
+- Swing higher: the pose needs time
+- Once over the top, fold into a pike
+- One hand to the opposite ankle, other reaches out
+- Let go early, find the floor
+
+rodeo-grand-master-swipe < grand-master-swipe
+- Swing higher: the grab needs time
+- Fold one heel up behind you, arch
+- Catch the ankle, chest open
+- Let go before you land
+
+grand-master-swipeknife < grand-master-swipe
+- Swipe early, at the top
+- Keep the outside knee tucked until then
+- Whip head round to the target
+- Hook through, land on the inside leg
+
+grand-master-arabian
+- Finish the cartwheel tall, trailing leg still up
+- Swing that leg up hard, never planting it
+- Jump tall before you turn
+- Turn the chest over early, eyes down
+- Tuck and flip forwards, hips over the top
+- Open when you see what's in front
+
+grand-master-scissor < grand-master-swipe
+- Swing higher: the legs need time
+- Kick the inside leg back the way it came
+- Flip away from the kick, legs split
+- Land on the outside leg, facing your DOM
+
+grand-master-twist < grand-master-swipe
+- Let the swing leg fully extend before you twist
+- Look over your shoulder toward the floor
+- Pull the arms to your shoulder, knees together
+- Open up on seeing the floor, chest up
+- Land on the outside leg, in complete
+
+grand-master-twist-doubleleg < grand-master-twist
+- Wrap faster: the legs need room
+- Keep the legs glued as you turn
+- See the target, lift both legs
+- Sweep them across, push feet down to land
+
+# Wrap
+
+wrap-arabian < takuraba
+- Instead of a cheat step, wrap the outside foot
+- Block hard through the ball of the foot
+- Reach both arms straight up, chest tall
+- Turn the half early, then flip forwards
+
+wrap-arabian-scissor < wrap-arabian
+- Set higher: the legs need time
+- Split the legs as you come over
+- Pass them, hips still high
+- Reach the first foot down, step out
+
+wrap-full
+- Finish the setup with your chest upright
+- Block hard through the ball of your foot
+- Sweep the free leg behind you, off the floor
+- Reach both arms straight up, then over your shoulder
+- Get height before you wrap in tight
+- Spot the floor, then open up to land
+
+touchdown-wrap-full < wrap-full
+- Start twisting before you reach down
+- Look over your shoulder for the floor
+- Reach one hand down, arm long and strong
+- Push through it as the legs come over
+
+wrap-full-round < wrap-full
+- Twist early: the kick needs room
+- Stay wrapped until you see the target
+- Lift the outside knee, turn that hip out
+- Round kick through, land on the outside leg
+
+wrap-full-doubleleg < wrap-full
+- Twist early: the legs need room
+- Keep the legs glued as you turn
+- See the target, lift both legs
+- Sweep them across, push feet down to land
+
+wrap-full-pike < wrap-full
+- Set the flip straight, not off to the side
+- Twist early, legs together
+- Fold into a pike, hands behind the legs
+- Keep flipping, then let go to land
+
+wrap-full-hyper < wrap-full
+- Stay wrapped past the usual landing
+- Fold the outside leg out of the way
+- Reach the inside foot down under you
+- Land on the ball of it, still turning
+
+wrap-full-swipe < wrap-full-round
+- Kick earlier, hips still high
+- Carry the kick through and down
+- Tuck the outside leg out of the way
+- Land on ball of kicking foot, still turning
+
+wrap-full-hyperhook < wrap-full
+- Twist early: the hook needs room
+- Fold the outside knee as you turn
+- Whip head round to the target
+- Hook through, land on the inside leg
+
+wrap-full-swipeknife < wrap-full-swipe
+- Swipe as early as you can
+- Keep the outside knee tucked until then
+- Whip head round to the target
+- Hook through, land on the inside leg
+
+wrap-full-shuriken-hyperhook < wrap-full-hyperhook
+- Kick the crescent early, still rising
+- Let that leg swing under, don't land it
+- Fold the knee, keep the hips turning
+- Hook through, land on the inside leg
+
+wrap-double-full < wrap-full
+- Block harder, set higher than for one
+- Set with arms wide, then snap them in
+- Finish the first twist early
+- Squeeze the legs and core tight
+- Throw the arms open to stop the twist
+
+wrap-full-doubleleg-twist < wrap-full-doubleleg
+- Sweep the doubleleg early, at the top
+- Keep the legs squeezed as they drop
+- Snap from pike to straight, arms in
+- Look round last, land on the outside leg
+
+wrap-full-late-round < wrap-full
+- Keep flipping as the twist finishes
+- Reach the outside foot down early
+- Keep the inside knee chambered as you touch
+- Snap the round kick as you land
+
+wrap-full-snapu < wrap-full
+- Twist early: another turn to fit
+- Swipe small as you pass the target
+- Pull the kicking leg in to the other
+- Wrap arms tight again, look round
+- Land on the outside leg, in complete
+
+wrap-double-full-mega < wrap-double-full
+- Finish both twists early
+- Open the arms, keep flipping
+- Reach the outside foot down, chest coming up
+- Land facing your DOM
+
+wrap-triple-full < wrap-double-full
+- Set higher: height buys the third twist
+- Wrap all at once, at the top
+- Squeeze legs, glutes and arms throughout
+- Pass two floor spots, open on the third
+
+wrap-full-shurikane < wrap-full-shuriken-hyperhook
+- Kick the crescent as early as you can
+- Hook small and fast, don't land it
+- Keep the inside leg tucked, hips turning
+- Hook once more, land on the inside leg
+
+wrap-double-full-snapu < wrap-double-full
+- Twist faster: two turns, then a swipe
+- Swipe small as you pass the target
+- Pull the kicking leg in to the other
+- Wrap arms tight again, look round
+- Land on the outside leg, in complete
+
+# Tak
+
+takuraba
+- Travel forward into a fast cheat step
+- Swing up high and floaty, like a big tornado
+- Turn only slightly at the start
+- Throw your weight over, forward not sideways
+- Flip straight over, as in a front flip
+- Tuck tight, find the floor
+
+takuraba-scissor < takuraba
+- Swing higher: the legs need time
+- Split the legs as you come over
+- Pass them, hips still high
+- Reach the first foot down, step out
+
+tak-full
+- Enter from a fast, travelling setup
+- Lift the first leg high, like a cheat kick
+- Reach well over that leg before pulling in
+- Wait for the leg to pass, then jump
+- Wrap in tight, as in a wrap full
+- Spot the floor, then open up to land
+
+touchdown-tak-full < tak-full
+- Start twisting before you reach down
+- Look over your shoulder for the floor
+- Reach one hand down, arm long and strong
+- Push through it as the legs come over
+
+tak-full-round < tak-full
+- Twist early: the kick needs room
+- Stay wrapped until you see the target
+- Lift the outside knee, turn that hip out
+- Round kick through, land on the outside leg
+
+tak-rodeo-full < tak-full
+- Set higher: the grab needs time
+- Fold the heels up behind you, arch
+- Grab one ankle, chest up, keep twisting
+- Let go before you see the floor
+
+tak-full-wackknife < tak-full
+- Twist early: the kicks need room
+- Open your arms to stop the spin
+- Keep the hips square to the target
+- Swing the inside leg across, outside to in
+- Switch from the hips, outside leg kicks out
+
+tak-full-swipe < tak-full-round
+- Kick earlier, hips still high
+- Carry the kick through and down
+- Tuck the outside leg out of the way
+- Land on ball of kicking foot, still turning
+
+tak-full-hyperhook < tak-full
+- Twist early: the hook needs room
+- Fold the outside knee as you turn
+- Whip head round to the target
+- Hook through, land on the inside leg
+
+tak-full-shuriken-hyperhook < tak-full-hyperhook
+- Kick the crescent early, still rising
+- Let that leg swing under, don't land it
+- Fold the knee, keep the hips turning
+- Hook through, land on the inside leg
+
+tak-double-full < tak-full
+- Enter with more speed than for one
+- Jump for height before you pull in
+- Snap the arms in tight, legs squeezed
+- Finish the first twist early
+- Throw the arms open to stop the twist
+
+tak-full-pizzaboy < tak-full
+- Twist early, swipe small at the top
+- Leave that leg out, keep flipping
+- Scissor the legs past each other
+- Land on the outside leg, facing your DOM
+
+tak-double-full-round < tak-double-full
+- Twist faster: two turns and a kick
+- Stay wrapped until you see the target
+- Lift the outside knee, turn that hip out
+- Round kick through, land on the outside leg
+
+tak-double-full-touchdown < tak-double-full
+- Finish both twists early, hips high
+- Look over your shoulder for the floor
+- Reach one hand down, arm long and strong
+- Push through it as the legs come over
+
+tak-full-kyro < tak-full-hyperhook
+- Hook early, near the top
+- Pull the hooking leg down under you
+- Wrap arms tight again, look round
+- Land on the outside leg, in complete
+
+tak-double-full-hyper < tak-double-full
+- Stay wrapped past the usual landing
+- Fold the outside leg out of the way
+- Reach the inside foot down under you
+- Land on the ball of it, still turning
+
+tak-double-full-hyperhook < tak-double-full
+- Twist faster: two turns and a hook
+- Fold the outside knee as you turn
+- Whip head round to the target
+- Hook through, land on the inside leg
+
+tak-triple-full < tak-double-full
+- Set higher: height buys the third twist
+- Wrap all at once, at the top
+- Squeeze legs, glutes and arms throughout
+- Pass two floor spots, open on the third

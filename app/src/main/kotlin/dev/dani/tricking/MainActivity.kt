@@ -1,0 +1,118 @@
+package dev.dani.tricking
+
+import android.app.Application
+import android.os.Bundle
+import android.widget.Toast
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.IntOffset
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavBackStackEntry
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import dev.dani.tricking.ui.EditScreen
+import dev.dani.tricking.ui.GlossaryScreen
+import dev.dani.tricking.ui.Tabs
+import dev.dani.tricking.ui.TrickScreen
+import dev.dani.tricking.ui.TrickingTheme
+import dev.dani.tricking.ui.TricksScreen
+import java.io.File
+
+class App : Application() {
+    val catalogue by lazy { Catalogue.parse(assets.open("index.json").bufferedReader().use { it.readText() }) }
+    val tricks by lazy { catalogue.trickSearch() }
+    val terms by lazy { catalogue.termSearch() }
+    val greenlights by lazy { GreenlightStore(File(filesDir, "greenlights.json")) }
+}
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContent { TrickingTheme { Pages(application as App) } }
+    }
+
+    @Composable
+    private fun Pages(app: App) {
+        val nav = rememberNavController()
+        val edits by app.greenlights.edits.collectAsStateWithLifecycle()
+        val quick = tween<Float>(140)
+        val glide = tween<IntOffset>(220)
+        fun NavBackStackEntry.isTab() = destination.route in setOf("tricks", "glossary")
+        NavHost(
+            nav, "tricks", Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
+            // A page comes in from the right and leaves to it. A tab only fades.
+            enterTransition = { if (targetState.isTab()) fadeIn(quick) else fadeIn(quick) + slideInHorizontally(glide) { it / 12 } },
+            exitTransition = { fadeOut(quick) },
+            popEnterTransition = { fadeIn(quick) },
+            popExitTransition = { if (initialState.isTab()) fadeOut(quick) else fadeOut(quick) + slideOutHorizontally(glide) { it / 12 } },
+        ) {
+            composable("tricks") { here ->
+                val list = rememberLazyListState()
+                Tabs("Tricks", list, { nav.tab("glossary") }) {
+                    TricksScreen(app.catalogue, app.tricks, list, open = { nav.go(here, "trick/${it.id}") })
+                }
+            }
+            composable("glossary") {
+                val list = rememberLazyListState()
+                Tabs("Glossary", list, { nav.tab("tricks") }) { GlossaryScreen(app.catalogue.glossary, app.terms, list) }
+            }
+            composable("trick/{id}") { here ->
+                val trick = app.trick(here) ?: return@composable
+                TrickScreen(
+                    trick, app.catalogue, edits[trick.id] ?: trick.greenlights,
+                    open = { nav.go(here, "trick/$it") },
+                    edit = { nav.go(here, "edit/${trick.id}") },
+                    back = { nav.leave(here) },
+                )
+            }
+            composable("edit/{id}") { here ->
+                val trick = app.trick(here) ?: return@composable
+                EditScreen(
+                    trick, app.catalogue.byId[trick.base], edits[trick.id] ?: trick.greenlights,
+                    save = { lines ->
+                        if (!app.greenlights.save(trick.id, lines, trick.greenlights)) {
+                            Toast.makeText(this@MainActivity, "Not saved: the phone's storage may be full", Toast.LENGTH_LONG).show()
+                        }
+                    },
+                    back = { nav.leave(here) },
+                )
+            }
+        }
+    }
+
+    private fun App.trick(entry: NavBackStackEntry) = catalogue.byId[entry.arguments?.getString("id")]
+
+    // Only the page on screen may move on, so a double tap opens one page and not two.
+    private val NavBackStackEntry.onScreen get() = lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+
+    private fun NavHostController.go(from: NavBackStackEntry, route: String) {
+        if (from.onScreen) navigate(route)
+    }
+
+    private fun NavHostController.leave(page: NavBackStackEntry) {
+        if (page.onScreen) popBackStack()
+    }
+
+    private fun NavHostController.tab(route: String) = navigate(route) {
+        popUpTo("tricks") { saveState = true }
+        launchSingleTop = true
+        restoreState = true
+    }
+}

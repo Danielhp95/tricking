@@ -1,0 +1,489 @@
+# Outside Tricks: Raiz, Doubleleg, Spyder, Lotus, Sideflip
+
+gumbi
+- Wind up with your chest facing away
+- Go round to the side, not straight over
+- Kick the swing leg back hard and high
+- Plant hand one, fingers turned back, load it
+- Reach hand two past your ear, chest skyward
+- Push off the floor, finish chest up
+
+reversao
+- Turn in like a compasso, eyes down
+- Plant one strong hand beside your foot
+- Kick the heel over the top, leg straight
+- Let the second leg follow, hips arched
+- Land on the first leg, press the floor
+- Come up hips first, chest last
+
+raiz
+- Step towards your DOM, toes pointing that way
+- Swing both arms overhead, not round the side
+- Drive the back heel hard, straight behind you
+- Push off as that leg peaks, eyes down
+- Turn the hips late, pushed forward and arched
+- Land chest up, trailing leg and elbows back
+
+sailor-moon
+- Step short, wound up like a hook kick
+- Plant the first hand, in line with foot
+- Kick the heel back first, then turn hips
+- Push off hand and foot together
+- Hips forward, arched; find the floor
+- Finish the half turn, swing leg lands first
+
+sailor-gumbi < sailor-moon
+- Keep the hand planted the whole way over
+- Load a straight arm, shoulder over the wrist
+- Kick over slowly, hips arched
+- Lift the hand only once you're standing
+
+touchdown-raiz
+- Step low, toes along your DOM
+- Circle both arms over the top, never round
+- Drop the chest, stare at the hand spot
+- Drive the back heel to the ceiling
+- Reach past your ear: hand lands, foot leaves
+- Push through a long arm onto swing leg
+
+touchdown-raiz-roll < touchdown-raiz
+- Bend the planted arm as the legs pass
+- Tuck your chin to your chest
+- Roll across the shoulder, not the head
+- Stay round, roll up to your feet
+
+scrubba
+- Set it like a touchdown raiz, arms over
+- Tap the first hand down, reaching forward
+- Keep the hips square to your DOM
+- Reach the second hand past your ear
+- Push off the second hand, chest up
+
+sailor-moon-round < sailor-moon
+- Push off harder, finish the turn early
+- Keep the kicking knee bent and close
+- Turn the hips over as you come up
+- Round kick through, land on the outside leg
+
+sailor-moon-hawkeye < sailor-moon
+- Push off harder, finish the turn early
+- Open your arms to stop the spin
+- Lift the inside knee across you
+- Hook that heel back against the spin
+
+sailor-moon-wackknife < sailor-moon
+- Push off harder: the kicks need air
+- Stop the spin, hips square to target
+- Swing the inside leg across first
+- Switch from the hips, outside leg kicks out
+
+sailor-moon-reversao < sailor-moon
+- Send the swing leg over and leave it
+- Kick the takeoff leg up towards your ear
+- Hold the split, don't turn on
+- Land on the swing leg, in mega
+
+sailor-moon-doubleleg < sailor-moon
+- Leave the hand early, push tall
+- Snap the second leg up to the first
+- Sweep both across, squeezed together
+- Open the hips, land chest up
+
+sailor-moon-hyperhook < sailor-moon
+- Push off harder, finish the turn early
+- Tuck the takeoff leg underneath you
+- Turn the hips over to the target
+- Hook through, land on the inside leg
+
+sailor-moon-late-round < sailor-moon
+- Stop the turn short, chest to your DOM
+- Reach the outside foot down early
+- Keep the inside knee chambered as you touch
+- Snap the round kick as you land
+
+sailor-moon-doubleleg-twist < sailor-moon-doubleleg
+- Sweep the doubleleg early, up high
+- Keep the legs together as they drop
+- Snap from arch to hollow, arms across
+- Look round last, land on the outside leg
+
+raiz-reversao
+- Take off like a raiz, through your toes
+- Drive the swing heel back like a hook
+- Kick the takeoff leg up towards your ear
+- Legs high, hold your spot and shape
+- Land on the swing leg, in mega
+
+sideswipe
+- Step low, foot landing ahead of your hips
+- Keep the torso fairly upright as you step
+- Throw arms diagonally overhead, drive swing leg
+- Lift your chin and arch, then crunch
+- Kick hard over the top, hip turned over
+- Look over shoulder, land on the kicking leg
+
+touchdown-swipe < touchdown-raiz
+- Push off the hand harder, lift the chest
+- Hold the kicking knee bent until you're over
+- Swipe over the top, hip turned over
+- Tuck the swing leg, land on kicking leg
+
+envergado
+- Set it like a raiz, but aim up
+- Jump over one spot, don't travel
+- Drive the swing leg high for height
+- Bring the second leg up to join it
+- Snap from arch to hollow, hands in
+- Land both feet together, chest up
+
+broken-touchdown-raiz
+- Start it exactly like a touchdown raiz
+- Pull in the hand you would normally plant
+- Plant the other hand instead
+- Turn slightly further, eyes on the target
+- Land on the takeoff leg, like a palmkick
+
+broken-scrubba < scrubba
+- Push off hand two, keep turning
+- Put the first hand down again
+- Stay low, legs long over the top
+- Land on the takeoff leg, in hyper
+
+raiz-hyperhook
+- Set a raiz with a hard leg drive
+- Keep the takeoff leg tucked, no swipe
+- Turn the hips over early
+- Hook the swing leg across your target
+- Land on the takeoff leg, in hyper
+
+swipeknife
+- Take off straight up, don't travel
+- Keep the hooking knee tucked tight
+- Snap a straight-leg swipe at the peak
+- Turn the hips over as the swipe leaves
+- Let the hook open last, across the target
+- Land upright on the swiping leg
+
+crackknife < sideswipe
+- Open your arms to stop the spin
+- Keep the hips square to the target
+- Swing the inside leg across, outside to in
+- Switch from the hips, outside leg kicks out
+- Land on the inside leg
+
+swipeknife-turbo < swipeknife
+- Swing the second kick over straight
+- Open your arms to slow the turn
+- Bring the swiping leg under you
+- Land both feet at once
+
+sideswipe-late-round < sideswipe
+- Swipe early, keep flipping after it
+- Reach the outside foot down first, in mega
+- Fold the kicking knee straight back
+- Snap a second round as you land
+
+raiz-hyperhook-turbo < raiz-hyperhook
+- Kick a straight crescent, not a hook
+- Open your arms to slow the turn
+- Bring the takeoff leg down beside it
+- Land both feet at once, chest to DOM
+
+sideswipe-late-swipe < sideswipe-late-round
+- First swipe as early and high as possible
+- Let the chest drop into a second flip
+- Fold the leg, then swipe it again
+- Land on the kicking leg, hand ready
+
+cheat-720-twist
+- Start facing away from your DOM, arms loose
+- Step through on a bent knee, eyes forward
+- Swing the back leg high, push off hard
+- Open big first: hips, chest and arms
+- Hips at head height, snap the arms in
+- Stay tight, land like a butterfly twist
+
+sailor-moon-twist < sailor-moon
+- Push off the hand harder, hips high
+- Open first, then snap the arms in
+- Legs together, look over your shoulder
+- Stay tight, land on the outside leg
+
+envergado-twist < envergado
+- Snap the doubleleg early, at the top
+- Keep the legs squeezed as they drop
+- Punch arms across, core tight
+- Look round last, land on the outside leg
+
+snapu
+- Set a fast raiz with your chest up
+- Swing the kicking-side arm with the leg
+- Keep the swipe small, hip turned over
+- Twist as the foot passes overhead
+- Snap from wide to tight, legs together
+- Spot the floor, land on the outside leg
+
+touchdown-raiz-twist < touchdown-raiz
+- Push off the hand, hips high
+- Stay open until the legs pass over
+- Snap the arms in, legs together
+- Look over your shoulder, land in complete
+
+sailor-moon-snapu < sailor-moon
+- Push off the hand harder, chest up
+- Small swipe over the top, hip turned over
+- Snap the kicking leg down to the other
+- Wrap in, look round, land in complete
+
+rodeo-snapu < snapu
+- Set higher: everything starts later
+- Fold the heels up behind you
+- Grab one ankle, chest up, hips open
+- Let go before you swipe
+
+feilong-snapu < snapu
+- Straighten the swing leg into a crescent
+- Kick it early, on the way over
+- Let its drop drive the swipe
+- Swipe small, then snap in to twist
+
+cheat-720-twist-round < cheat-720-twist
+- Wrap faster: the kick needs room
+- Spot the target before you open
+- Lift the outside knee, turn that hip out
+- Round kick through, land on the outside leg
+
+snapu-round < snapu
+- Swipe early, twist faster
+- Stay wrapped until you see the target
+- Lift the outside knee, turn that hip out
+- Round kick through, land on the outside leg
+
+snapu-doubleleg < snapu
+- Swipe early, twist faster
+- Keep the legs glued as you turn
+- See the target, lift both legs
+- Sweep them across, push feet down to land
+
+cheat-720-twist-broken < cheat-720-twist
+- Keep the chest low as you twist
+- Open early, reach one hand down
+- Put your weight on a straight arm
+- Swing the legs over, land on the inside leg
+
+cheat-720-twist-hyperhook < cheat-720-twist
+- Wrap faster: the hook needs room
+- Spot the target over your shoulder
+- Keep the outside knee high, hips turning
+- Hook through, land on the inside leg
+
+snapu-hyperhook < snapu
+- Swipe early, twist faster
+- Spot the target over your shoulder
+- Keep the outside knee high, hips turning
+- Hook through, land on the inside leg
+
+raiz-shurikane < raiz
+- Throw the swing leg over, straight
+- Keep it straight through every pass
+- Let arms and head keep the turn going
+- Tuck the takeoff leg out of the way
+- Hook the last pass, land on the inside leg
+
+cali-roll < cheat-720-twist
+- Set higher, hips above the head
+- Reach the open shape, then snap hard
+- Arms to chest, ankles crossed, squeeze
+- Stay wrapped past the first floor spot
+- Open late, land on the outside leg
+
+snapu-twist < snapu
+- Swipe as early and small as possible
+- Set higher: two twists to fit
+- Wrap hard, ankles crossed, squeeze
+- Stay wrapped past the first floor spot
+
+envergado-double-twist < envergado-twist
+- Set higher, snap the doubleleg sooner
+- Wrap hard, ankles crossed, squeeze
+- Stay wrapped past the first floor spot
+- Open late, land on the outside leg
+
+raiz-in < raiz
+- Set as high as you can, hips up
+- Don't open to land: keep flipping
+- Tuck the knees in over the top
+- Chin up, find the floor early
+- Land on the swing leg, hand ready
+
+doubleleg
+- Curve in, plant feet close, ahead of you
+- Swing the arms down, then up across you
+- Jump up first, chest above the hips
+- Turn the chest first, legs catch up
+- Sweep both legs round, straight and squeezed
+- Past the target, open your hips and stand
+
+pop-tai-fighter
+- Punch off both feet, jump up first
+- Lean back, sweep the outside leg across
+- Catch the inside foot as you turn
+- Hold it until you face the target
+- Let go, round kick through
+- Land on the outside leg
+
+doubleleg-rodeo
+- Take off like a doubleleg, jump up first
+- Throw the head and chest back
+- Fold the heels, grab one ankle behind you
+- Stay arched, keep flipping backwards
+- Let go, spot the floor, land both feet
+
+doubleleg-x-out
+- Take off exactly like a doubleleg
+- Lay back flatter than usual
+- Split both legs into a V at the peak
+- Hold it briefly: too long stalls you
+- Snap the legs in, find your feet
+
+doubleleg-sidekick < doubleleg
+- Get your legs over the top early
+- Pull the inside knee to your chest
+- Push the heel out at the target
+- Pull it back, land on the outside leg
+
+doubleleg-x-out-hyperhook < doubleleg-x-out
+- Split early, on the way up
+- Snap the knees in, keep turning
+- Whip head round to the target
+- Hook through, land on the inside leg
+
+pop-swipeknife < swipeknife
+- Punch off both feet, up not across
+- Lean back as the chest turns
+- Swipe early, while still rising
+- Turn harder: a pop gives less spin
+
+doubleleg-twist
+- Punch off two feet for extra height
+- Pike fast, legs squeezed together
+- Open fast once legs pass the target
+- Punch arms over, core and glutes tight
+- Look for the floor over your shoulder
+- Land on the outside leg, in complete
+
+doubleleg-twist-round < doubleleg-twist
+- Pike early, twist faster
+- Stay wrapped until you see the target
+- Lift the outside knee, turn that hip out
+- Round kick through, land on the outside leg
+
+pop-snapu < snapu
+- Punch off both feet, up not across
+- Lean back as the chest turns
+- Swipe early and small
+- Snap in at once: a pop gives less spin
+
+doubleleg-double-twist < doubleleg-twist
+- Set higher, pike and open sooner
+- Wrap hard, ankles crossed, squeeze
+- Stay wrapped past the first floor spot
+- Open late, land on the outside leg
+
+double-doubleleg < doubleleg
+- Jump as high as you can first
+- Tight pike, legs squeezed, stay folded
+- Keep pulling the chest round twice
+- See the floor a second time, then open
+
+e-kick
+- Sweep the hooking leg back, like a machine
+- Plant the opposite hand where that foot stood
+- Keep your eyes on the target
+- Switch legs, driving the other leg back
+- Load the planted arm, then hook sharply
+
+machine
+- Wind up, step round, eyes on the floor
+- Plant the first hand as swing leg lifts
+- Push off toes, switch legs and hands together
+- Press through straight arms
+- Legs straight, at least hip high
+- Come up into backside stance
+
+spyder
+- Feet shoulder width, fold forward
+- Drive the swing leg back and up diagonally
+- Swing the chest the opposite way, jump
+- Stay flat, like a tabletop
+- Switch legs in the air, second drives back
+- Lift the chest, finish the half turn
+
+spyder-twist < spyder
+- Legs high behind you before you twist
+- Bring the chest round, then pull in
+- Arms tight, look over your shoulder
+- Land on the outside leg, in complete
+
+spyder-twist-round < spyder-twist
+- Wrap faster: the kick needs room
+- Spot the target before you open
+- Lift the outside knee, turn that hip out
+- Round kick through, land on the outside leg
+
+lotus-doubleleg
+- Swing through with the inside leg
+- Throw up and round, not straight back
+- Let it tilt over like a raiz
+- Bring the legs together into a pike
+- Sweep them past, then open to land
+
+lotus-shuriken < lotus-doubleleg
+- Instead of the pike, lift the outside leg
+- Keep it straight, over the top
+- Swing it down under your hips
+- Tuck inside leg, land on the kicking foot
+
+lotus-crowd-awakener < lotus-doubleleg
+- Instead of the pike, throw legs wide
+- Point the split at your target
+- Hold it at the top
+- Snap the legs in, find your feet
+
+lotus-rodeo < lotus-doubleleg
+- Instead of the pike, fold the heels back
+- Grab one ankle behind you, arch
+- Hold it over the top
+- Let go early, find your feet
+
+lotus-doubleleg-hyperhook < lotus-doubleleg
+- Pike early and small
+- Fold both knees straight after
+- Whip head and hips round to the target
+- Hook through, land on the inside leg
+
+lotus-late-round < lotus-doubleleg
+- Sweep the legs early, keep flipping
+- Reach the outside foot down first
+- Keep the inside knee chambered as you touch
+- Snap the round kick as you land
+
+sideflip
+- Plant the lead foot out front to block
+- Jump tall through the toes before you tuck
+- Pull front arm down, drive the other up
+- Keep the chest facing one way throughout
+- Lift the hips and tuck tight
+- Spot the floor, open, land on toes
+
+sideflip-round < sideflip
+- Set higher, tuck and open sooner
+- Keep the inside knee chambered as you open
+- Turn the hip over to the target
+- Round kick through, land on the outside leg
+
+double-sideflip < sideflip
+- Jump as high as you can first
+- Wait for the peak, then tuck hard
+- Hold the shins, stay small for both flips
+- See the floor a second time, then open

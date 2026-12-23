@@ -1,0 +1,740 @@
+# Full
+
+full-twist
+- Drive a long, fast cartwheel, hands wide
+- Push off the floor, swing both arms up
+- Jump right away, lift the chest before twisting
+- Look over your shoulder, then pull arms in
+- Squeeze your core, stay long
+- Spot the floor, open up, land chest tall
+
+broken-full < full-twist
+- Twist early, keep the hips high
+- Look over your shoulder for the floor
+- Reach one hand down, arm long and strong
+- Swing the legs over, land on the inside leg
+
+full-gumbi < full-twist
+- Twist early, keep the hips high
+- Look back for the floor as you finish
+- Reach hand one down, then hand two
+- Load straight arms, chest to the sky
+- Kick over the top, finish chest up
+
+full-elbow-gumbi < full-gumbi
+- Instead of hands, reach the forearms down
+- Get lower and closer before you touch
+- Elbows under the shoulders, head clear
+- Press up through them as the legs pass
+
+touchdown-full < full-twist
+- Start twisting before you reach down
+- Look over your shoulder for the floor
+- Reach one hand down, arm long and strong
+- Push through it as the legs come over
+
+full-round < full-twist
+- Twist early: the kick needs room
+- Stay wrapped until you see the target
+- Lift the outside knee, turn that hip out
+- Round kick through, land on the outside leg
+
+full-shuriken < full-twist
+- Twist early, open a touch sooner
+- Kick a straight crescent, not a hook
+- Swing it over and straight down
+- Tuck inside leg, land on the kicking foot
+
+full-doubleleg
+- Push hard out of a fast cartwheel, chest up
+- Set upward with straight legs, don't rush the twist
+- Look over your shoulder, twist halfway
+- Pike both legs together toward your target
+- Lift your chest into a tight V
+- Spot the floor, open your hips, stand up
+
+x-out-full < x-out
+- Set higher, hit the split early
+- Hold it for one beat, chest up
+- Snap arms and legs in together to twist
+- Look over your shoulder for the floor
+
+rodeo-backflip-full-down < rodeo-backflip
+- Grab early, on the way up
+- Let go as you pass upside down
+- Pull the arms in, legs snap together
+- Look over your shoulder, finish the twist
+
+full-crowd-awakener < full-twist
+- Twist early: the split needs room
+- Open facing the crowd, legs thrown wide
+- Chest up, arms out with the legs
+- Snap the legs in, find your feet
+
+rodeo-full < full-twist
+- Set higher: the grab needs time
+- Fold the heels up behind you, arch
+- Grab one ankle, chest up, keep twisting
+- Let go before you see the floor
+
+rodeo-full-round < rodeo-full
+- Grab early, let go at the top
+- Stay wrapped until you see the target
+- Lift the outside knee, turn that hip out
+- Round kick through, land on the outside leg
+
+rodeo-full-doubleleg < rodeo-full
+- Grab early, let go at the top
+- Keep the legs glued as you turn
+- See the target, lift both legs
+- Sweep them across, push feet down to land
+
+rodeo-full-shuriken < rodeo-full
+- Grab early, let go at the top
+- Kick a straight crescent, not a hook
+- Swing it over and straight down
+- Tuck inside leg, land on the kicking foot
+
+kick-full
+- Set like a flash kick: arms up, eyes forward
+- Kick high and long before any twist
+- Keep looking forward until the kick peaks
+- Snap the legs together, extend your hips
+- Lean into the twist, wrap your arms in
+- Spot the floor, open, land chest up
+
+kick-full-doubleleg < kick-full
+- Kick higher: a sweep has to fit
+- Keep the legs glued as you turn
+- See the target, lift both legs
+- Sweep them across, push feet down to land
+
+triple-flash-kick-full < kick-full
+- Set as tall as you can
+- Kick one leg, the other, the first again
+- Snap each kick from the hips, legs long
+- Pull in as the third passes, then twist
+
+full-down
+- Set a hard backflip, eyes forward
+- Tuck tight as your hips rise
+- Burst open early from the tuck
+- Let one arm open ahead of the other
+- Look hard over your shoulder as you open
+- Find the floor again, land chest up
+
+full-up
+- Set high, with airtime to spare
+- Hold your first look longer before turning
+- Open your chest, squeeze your glutes
+- Press arms down by your sides, slightly away
+- At the top, look over your shoulder and twist
+- Spot the floor, land on both feet
+
+full-up-crowd-awakener < full-up
+- Stall early, twist through near the top
+- Open facing the crowd, legs thrown wide
+- Chest up, arms out with the legs
+- Snap the legs in, find your feet
+
+full-up-doubleleg < full-up
+- Stall early, twist through near the top
+- Keep the legs glued as you turn
+- See the target, lift both legs
+- Sweep them across, push feet down to land
+
+full-tai-fighter < full-twist
+- Twist early: two kicks to fit
+- Sweep the outside leg across first
+- Catch the inside foot as you turn
+- Let go at the target, round kick through
+- Land on the outside leg
+
+terada-full < terada-grab
+- Set higher, grab and chop early
+- Keep the hips high after the chop
+- Pull arms and legs in, keep twisting
+- Look round, land on the outside leg
+
+full-doubleleg-hawkeye < full-doubleleg
+- Sweep the doubleleg early, at the top
+- Open your arms to stop the turn
+- Keep the inside knee up as the other drops
+- Hook that heel back against the spin
+
+arabian-half < arabian
+- Set higher, flip early
+- Open from the tuck as you come over
+- Pull the arms in, turn the second half
+- Land like a full, chest up
+
+full-feilong < full-twist
+- Twist early: two kicks to fit
+- Sweep a straight outside leg across first
+- Turn that hip out as it drops
+- Let the drop drive the round kick
+- Land on the outside leg
+
+full-rocketboi < full-twist
+- Twist early, finish it near the top
+- Fold into a pike, legs straight
+- One hand to the opposite ankle, other reaches out
+- Let go early, find the floor
+
+full-pike < full-twist
+- Twist early, legs together
+- Fold at the hips, hold behind the legs
+- Keep the knees straight, keep flipping
+- Let go and open to land
+
+full-pike-round < full-pike
+- Pike early, near the top
+- Let go as you see the target
+- Lift the outside knee, turn that hip out
+- Round kick through, land on the outside leg
+
+pop-donut-boy
+- Punch up tall, chest stays up
+- Lift both legs into a tight pike
+- Hold behind the knees or ankles
+- Turn from the hips while you're folded
+- Open late, both feet under you
+
+pop-donut-boy-round < pop-donut-boy
+- Pike early, on the way up
+- Let go as you see the target
+- Lift the outside knee, turn that hip out
+- Round kick through, land on the outside leg
+
+full-wackknife < full-twist
+- Twist early: the kicks need room
+- Open your arms to stop the spin
+- Keep the hips square to the target
+- Swing the inside leg across, outside to in
+- Switch from the hips, outside leg kicks out
+
+rodeo-full-wackknife < rodeo-full
+- Grab early, let go at the top
+- Open your arms to stop the spin
+- Keep the hips square to the target
+- Swing the inside leg across, outside to in
+- Switch from the hips, outside leg kicks out
+
+full-wackknife-round < full-wackknife
+- Kick smaller and faster: three to fit
+- Keep the hips high after the second kick
+- Fold the inside knee straight back in
+- Round kick through, land on the outside leg
+
+full-cobra < full-twist
+- Twist early, finish it near the top
+- Open long: hips forward, chest up
+- Arch and hold, arms back, toes pointed
+- Come out of it to land, knees soft
+
+lonestar-twist < lonestar
+- Pike early, then open fast
+- Pull the arms in as the legs drop
+- Look over your shoulder for the last half
+- Land on the outside leg, in complete
+
+full-hyper < full-twist
+- Stay wrapped past the usual landing
+- Fold the outside leg out of the way
+- Reach the inside foot down under you
+- Land on the ball of it, still turning
+
+full-swipe
+- Set a high single full with airtime to spare
+- Send it straight up, don't lean sideways
+- Finish most of the twist going up
+- Kick straight-legged right through the flip
+- Keep it extended, come down on that leg
+- Land with a soft knee, chest up
+
+full-hyperhook
+- Push off the cartwheel with both arms
+- Extend your legs fully, set it high
+- Don't rush: twist until your hips face sideways
+- Stay tucked, the hooking leg chambered
+- Find the floor, then whip a wide hook
+- Land on the other leg first
+
+full-swipeknife < full-swipe
+- Swipe as early as you can
+- Keep the outside knee tucked until then
+- Whip head round to the target
+- Hook through, land on the inside leg
+
+full-doubleleg-hyperhook < full-doubleleg
+- Sweep the doubleleg early and small
+- Fold both knees straight after
+- Whip head round to the target
+- Hook through, land on the inside leg
+
+full-shuriken-hyperhook < full-hyperhook
+- Kick the crescent early, still rising
+- Let that leg swing under, don't land it
+- Fold the knee, keep the hips turning
+- Hook through, land on the inside leg
+
+full-shuriken-hyperhook-feilong < full-shuriken-hyperhook
+- Crescent and hook early and small
+- Bring the inside knee up as the hook drops
+- Round kick it, hips flipping away
+- Land on the outside leg, facing your DOM
+
+full-feilong-knife < full-feilong
+- Feilong early: three kicks to fit
+- Snap the round back, don't let it hang
+- Keep the outside knee tucked until then
+- Whip head round to the target
+- Hook through, land on the inside leg
+
+rodeo-full-hyperhook < rodeo-full
+- Grab early, let go at the top
+- Fold the outside knee as you turn
+- Whip head round to the target
+- Hook through, land on the inside leg
+
+full-wackknife-hyperhook < full-wackknife
+- Kick smaller and faster: three to fit
+- Keep the hips turning after the second kick
+- Whip head round to the target
+- Hook through, land on the inside leg
+
+full-up-hyperhook < full-up
+- Stall early, twist through near the top
+- Fold the outside knee as you turn
+- Whip head round to the target
+- Hook through, land on the inside leg
+
+arabian-scissor-hyperhook < arabian-scissor
+- Scissor early, at the top
+- Keep turning, outside knee folding in
+- Whip head round to the target
+- Hook through, land on the inside leg
+
+full-tai-fighter-hyperhook < full-hyperhook
+- Twist early: the grab needs room
+- Catch the hooking foot as you turn
+- Hold it until you see the target
+- Let go, whip the hook through
+
+full-tai-fighter-knife < full-tai-fighter
+- Let go early, round kick at the top
+- Keep the outside knee tucked until then
+- Whip head round to the target
+- Hook through, land on the inside leg
+
+full-hyperhook-turbo < full-hyperhook
+- Kick a straight crescent, not a hook
+- Open your arms to slow the turn
+- Bring the inside leg down beside it
+- Land both feet at once, chest to DOM
+
+full-terada-grab < full-twist
+- Twist early: the grab needs room
+- Fold the outside leg up to your hands
+- Catch the foot with both hands
+- Let go, chop it down ahead of you
+
+full-late-round < full-twist
+- Keep flipping as the twist finishes
+- Reach the outside foot down early
+- Keep the inside knee chambered as you touch
+- Snap the round kick as you land
+
+full-swipe-late-round < full-swipe
+- Swipe early, keep flipping after it
+- Reach the outside foot down first, in mega
+- Fold the kicking knee straight back
+- Snap a second round as you land
+
+full-feilong-double < full-feilong
+- Feilong early, keep flipping after it
+- Reach the outside foot down early
+- Keep the inside knee chambered as you touch
+- Snap the round kick as you land
+
+rocketboi-full-doubleleg-rocketboi < full-twist
+- Set tall, snap into a pike going up
+- One hand to the opposite ankle, other reaches out
+- Twist folded, legs squeezed together
+- Hit the same pose coming down
+- Let go early, find your feet
+
+filipino < arabian
+- Set high, twist straight away
+- Wrap tight for one and a half turns
+- Find the floor in front of you
+- Then tuck and flip forwards
+
+full-scissor < full-twist
+- Twist early: the scissor needs room
+- Kick the inside leg back the way it came
+- Flip away from the kick, legs split
+- Land on the outside leg, facing your DOM
+
+arabian-scissor-round < arabian-scissor
+- Scissor early, at the top
+- Keep turning, fold the inside knee back in
+- Lift the outside knee, turn that hip out
+- Round kick through, land on the outside leg
+
+arabian-scissor-half < arabian-scissor
+- Scissor early, at the top
+- Bring the legs together as they pass
+- Pull the arms in, look round
+- Land on the outside leg, in complete
+
+double-full
+- Cartwheel low and fast, push hard off the floor
+- Set like a single, arms up overhead
+- Once airborne, look over your shoulder, arms tight
+- Squeeze the legs together, pencil straight
+- Stay tight until you've seen the floor twice
+- Open wide into complete, chest up
+
+double-full-hyper < double-full
+- Stay wrapped past the usual landing
+- Fold the outside leg out of the way
+- Reach the inside foot down under you
+- Land on the ball of it, still turning
+
+double-full-round < double-full
+- Twist faster: two turns and a kick
+- Stay wrapped until you see the target
+- Lift the outside knee, turn that hip out
+- Round kick through, land on the outside leg
+
+full-snapu
+- Set a high, floaty full
+- Spot the floor before you kick
+- Kick straight down, chambering the back leg
+- Stay tight all through the kick
+- Lift the outside arm, then wrap both arms
+- Turn your hips round again and land
+
+full-doubleleg-twist < full-doubleleg
+- Sweep the doubleleg early, at the top
+- Keep the legs squeezed as they drop
+- Snap from pike to straight, arms in
+- Look round last, land on the outside leg
+
+double-full-doubleleg < double-full
+- Twist faster: two turns and a sweep
+- Keep the legs glued as you turn
+- See the target, lift both legs
+- Sweep them across, push feet down to land
+
+full-snapu-doubleleg < full-snapu
+- Swipe early, twist faster
+- Keep the legs glued as you turn
+- See the target, lift both legs
+- Sweep them across, push feet down to land
+
+full-doubleleg-twist-doubleleg < full-doubleleg-twist
+- First doubleleg early, while still rising
+- Twist fast, legs never come apart
+- See the target again, lift both legs
+- Sweep them across, push feet down to land
+
+full-crowd-awakener-snapu < full-crowd-awakener
+- Split early, near the top
+- Swipe the inside leg in from the split
+- Wrap arms tight again, look round
+- Land on the outside leg, in complete
+
+full-mcdirty < full-feilong
+- Feilong early, keep the round small
+- Pull the kicking leg in to the other
+- Wrap arms tight again, look round
+- Land on the outside leg, in complete
+
+arabian-pike-snapu < arabian
+- Instead of a tuck, pike over the top
+- Let go early, hips still high
+- Swipe the inside leg over, small
+- Pull it in, wrap the arms, look round
+- Land on the outside leg, in complete
+
+ironman-full-snapu < full-up
+- Stall early, twist through near the top
+- Swipe small as you pass the target
+- Pull the kicking leg in to the other
+- Wrap arms tight again, look round
+- Land on the outside leg, in complete
+
+rodeo-full-snapu < rodeo-full
+- Grab early, let go at the top
+- Swipe small as you pass the target
+- Pull the kicking leg in to the other
+- Wrap arms tight again, look round
+- Land on the outside leg, in complete
+
+full-up-twist < full-up
+- Hold the stall to the very top
+- Coming over, snap the arms in
+- Legs together, look over your shoulder
+- Open late, land on the outside leg
+
+full-kyro < full-hyperhook
+- Hook early, near the top
+- Pull the hooking leg down under you
+- Wrap arms tight again, look round
+- Land on the outside leg, in complete
+
+full-snapu-round < full-snapu
+- Swipe early, twist faster
+- Stay wrapped until you see the target
+- Lift the outside knee, turn that hip out
+- Round kick through, land on the outside leg
+
+kick-double-full < kick-full
+- Kick higher: two twists have to fit
+- Wrap hard, ankles crossed, squeeze
+- Stay wrapped past the first floor spot
+- Open late, land on the outside leg
+
+kick-full-snapu < kick-full
+- Kick higher: another turn has to fit
+- Swipe small as you pass the target
+- Pull the kicking leg in to the other
+- Wrap arms tight again, look round
+- Land on the outside leg, in complete
+
+rocketboi-scissor-snapu < rocketboi
+- Set higher, hit the pose early
+- Let go, scissor the legs on top
+- Swipe the inside leg over, small
+- Pull it in, wrap the arms, look round
+- Land on the outside leg, in complete
+
+full-cobra-twist < full-cobra
+- Hit the arch early, near the top
+- Hold it one beat, hips forward
+- Snap from arched to tight, arms in
+- Look round, land on the outside leg
+
+full-up-rocketboi-twist < full-up
+- Stall early, twist through near the top
+- Fold, one hand to the opposite ankle
+- Let go, snap from pike to straight
+- Arms in, look round, land in complete
+
+double-full-crowd-awakener < double-full
+- Twist faster: the split needs room
+- Open facing the crowd, legs thrown wide
+- Chest up, arms out with the legs
+- Snap the legs in, find your feet
+
+double-full-swipe < double-full-round
+- Kick earlier, hips still high
+- Carry the kick through and down
+- Tuck the outside leg out of the way
+- Land on ball of kicking foot, still turning
+
+double-full-hyperhook < double-full
+- Twist faster: two turns and a hook
+- Fold the outside knee as you turn
+- Whip head round to the target
+- Hook through, land on the inside leg
+
+double-full-swipeknife < double-full-swipe
+- Swipe as early as you can
+- Keep the outside knee tucked until then
+- Whip head round to the target
+- Hook through, land on the inside leg
+
+full-snapu-hyper < full-snapu
+- Stay wrapped past the usual landing
+- Fold the outside leg out of the way
+- Reach the inside foot down under you
+- Land on the ball of it, still turning
+
+full-snapu-swipe < full-snapu-round
+- Kick earlier, hips still high
+- Carry the kick through and down
+- Tuck the outside leg out of the way
+- Land on ball of kicking foot, still turning
+
+full-snapu-hyperhook < full-snapu
+- Swipe early, twist faster
+- Fold the outside knee as you turn
+- Whip head round to the target
+- Hook through, land on the inside leg
+
+double-full-shuriken-hyperhook < double-full-hyperhook
+- Kick the crescent early, still rising
+- Let that leg swing under, don't land it
+- Fold the knee, keep the hips turning
+- Hook through, land on the inside leg
+
+full-shurikane < full-shuriken-hyperhook
+- Kick the crescent as early as you can
+- Hook small and fast, don't land it
+- Keep the inside leg tucked, hips turning
+- Hook once more, land on the inside leg
+
+double-full-shuriken-hyperhook-turbo < double-full-shuriken-hyperhook
+- Crescent first, as early as you can
+- Swing the second kick over straight
+- Open your arms to slow the turn
+- Bring the inside leg down beside it
+- Land both feet at once, chest to DOM
+
+double-full-shurikane < double-full-shuriken-hyperhook
+- Kick the crescent as early as you can
+- Hook small and fast, don't land it
+- Keep the inside leg tucked, hips turning
+- Hook once more, land on the inside leg
+
+full-feilong-late-swipeknife < full-feilong
+- Feilong early, keep flipping after it
+- Touch the outside foot down, chest dropping
+- Swipe the inside leg over it
+- Hook through last, land on the inside leg
+
+triple-full
+- Push hard off the floor: up, not along
+- Set harder than a double, chest up
+- Turn head, arms and hips together
+- Chin to shoulder, arms flat to your body
+- Squeeze or cross your legs until the last twist
+- Spot the floor, open, land chest up
+
+triple-full-round < triple-full
+- Twist faster: three turns and a kick
+- Stay wrapped until you see the target
+- Lift the outside knee, turn that hip out
+- Round kick through, land on the outside leg
+
+full-snapu-twist < full-snapu
+- Swipe as early and small as you can
+- Wrap hard, ankles crossed, squeeze
+- Stay wrapped past the first floor spot
+- Open late, land on the outside leg
+
+double-full-snapu < double-full
+- Twist faster: two turns, then a swipe
+- Swipe small as you pass the target
+- Pull the kicking leg in to the other
+- Wrap arms tight again, look round
+- Land on the outside leg, in complete
+
+double-full-mcdirty < double-full-snapu
+- Open earlier: two kicks to fit
+- Sweep a straight outside leg across first
+- Let its drop drive the swipe
+- Swipe small, snap straight in to twist
+
+full-doubleleg-double-twist < full-doubleleg-twist
+- Sweep the doubleleg as early as you can
+- Wrap hard, ankles crossed, squeeze
+- Stay wrapped past the first floor spot
+- Open late, land on the outside leg
+
+double-full-doubleleg-twist < double-full-doubleleg
+- Sweep the doubleleg early, at the top
+- Keep the legs squeezed as they drop
+- Snap from pike to straight, arms in
+- Look round last, land on the outside leg
+
+full-snapu-snapu < full-snapu
+- First swipe as early and small as possible
+- Wrap in fast, hips still high
+- Swipe again as the target comes round
+- Snap in once more, land in complete
+
+triple-full-hyper < triple-full
+- Stay wrapped past the usual landing
+- Fold the outside leg out of the way
+- Reach the inside foot down under you
+- Land on the ball of it, still turning
+
+triple-full-hyperhook < triple-full
+- Twist faster: three turns and a hook
+- Fold the outside knee as you turn
+- Whip head round to the target
+- Hook through, land on the inside leg
+
+triple-full-shuriken-hyperhook < triple-full-hyperhook
+- Kick the crescent early, still rising
+- Let that leg swing under, don't land it
+- Fold the knee, keep the hips turning
+- Hook through, land on the inside leg
+
+quad-full < triple-full
+- Set higher than your best triple
+- Wrap at once, no slack in the legs
+- Pass three floor spots, open on the fourth
+- Arms out hard to stop, knees soft
+
+double-full-doubleleg-double-twist < double-full-doubleleg-twist
+- Sweep the doubleleg as early as you can
+- Wrap hard, ankles crossed, squeeze
+- Stay wrapped past the first floor spot
+- Open late, land on the outside leg
+
+double-full-snapu-twist < double-full-snapu
+- Swipe as early and small as you can
+- Wrap hard, ankles crossed, squeeze
+- Stay wrapped past the first floor spot
+- Open late, land on the outside leg
+
+frappe < full-late-round
+- Let the chest drop into a second flip
+- Push off the standing leg as you touch
+- Carry the late kick right over
+- Land on the kicking leg, hand ready
+
+popcorn
+- Set tall and straight, arms up
+- Pike fast, hold behind the legs
+- Turn the whole folded shape, hips leading
+- Keep the knees straight, legs squeezed
+- Stay folded until you see the floor
+- Let go, open, land on the outside leg
+
+popcorn-hyper < popcorn
+- Stay folded past the usual landing
+- Keep the outside leg lifted as you open
+- Reach the inside foot down under you
+- Land on the ball of it, still turning
+
+full-in-back-out < double-back-tuck
+- Twist at once, finish it in flip one
+- Arms from the twist straight to the shins
+- Tuck hard for the second flip
+- Spot the floor the second time, then open
+
+arabian-unhalf-in-back-out < double-back-tuck
+- Turn a half as you rise, see the floor
+- Unwind it: throw the arms back again
+- Tuck hard for the second flip
+- Spot the floor the second time, then open
+
+full-in-back-out-hyper < full-in-back-out
+- Get the first flip and twist round early
+- Open the second flip one leg at a time
+- Fold the outside leg out of the way
+- Land on the inside leg, hand ready
+
+full-in-full-out < full-in-back-out
+- Finish the first twist before flip two
+- See the floor once, then pull in again
+- Keep the legs tight through both twists
+- Open late, both feet under you
+
+double-full-in-back-out < full-in-back-out
+- Set higher: two twists in flip one
+- Wrap at once, arms tight, legs squeezed
+- Hands to the shins as the second twist ends
+- Tuck hard, spot the floor, open
+
+full-snapu-in-back-out < full-in-back-out
+- Swipe early, while still rising
+- Snap the swiping leg in, finish the twist
+- Tuck hard straight after
+- Spot the floor, open, land both feet

@@ -1,0 +1,76 @@
+package dev.dani.tricking
+
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
+
+/** A clip in assets/clips, `<id>.mp4`, and its size in pixels. */
+@Serializable
+data class ClipInfo(val id: String, val w: Int, val h: Int)
+
+/** A prerequisite. [id] is null for the few moves the site names but has no page for. */
+@Serializable
+data class Need(val name: String, val id: String? = null)
+
+/** A YouTube video that teaches a trick. [language] is null for English. */
+@Serializable
+data class Tutorial(val id: String, val title: String, val channel: String, val seconds: Int, val language: String? = null)
+
+@Serializable
+data class Trick(
+    val id: String,
+    val name: String,
+    val category: String,
+    val group: String,
+    val aka: List<String> = emptyList(),
+    /** What Loopkicks says about it, in a sentence or two. Empty for a few. */
+    val about: String = "",
+    val needs: List<Need> = emptyList(),
+    /** The trick this one varies: its greenlights apply here too, and [greenlights] holds only what changes. */
+    val base: String? = null,
+    val greenlights: List<String> = emptyList(),
+    val clip: ClipInfo? = null,
+    val tutorials: List<Tutorial> = emptyList(),
+    /** How many tricks lead back to this one. */
+    val builtOn: Int = 0,
+)
+
+@Serializable
+data class Category(val name: String, val groups: List<String>)
+
+@Serializable
+data class Term(val term: String, val text: String, val clip: ClipInfo? = null)
+
+@Serializable
+data class Section(val name: String, val terms: List<Term>)
+
+/** Everything the app shows, made by tools/build_index.py. */
+@Serializable
+data class Catalogue(
+    val categories: List<Category>,
+    val tricks: List<Trick>,
+    /** Short forms people type, and what they stand for: "gms" -> "grand master swipe". */
+    val nicknames: Map<String, String>,
+    val glossary: List<Section>,
+) {
+    val byId: Map<String, Trick> by lazy { tricks.associateBy { it.id } }
+
+    private val after: Map<String, List<Trick>> by lazy {
+        tricks.flatMap { t -> t.needs.mapNotNull { it.id }.distinct().map { it to t } }.groupBy({ it.first }, { it.second })
+    }
+
+    /** The tricks [trick] is a prerequisite of, in the site's order. */
+    fun followUps(trick: Trick): List<Trick> = after[trick.id].orEmpty()
+
+    fun trickSearch() = Search(tricks, nicknames, { it.builtOn }) { listOf(it.name) + it.aka }
+
+    fun termSearch() = Search(glossary.flatMap { it.terms }) { it.term.split(", ") }
+
+    /** The nearest trick with tutorials: [trick] itself, or the one it varies, and so on down. */
+    fun taught(trick: Trick): Trick? = generateSequence(trick) { byId[it.base] }.firstOrNull { it.tutorials.isNotEmpty() }
+
+    companion object {
+        private val json = Json { ignoreUnknownKeys = true }
+
+        fun parse(text: String): Catalogue = json.decodeFromString(text)
+    }
+}

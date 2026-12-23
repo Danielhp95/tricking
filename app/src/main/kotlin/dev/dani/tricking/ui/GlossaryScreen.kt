@@ -1,0 +1,74 @@
+package dev.dani.tricking.ui
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.dp
+import dev.dani.tricking.R
+import dev.dani.tricking.Search
+import dev.dani.tricking.Section
+import dev.dani.tricking.Term
+
+@Composable
+fun GlossaryScreen(sections: List<Section>, search: Search<Term>, list: LazyListState) {
+    var query by rememberSaveable { mutableStateOf("") }
+    var watched by rememberSaveable { mutableStateOf<String?>(null) }
+    val searching = query.any(Char::isLetterOrDigit)
+    val found = remember(query) { if (searching) search.find(query) else emptyList() }
+    fun show(text: String) {
+        query = text
+        list.requestScrollToItem(0)
+    }
+    HideKeyboardOnScroll(list)
+    BackUndoes(query.isNotEmpty()) { show("") }
+    val row = @Composable { term: Term -> TermRow(term, watched == term.term) { watched = term.term.takeUnless { watched == it } } }
+
+    Column(Modifier.fillMaxSize()) {
+        SearchField(query, "Search terms", ::show)
+        if (searching && found.isEmpty()) Quiet("No match for “${query.trim().take(40)}”", Modifier.padding(EDGE))
+        LazyColumn(Modifier.fillMaxSize(), list, PaddingValues(bottom = 24.dp)) {
+            if (searching) items(found, { it.term }) { row(it) }
+            else for (section in sections) {
+                stickyHeader(section.name) { StickyHeading(section.name) }
+                items(section.terms, { "${section.name} ${it.term}" }) { row(it) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun TermRow(term: Term, watched: Boolean, tap: () -> Unit) {
+    Column(Modifier.fillMaxWidth().then(if (term.clip != null) Modifier.clickable(onClickLabel = if (watched) "Hide clip" else "Show clip", onClick = tap) else Modifier)) {
+        Row(Modifier.padding(horizontal = EDGE, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(term.term, color = MaterialTheme.colorScheme.onBackground, style = MaterialTheme.typography.titleMedium)
+                Quiet(term.text)
+            }
+            if (term.clip != null) Icon(
+                painterResource(if (watched) R.drawable.ic_close else R.drawable.ic_play), null,
+                Modifier.padding(start = 12.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        if (watched && term.clip != null) Clip(term.clip, "${term.term} clip", Modifier.padding(start = EDGE, end = EDGE, bottom = 12.dp).clip(CORNERS))
+    }
+}

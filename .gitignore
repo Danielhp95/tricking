@@ -1,0 +1,19 @@
+.gradle/
+.kotlin/
+.cache/
+.superpowers/
+build/
+local.properties
+*.iml
+.idea/
+__pycache__/
+
+# Loopkicks' clips and words, fetched from the site by tools/clips.py and tools/loopkicks.py: not ours to publish.
+app/src/main/assets/clips/
+content/about.json
+# Made from content/ by tools/build_index.py.
+app/src/main/assets/index.json
+
+# Signing material must never be committed.
+release.keystore
+keystore.properties

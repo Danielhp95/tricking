@@ -1,0 +1,213 @@
+package dev.dani.tricking.ui
+
+import androidx.activity.compose.BackHandler
+import androidx.annotation.DrawableRes
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.isImeVisible
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import dev.dani.tricking.R
+import kotlinx.coroutines.launch
+
+/** The space between the screen's edge and its text. */
+val EDGE = 20.dp
+
+/** The corners of everything that can be tapped or typed in. */
+val CORNERS = RoundedCornerShape(8.dp)
+
+/** One of the two main screens, over the tabs. The other tab opens the other, and this one goes back to the top of [list]. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun Tabs(here: String, list: LazyListState, other: () -> Unit, screen: @Composable () -> Unit) {
+    val scope = rememberCoroutineScope()
+    Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)).imePadding()) {
+        Box(Modifier.weight(1f)) { screen() }
+        if (WindowInsets.isImeVisible) return@Column // the keyboard is where the tabs would be
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        Row(Modifier.fillMaxWidth().navigationBarsPadding()) {
+            for (tab in listOf("Tricks", "Glossary")) {
+                val selected = tab == here
+                Column(
+                    Modifier.weight(1f).selectable(selected, role = Role.Tab) { if (selected) scope.launch { list.animateScrollToItem(0) } else other() },
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Box(Modifier.size(56.dp, 2.dp).background(if (selected) MaterialTheme.colorScheme.primary else Color.Transparent))
+                    Text(
+                        tab, Modifier.padding(top = 14.dp, bottom = 16.dp),
+                        color = if (selected) MaterialTheme.colorScheme.onBackground else MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontWeight = FontWeight.Medium, style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun SearchField(query: String, hint: String, change: (String) -> Unit) {
+    val focus = LocalFocusManager.current
+    val colors = MaterialTheme.colorScheme
+    Row(
+        Modifier.padding(horizontal = EDGE - 4.dp, vertical = 8.dp).fillMaxWidth()
+            .background(colors.surface, CORNERS).border(1.dp, colors.outline, CORNERS).heightIn(min = 48.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(painterResource(R.drawable.ic_search), null, Modifier.padding(start = 14.dp, end = 10.dp), tint = colors.onSurfaceVariant)
+        BasicTextField(
+            query, change,
+            Modifier.weight(1f).padding(vertical = 12.dp).semantics { contentDescription = hint },
+            singleLine = true,
+            textStyle = MaterialTheme.typography.bodyLarge.copy(color = colors.onBackground),
+            cursorBrush = SolidColor(colors.primary),
+            // Names are not dictionary words: no corrections.
+            keyboardOptions = KeyboardOptions(KeyboardCapitalization.None, autoCorrectEnabled = false, imeAction = ImeAction.Search),
+            keyboardActions = KeyboardActions { focus.clearFocus() },
+            decorationBox = { field ->
+                Box {
+                    if (query.isEmpty()) Text(hint, color = colors.onSurfaceVariant, style = MaterialTheme.typography.bodyLarge, maxLines = 1)
+                    field()
+                }
+            },
+        )
+        if (query.isNotEmpty()) IconTap(R.drawable.ic_close, "Clear") { change("") }
+    }
+}
+
+/** Back does [undo], once it has put the keyboard away. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun BackUndoes(there: Boolean, undo: () -> Unit) = BackHandler(there && !WindowInsets.isImeVisible, undo)
+
+/** Scrolling a list puts the keyboard away. */
+@Composable
+fun HideKeyboardOnScroll(list: LazyListState) {
+    val focus = LocalFocusManager.current
+    LaunchedEffect(list.isScrollInProgress) { if (list.isScrollInProgress) focus.clearFocus() }
+}
+
+@Composable
+fun IconTap(@DrawableRes icon: Int, label: String, modifier: Modifier = Modifier, tap: () -> Unit) =
+    IconButton(tap, modifier) { Icon(painterResource(icon), label, tint = MaterialTheme.colorScheme.onSurfaceVariant) }
+
+/** A part of a page, in small capitals. A screen reader still gets the plain word. */
+@Composable
+fun Heading(text: String, modifier: Modifier = Modifier) = Text(
+    text.uppercase(), modifier.clearAndSetSemantics { heading(); this.text = AnnotatedString(text) },
+    color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.labelSmall,
+)
+
+/** A heading that stays at the top while its rows scroll under it. */
+@Composable
+fun StickyHeading(text: String) = Text(
+    text,
+    Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background).padding(start = EDGE, end = EDGE, top = 14.dp, bottom = 6.dp).semantics { heading() },
+    color = MaterialTheme.colorScheme.tertiary, style = MaterialTheme.typography.labelLarge,
+)
+
+@Composable
+fun Quiet(text: String, modifier: Modifier = Modifier) =
+    Text(text, modifier, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
+
+/** A word to tap, such as Edit, with room around it for a finger. */
+@Composable
+fun WordTap(text: String, modifier: Modifier = Modifier, tap: () -> Unit) = Box(
+    modifier.heightIn(min = 48.dp).clickable(role = Role.Button, onClick = tap).padding(horizontal = EDGE),
+    Alignment.CenterStart,
+) { Text(text, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge) }
+
+/** The heading of a part of a page, with what can be done about it at the other end of the line. */
+@Composable
+fun HeadingAnd(text: String, action: String, tap: () -> Unit) =
+    Row(Modifier.fillMaxWidth().padding(top = 12.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
+        Heading(text, Modifier.padding(start = EDGE))
+        WordTap(action, tap = tap)
+    }
+
+/** A page over the main screens. Its title moves up into the bar once it has scrolled away, and its text runs on under the gesture bar. */
+@Composable
+fun Page(title: String, back: () -> Unit, action: @Composable () -> Unit = {}, content: @Composable ColumnScope.() -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    val scroll = rememberScrollState()
+    var titleHeight by remember { mutableIntStateOf(0) }
+    val away by remember { derivedStateOf { titleHeight in 1..scroll.value } }
+    val inBar by animateFloatAsState(if (away) 1f else 0f, tween(140))
+    Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)).imePadding()) {
+        Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(start = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            IconTap(R.drawable.ic_back, "Back", tap = back)
+            Text( // a screen reader has the title below, scrolled away or not
+                title, Modifier.weight(1f).padding(horizontal = 6.dp).graphicsLayer { alpha = inBar }.clearAndSetSemantics {},
+                color = colors.onBackground, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis,
+            )
+            action()
+        }
+        HorizontalDivider(Modifier.graphicsLayer { alpha = inBar }, color = colors.outlineVariant)
+        Column(Modifier.weight(1f).verticalScroll(scroll).navigationBarsPadding().padding(bottom = 32.dp)) {
+            Text(
+                title, Modifier.onSizeChanged { titleHeight = it.height }.padding(horizontal = EDGE).semantics { heading() },
+                color = colors.onBackground, style = MaterialTheme.typography.headlineMedium,
+            )
+            content()
+        }
+    }
+}

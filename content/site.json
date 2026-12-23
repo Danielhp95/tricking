@@ -1,0 +1,6817 @@
+[
+ {
+  "id": "pop-tornado",
+  "name": "Pop Tornado",
+  "category": "Vertical Kicks",
+  "group": "Pop",
+  "aka": [
+   "Pop 180 Round"
+  ],
+  "needs": [
+   "Tornado"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/popKick/popTornado.mp4"
+ },
+ {
+  "id": "pop-360",
+  "name": "Pop 360",
+  "category": "Vertical Kicks",
+  "group": "Pop",
+  "aka": [
+   "Pop 180 Shuriken"
+  ],
+  "needs": [],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/popKick/pop360.mp4"
+ },
+ {
+  "id": "pop-360-shuriken",
+  "name": "Pop 360 Shuriken",
+  "category": "Vertical Kicks",
+  "group": "Pop",
+  "aka": [
+   "Pop 180 Shuriken"
+  ],
+  "needs": [
+   "Pop 360"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/popKick/pop360Shuriken.mp4"
+ },
+ {
+  "id": "pop-feilong",
+  "name": "Pop Feilong",
+  "category": "Vertical Kicks",
+  "group": "Pop",
+  "aka": [
+   "Pop 180 Feilong"
+  ],
+  "needs": [
+   "Pop 360 Shuriken",
+   "Pop Tornado"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/popKick/popFeilong.mp4"
+ },
+ {
+  "id": "pop-feilong-knife",
+  "name": "Pop Feilong Knife",
+  "category": "Vertical Kicks",
+  "group": "Pop",
+  "aka": [],
+  "needs": [
+   "Pop Feilong"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/popKick/popFeilongKnife.mp4"
+ },
+ {
+  "id": "pop-540",
+  "name": "Pop 540",
+  "category": "Vertical Kicks",
+  "group": "Pop",
+  "aka": [
+   "Pop 180 Katana"
+  ],
+  "needs": [
+   "Pop Tornado"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/popKick/pop540.mp4"
+ },
+ {
+  "id": "backside-720",
+  "name": "Backside 720",
+  "category": "Vertical Kicks",
+  "group": "Pop",
+  "aka": [
+   "Pop 360 Hook"
+  ],
+  "needs": [
+   "Skip Hook"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/popKick/backside720.mp4"
+ },
+ {
+  "id": "backside-900",
+  "name": "Backside 900",
+  "category": "Vertical Kicks",
+  "group": "Pop",
+  "aka": [
+   "Pop 540 Round"
+  ],
+  "needs": [
+   "Pop Tornado"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/popKick/backside900.mp4"
+ },
+ {
+  "id": "backside-900-sidekick",
+  "name": "Backside 900 Sidekick",
+  "category": "Vertical Kicks",
+  "group": "Pop",
+  "aka": [
+   "Pop 540 Sidekick"
+  ],
+  "needs": [
+   "Backside 900"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/popKick/backside900Sidekick.mp4"
+ },
+ {
+  "id": "backside-900-feilong",
+  "name": "Backside 900 Feilong",
+  "category": "Vertical Kicks",
+  "group": "Pop",
+  "aka": [
+   "Pop 540 Feilong",
+   "Backside 720 Feilong"
+  ],
+  "needs": [
+   "Backside 900",
+   "Pop Feilong"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/popKick/backside900Feilong.mp4"
+ },
+ {
+  "id": "pop-720",
+  "name": "Pop 720",
+  "category": "Vertical Kicks",
+  "group": "Pop",
+  "aka": [
+   "Pop 540 Hook"
+  ],
+  "needs": [
+   "Pop 540"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/popKick/pop720.mp4"
+ },
+ {
+  "id": "pop-720-double",
+  "name": "Pop 720 Double",
+  "category": "Vertical Kicks",
+  "group": "Pop",
+  "aka": [
+   "Pop 540 Cyclone"
+  ],
+  "needs": [
+   "Pop 720"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/popKick/pop720Double.mp4"
+ },
+ {
+  "id": "pop-360-gyro",
+  "name": "Pop 360 Gyro",
+  "category": "Vertical Kicks",
+  "group": "Pop",
+  "aka": [
+   "Pop 180 Shuriken Gyro"
+  ],
+  "needs": [
+   "Pop 360"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/popKick/pop360Gyro.mp4"
+ },
+ {
+  "id": "backside-900-hyper",
+  "name": "Backside 900 Hyper",
+  "category": "Vertical Kicks",
+  "group": "Pop",
+  "aka": [
+   "Pop 540 Katana"
+  ],
+  "needs": [
+   "Backside 900",
+   "540"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/popKick/backside900Hyper.mp4"
+ },
+ {
+  "id": "backside-1080",
+  "name": "Backside 1080",
+  "category": "Vertical Kicks",
+  "group": "Pop",
+  "aka": [
+   "Pop 720 Hook"
+  ],
+  "needs": [
+   "Backside 900"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/popKick/backside1080.mp4"
+ },
+ {
+  "id": "backside-900-knife",
+  "name": "Backside 900 Knife",
+  "category": "Vertical Kicks",
+  "group": "Pop",
+  "aka": [
+   "Pop 540 Round Knife"
+  ],
+  "needs": [
+   "Backside 1080",
+   "Jackknife"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/popKick/backside900Knife.mp4"
+ },
+ {
+  "id": "pop-900",
+  "name": "Pop 900",
+  "category": "Vertical Kicks",
+  "group": "Pop",
+  "aka": [
+   "Pop 720 Round"
+  ],
+  "needs": [
+   "Pop 720",
+   "Backside 900"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/popKick/pop900.mp4"
+ },
+ {
+  "id": "pop-360-gyro-round",
+  "name": "Pop 360 Gyro Round",
+  "category": "Vertical Kicks",
+  "group": "Pop",
+  "aka": [
+   "Pop 180 Whirlwind"
+  ],
+  "needs": [
+   "Pop 360 Gyro"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/popKick/pop360GyroRound.mp4"
+ },
+ {
+  "id": "pop-360-gyro-doubleleg",
+  "name": "Pop 360 Gyro Doubleleg",
+  "category": "Vertical Kicks",
+  "group": "Pop",
+  "aka": [
+   "Pop 180 Shuriken Gyro Doubleleg"
+  ],
+  "needs": [
+   "Pop 360 Gyro"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/popKick/pop360GyroDoubleleg.mp4"
+ },
+ {
+  "id": "pop-900-hyper",
+  "name": "Pop 900 Hyper",
+  "category": "Vertical Kicks",
+  "group": "Pop",
+  "aka": [
+   "Pop 720 Katana"
+  ],
+  "needs": [
+   "Pop 900"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/popKick/pop900Hyper.mp4"
+ },
+ {
+  "id": "pop-1080",
+  "name": "Pop 1080",
+  "category": "Vertical Kicks",
+  "group": "Pop",
+  "aka": [
+   "Pop 900 Hook"
+  ],
+  "needs": [
+   "Pop 900"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/popKick/pop1080.mp4"
+ },
+ {
+  "id": "backside-900-gyro",
+  "name": "Backside 900 Gyro",
+  "category": "Vertical Kicks",
+  "group": "Pop",
+  "aka": [
+   "Pop 540 Round Gyro"
+  ],
+  "needs": [
+   "Backside 900 Hyper",
+   "540 Gyro"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/popKick/backside900Gyro.mp4"
+ },
+ {
+  "id": "backside-1080-shuriken",
+  "name": "Backside 1080 Shuriken",
+  "category": "Vertical Kicks",
+  "group": "Pop",
+  "aka": [
+   "Pop 720 Shuriken"
+  ],
+  "needs": [
+   "Backside 1080",
+   "Pop 360"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/popKick/backside1080Shuriken.mp4"
+ },
+ {
+  "id": "backside-1260",
+  "name": "Backside 1260",
+  "category": "Vertical Kicks",
+  "group": "Pop",
+  "aka": [
+   "Pop 900 Round"
+  ],
+  "needs": [
+   "Backside 1080"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/popKick/backside1260.mp4"
+ },
+ {
+  "id": "backside-1260-feilong",
+  "name": "Backside 1260 Feilong",
+  "category": "Vertical Kicks",
+  "group": "Pop",
+  "aka": [
+   "Pop 900 Feilong"
+  ],
+  "needs": [
+   "Backside 1260",
+   "Backside 900 Feilong"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/popKick/backside1260Feilong.mp4"
+ },
+ {
+  "id": "backside-1260-wackknife",
+  "name": "Backside 1260 Wackknife",
+  "category": "Vertical Kicks",
+  "group": "Pop",
+  "aka": [
+   "Pop 900 Wackknife"
+  ],
+  "needs": [
+   "Backside 1260",
+   "Wackknife"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/popKick/backside1260Wackknife.mp4"
+ },
+ {
+  "id": "pop-1260",
+  "name": "Pop 1260",
+  "category": "Vertical Kicks",
+  "group": "Pop",
+  "aka": [
+   "Pop 900 Round"
+  ],
+  "needs": [
+   "Pop 1080"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/popKick/pop1260.mp4"
+ },
+ {
+  "id": "backside-1440",
+  "name": "Backside 1440",
+  "category": "Vertical Kicks",
+  "group": "Pop",
+  "aka": [
+   "Pop 1080 Hook"
+  ],
+  "needs": [
+   "Backside 1260"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/popKick/backside1440.mp4"
+ },
+ {
+  "id": "backside-1260-knife",
+  "name": "Backside 1260 Knife",
+  "category": "Vertical Kicks",
+  "group": "Pop",
+  "aka": [
+   "Pop 900 Knife"
+  ],
+  "needs": [
+   "Backside 1260",
+   "Backside 1440"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/popKick/backside1260Knife.mp4"
+ },
+ {
+  "id": "backside-1260-feilong-knife",
+  "name": "Backside 1260 Feilong Knife",
+  "category": "Vertical Kicks",
+  "group": "Pop",
+  "aka": [
+   "Pop 900 Feilong Knife"
+  ],
+  "needs": [
+   "Backside 1260 Feilong",
+   "Backside 1440"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/popKick/backside1260FeilongKnife.mp4"
+ },
+ {
+  "id": "pop-1440",
+  "name": "Pop 1440",
+  "category": "Vertical Kicks",
+  "group": "Pop",
+  "aka": [
+   "Pop 1260 Hook"
+  ],
+  "needs": [
+   "Backside 1440",
+   "Pop 1260"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/popKick/pop1440.mp4"
+ },
+ {
+  "id": "backside-1620",
+  "name": "Backside 1620",
+  "category": "Vertical Kicks",
+  "group": "Pop",
+  "aka": [
+   "Pop 1260 Round"
+  ],
+  "needs": [
+   "Backside 1440"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/popKick/backside1620.mp4"
+ },
+ {
+  "id": "tornado",
+  "name": "Tornado",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [
+   "Cheat 360 Round"
+  ],
+  "needs": [],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/tornado.mp4"
+ },
+ {
+  "id": "tornado-sidekick",
+  "name": "Tornado Sidekick",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [
+   "Cheat 360 Sidekick"
+  ],
+  "needs": [
+   "Tornado"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/tornadoSidekick.mp4"
+ },
+ {
+  "id": "tornado-double",
+  "name": "Tornado Double",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [
+   "Cheat 360 Double Round"
+  ],
+  "needs": [
+   "Tornado"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/tornadoDouble.mp4"
+ },
+ {
+  "id": "tornado-hawkeye",
+  "name": "Tornado Hawkeye",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [
+   "Cheat 360 Hawkeye"
+  ],
+  "needs": [
+   "Tornado"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/tornadoHawkeye.mp4"
+ },
+ {
+  "id": "cheat-feilong",
+  "name": "Cheat Feilong",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [
+   "Cheat 360 Feilong"
+  ],
+  "needs": [
+   "Tornado"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/cheatFeilong.mp4"
+ },
+ {
+  "id": "crowd-awakener",
+  "name": "Crowd Awakener",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [
+   "Cheat 360 Crowd Awakener"
+  ],
+  "needs": [
+   "Tornado"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/crowdAwakener.mp4"
+ },
+ {
+  "id": "cheat-double-hook",
+  "name": "Cheat Double Hook",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [
+   "Spyder Hook"
+  ],
+  "needs": [
+   "Skip Hook"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/cheatDoubleHook.mp4"
+ },
+ {
+  "id": "parafuso",
+  "name": "Parafuso",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [],
+  "needs": [
+   "Tornado"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/parafuso.mp4"
+ },
+ {
+  "id": "parafuso-twist-kick",
+  "name": "Parafuso Twist-Kick",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [],
+  "needs": [
+   "Parafuso"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/parafusoTwistKick.mp4"
+ },
+ {
+  "id": "parafuso-hawkeye",
+  "name": "Parafuso Hawkeye",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [],
+  "needs": [
+   "Parafuso"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/parafusoHawkeye.mp4"
+ },
+ {
+  "id": "540",
+  "name": "540",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [
+   "Cheat 360 Katana"
+  ],
+  "needs": [
+   "Tornado"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/540.mp4"
+ },
+ {
+  "id": "wackknife",
+  "name": "Wackknife",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [],
+  "needs": [
+   "Tornado"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/wackknife.mp4"
+ },
+ {
+  "id": "wackknife-turbo",
+  "name": "Wackknife Turbo",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [
+   "Wackknife Hyper"
+  ],
+  "needs": [
+   "Wackknife"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/wackknifeTurbo.mp4"
+ },
+ {
+  "id": "wackknife-round",
+  "name": "Wackknife Round",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [],
+  "needs": [
+   "Wackknife"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/wackknifeRound.mp4"
+ },
+ {
+  "id": "wackknife-doubleleg",
+  "name": "Wackknife Doubleleg",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [
+   "Wackknife Parafuso"
+  ],
+  "needs": [
+   "Wackknife"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/wackknifeDoubleleg.mp4"
+ },
+ {
+  "id": "cheat-720",
+  "name": "Cheat 720",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [
+   "Cheat 540 Hook"
+  ],
+  "needs": [
+   "Skip Hook"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/cheat720.mp4"
+ },
+ {
+  "id": "cheat-720-double",
+  "name": "Cheat 720 Double",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [
+   "Cheat 540 Cyclone"
+  ],
+  "needs": [
+   "Cheat 720"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/cheat720Double.mp4"
+ },
+ {
+  "id": "jackknife",
+  "name": "Jackknife",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [],
+  "needs": [
+   "540",
+   "Cheat 720"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/jackknife.mp4"
+ },
+ {
+  "id": "paraknife",
+  "name": "Paraknife",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [
+   "Switchblade"
+  ],
+  "needs": [
+   "Parafuso",
+   "Jackknife"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/paraknife.mp4"
+ },
+ {
+  "id": "twist-knife",
+  "name": "Twist Knife",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [
+   "Tornado Twist Kick Knife"
+  ],
+  "needs": [
+   "Jackknife"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/twistKnife.mp4"
+ },
+ {
+  "id": "crowd-awakener-knife",
+  "name": "Crowd Awakener Knife",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [
+   "Crowd Awakener Level 3",
+   "Cheat 360 Crowd Awakener Knife"
+  ],
+  "needs": [
+   "Crowd Awakener",
+   "Jackknife"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/crowdAwakenerKnife.mp4"
+ },
+ {
+  "id": "wackest-knife",
+  "name": "Wackest Knife",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [
+   "Wackknife Hyperhook"
+  ],
+  "needs": [
+   "Wackknife"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/wackestKnife.mp4"
+ },
+ {
+  "id": "jackknife-turbo",
+  "name": "Jackknife Turbo",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [],
+  "needs": [
+   "Jackknife",
+   "Tsunami"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/jackknifeTurbo.mp4"
+ },
+ {
+  "id": "cheat-720-turbo",
+  "name": "Cheat 720 Turbo",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [
+   "Cheat 540 Hook True-Hyper"
+  ],
+  "needs": [
+   "Cheat 720",
+   "Swing 360"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/cheat720Turbo.mp4"
+ },
+ {
+  "id": "cheat-720-shuriken",
+  "name": "Cheat 720 Shuriken",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [
+   "Cheat 540 Shuriken",
+   "Cheat 720 Hyper"
+  ],
+  "needs": [
+   "Pop 360 Shuriken"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/cheat720Shuriken.mp4"
+ },
+ {
+  "id": "jackknife-shuriken",
+  "name": "Jackknife Shuriken",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [
+   "Hyper Jackknife"
+  ],
+  "needs": [
+   "Jackknife"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/jackknifeShuriken.mp4"
+ },
+ {
+  "id": "cheat-900",
+  "name": "Cheat 900",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [
+   "Cheat 720 Round"
+  ],
+  "needs": [
+   "Cheat 720",
+   "Backside 900"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/cheat900.mp4"
+ },
+ {
+  "id": "cheat-900-sidekick",
+  "name": "Cheat 900 Sidekick",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [
+   "Cheat 720 Sidekick"
+  ],
+  "needs": [
+   "Cheat 900"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/cheat900Sidekick.mp4"
+ },
+ {
+  "id": "cheat-900-feilong",
+  "name": "Cheat 900 Feilong",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [
+   "Cheat 720 Feilong"
+  ],
+  "needs": [
+   "Cheat 900"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/cheat900Feilong.mp4"
+ },
+ {
+  "id": "cheat-900-rodeo",
+  "name": "Cheat 900 Rodeo",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [
+   "Cheat 720 Rodeo"
+  ],
+  "needs": [
+   "Cheat 900"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/cheat900Rodeo.mp4"
+ },
+ {
+  "id": "cheat-900-doubleleg",
+  "name": "Cheat 900 Doubleleg",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [
+   "Cheat 720 Doubleleg",
+   "Cheat 900 Parafuso"
+  ],
+  "needs": [
+   "Cheat 900",
+   "Parafuso"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/cheat900Doubleleg.mp4"
+ },
+ {
+  "id": "cheat-900-double",
+  "name": "Cheat 900 Double",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [
+   "Cheat 720 Typhoon"
+  ],
+  "needs": [
+   "Cheat 900"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/cheat900Double.mp4"
+ },
+ {
+  "id": "cheat-900-crowd-awakener",
+  "name": "Cheat 900 Crowd Awakener",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [
+   "Cheat 720 Crowd Awakener"
+  ],
+  "needs": [
+   "Cheat 900",
+   "Crowd Awakener"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/cheat900CrowdAwakener.mp4"
+ },
+ {
+  "id": "cheat-900-double-tai-fighter",
+  "name": "Cheat 900 Double Tai Fighter",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [
+   "Cheat 720 Tai-Fighter"
+  ],
+  "needs": [
+   "Cheat 900"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/cheat900DoubleTaiFighter.mp4"
+ },
+ {
+  "id": "540-gyro",
+  "name": "540 Gyro",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [
+   "Cheat 360 Katana Gyro"
+  ],
+  "needs": [
+   "540"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/540Gyro.mp4"
+ },
+ {
+  "id": "parafuso-gyro",
+  "name": "Parafuso Gyro",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [
+   "Para Gyro"
+  ],
+  "needs": [
+   "Parafuso"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/parafusoGyro.mp4"
+ },
+ {
+  "id": "cheat-900-hyper",
+  "name": "Cheat 900 Hyper",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [
+   "Cheat 720 Katana"
+  ],
+  "needs": [
+   "Cheat 900"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/cheat900Hyper.mp4"
+ },
+ {
+  "id": "cheat-1080",
+  "name": "Cheat 1080",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [
+   "Cheat 900 Hook"
+  ],
+  "needs": [
+   "Cheat 900",
+   "Backside 1080"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/cheat1080.mp4"
+ },
+ {
+  "id": "cheat-1080-double",
+  "name": "Cheat 1080 Double",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [
+   "Cheat 900 Cyclone"
+  ],
+  "needs": [
+   "Cheat 1080"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/cheat1080Double.mp4"
+ },
+ {
+  "id": "cheat-900-knife",
+  "name": "Cheat 900 Knife",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [
+   "Cheat 720 Knife"
+  ],
+  "needs": [
+   "Cheat 1080",
+   "Cheat 900 Hyper"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/cheat900Knife.mp4"
+ },
+ {
+  "id": "cheat-900-paraknife",
+  "name": "Cheat 900 Paraknife",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [
+   "Cheat 720 Paraknife",
+   "Cheat 900 Switchblade"
+  ],
+  "needs": [
+   "Cheat 900 Doubleleg"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/cheat900Paraknife.mp4"
+ },
+ {
+  "id": "cheat-900-crowd-awakener-knife",
+  "name": "Cheat 900 Crowd Awakener Knife",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [
+   "Cheat 720 Crowd Awakener Knife"
+  ],
+  "needs": [
+   "Cheat 900 Crowd Awakener"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/cheat900CrowdAwakenerKnife.mp4"
+ },
+ {
+  "id": "hurricane-kick",
+  "name": "Hurricane Kick",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [
+   "Cheat 1080 Triple"
+  ],
+  "needs": [
+   "Cheat 1080"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/hurricaneKick.mp4"
+ },
+ {
+  "id": "cheat-900-double-hyper",
+  "name": "Cheat 900 Double Hyper",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [
+   "H-Bomb",
+   "Cheat 720 Typhoon Katana"
+  ],
+  "needs": [
+   "Cheat 900 Double"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/cheat900DoubleHyper.mp4"
+ },
+ {
+  "id": "cheat-900-double-knife",
+  "name": "Cheat 900 Double Knife",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [
+   "Cheat 720 Typhoon Knife"
+  ],
+  "needs": [
+   "Cheat 900 Knife",
+   "Cheat 900 Double"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/cheat900DoubleKnife.mp4"
+ },
+ {
+  "id": "540-gyroknife",
+  "name": "540 Gyroknife",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [
+   "Cheat 360 Katana Gyroknife"
+  ],
+  "needs": [
+   "540 Gyro"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/540Gyroknife.mp4"
+ },
+ {
+  "id": "jackknife-1080",
+  "name": "Jackknife 1080",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [
+   "Jack10",
+   "Cheat 1080 Triple"
+  ],
+  "needs": [
+   "Jackknife",
+   "Cheat 1080"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/jackknife1080.mp4"
+ },
+ {
+  "id": "cheat-1260",
+  "name": "Cheat 1260",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [
+   "Cheat 1080 Round"
+  ],
+  "needs": [
+   "Cheat 1080",
+   "Backside 1260"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/cheat1260.mp4"
+ },
+ {
+  "id": "cheat-1080-shuriken",
+  "name": "Cheat 1080 Shuriken",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [
+   "Cheat 900 Shuriken",
+   "Cheat 1080 Hyper"
+  ],
+  "needs": [
+   "Cheat 1260",
+   "Cheat 720 Shuriken"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/cheat1080Shuriken.mp4"
+ },
+ {
+  "id": "cheat-1260-double",
+  "name": "Cheat 1260 Double",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [
+   "Cheat 1080 Typhoon"
+  ],
+  "needs": [
+   "Cheat 1260"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/cheat1260Double.mp4"
+ },
+ {
+  "id": "cheat-1260-doubleleg",
+  "name": "Cheat 1260 Doubleleg",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [
+   "Cheat 1080 Parafuso",
+   "Cheat 1260 Parafuso"
+  ],
+  "needs": [
+   "Cheat 1260",
+   "Cheat 900 Doubleleg"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/cheat1260Doubleleg.mp4"
+ },
+ {
+  "id": "cheat-900-doubleleg-twist",
+  "name": "Cheat 900 Doubleleg Twist",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [
+   "Cheat 720 Doubleleg Twist"
+  ],
+  "needs": [
+   "Cheat 900 Doubleleg"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/cheat900DoublelegTwist.mp4"
+ },
+ {
+  "id": "cheat-900-gyro",
+  "name": "Cheat 900 Gyro",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [
+   "Cheat 720 Katana Gyro",
+   "Cheat 900 Snapu"
+  ],
+  "needs": [
+   "Cheat 900 Hyper",
+   "540 Gyro"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/cheat900Gyro.mp4"
+ },
+ {
+  "id": "cheat-1260-hyper",
+  "name": "Cheat 1260 Hyper",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [
+   "Cheat 1080 Katana"
+  ],
+  "needs": [
+   "Cheat 1260"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/cheat1260Hyper.mp4"
+ },
+ {
+  "id": "cheat-1440",
+  "name": "Cheat 1440",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [
+   "Cheat 1260 Hook"
+  ],
+  "needs": [
+   "Cheat 1260"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/cheat1440.mp4"
+ },
+ {
+  "id": "cheat-1620",
+  "name": "Cheat 1620",
+  "category": "Vertical Kicks",
+  "group": "Cheat",
+  "aka": [
+   "Cheat 1440 Round"
+  ],
+  "needs": [
+   "Cheat 1440"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/cheatKick/cheat1620.mp4"
+ },
+ {
+  "id": "skip-hook",
+  "name": "Skip Hook",
+  "category": "Vertical Kicks",
+  "group": "Swing",
+  "aka": [
+   "Tsunami",
+   "Stepover Hook"
+  ],
+  "needs": [
+   "Spin Hook"
+  ],
+  "clip_url": "https://loopkicks.s3.us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/swingKick/stepoverHook.mp4"
+ },
+ {
+  "id": "skip-tornado",
+  "name": "Skip Tornado",
+  "category": "Vertical Kicks",
+  "group": "Swing",
+  "aka": [
+   "Stepover Tornado",
+   "Swing Tornado"
+  ],
+  "needs": [
+   "Tornado",
+   "Skip Hook"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/swingKick/skipTornado.mp4"
+ },
+ {
+  "id": "swing-360",
+  "name": "Swing 360",
+  "category": "Vertical Kicks",
+  "group": "Swing",
+  "aka": [
+   "Tsunami Hyper"
+  ],
+  "needs": [
+   "Pop 360"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/swingKick/stepover360.mp4"
+ },
+ {
+  "id": "swing-900",
+  "name": "Swing 900",
+  "category": "Vertical Kicks",
+  "group": "Swing",
+  "aka": [
+   "Swing 720 Round"
+  ],
+  "needs": [
+   "Backside 900"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/swingKick/swing900.mp4"
+ },
+ {
+  "id": "swing-900-sidekick",
+  "name": "Swing 900 Sidekick",
+  "category": "Vertical Kicks",
+  "group": "Swing",
+  "aka": [
+   "Swing 720 Sidekick"
+  ],
+  "needs": [
+   "Swing 900"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/swingKick/swing900Sidekick.mp4"
+ },
+ {
+  "id": "swing-900-knife",
+  "name": "Swing 900 Knife",
+  "category": "Vertical Kicks",
+  "group": "Swing",
+  "aka": [
+   "Swing 720 Knife"
+  ],
+  "needs": [
+   "Swing 900",
+   "Jackknife"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/swingKick/swing900Knife.mp4"
+ },
+ {
+  "id": "swing-1080",
+  "name": "Swing 1080",
+  "category": "Vertical Kicks",
+  "group": "Swing",
+  "aka": [
+   "Swing 900 Hook"
+  ],
+  "needs": [
+   "Swing 900"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/swingKick/swing1080.mp4"
+ },
+ {
+  "id": "swing-1260",
+  "name": "Swing 1260",
+  "category": "Vertical Kicks",
+  "group": "Swing",
+  "aka": [
+   "Swing 1080 Round"
+  ],
+  "needs": [
+   "Swing 1080"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/vertKicks/swingKick/swing1260.mp4"
+ },
+ {
+  "id": "back-handspring",
+  "name": "Back Handspring",
+  "category": "Backward Tricks",
+  "group": "Backflip",
+  "aka": [],
+  "needs": [
+   "Backward Roll"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/backflip/backHandspring.mp4"
+ },
+ {
+  "id": "valdez",
+  "name": "Valdez",
+  "category": "Backward Tricks",
+  "group": "Backflip",
+  "aka": [],
+  "needs": [],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/backflip/valdez.mp4"
+ },
+ {
+  "id": "back-tuck",
+  "name": "Back Tuck",
+  "category": "Backward Tricks",
+  "group": "Backflip",
+  "aka": [],
+  "needs": [
+   "Backward Roll"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/backflip/backTuck.mp4"
+ },
+ {
+  "id": "flash-kick",
+  "name": "Flash Kick",
+  "category": "Backward Tricks",
+  "group": "Backflip",
+  "aka": [],
+  "needs": [
+   "Back Tuck"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/backflip/flashKick.mp4"
+ },
+ {
+  "id": "x-out",
+  "name": "X-Out",
+  "category": "Backward Tricks",
+  "group": "Backflip",
+  "aka": [],
+  "needs": [
+   "Back Tuck"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/backflip/xOut.mp4"
+ },
+ {
+  "id": "back-pike",
+  "name": "Back Pike",
+  "category": "Backward Tricks",
+  "group": "Backflip",
+  "aka": [],
+  "needs": [
+   "Back Tuck"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/backflip/backPike.mp4"
+ },
+ {
+  "id": "rocketboi",
+  "name": "Rocketboi",
+  "category": "Backward Tricks",
+  "group": "Backflip",
+  "aka": [],
+  "needs": [
+   "Back Pike"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/backflip/rocketboi.mp4"
+ },
+ {
+  "id": "rodeo-backflip",
+  "name": "Rodeo Backflip",
+  "category": "Backward Tricks",
+  "group": "Backflip",
+  "aka": [
+   "Squirrel Backflip"
+  ],
+  "needs": [
+   "Back Tuck"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/backflip/rodeoBackflip.mp4"
+ },
+ {
+  "id": "slice",
+  "name": "Slice",
+  "category": "Backward Tricks",
+  "group": "Backflip",
+  "aka": [],
+  "needs": [
+   "Back Pike"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/backflip/slice.mp4"
+ },
+ {
+  "id": "arabian",
+  "name": "Arabian",
+  "category": "Backward Tricks",
+  "group": "Backflip",
+  "aka": [],
+  "needs": [
+   "Back Tuck",
+   "Front Tuck"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/backflip/arabian.mp4"
+ },
+ {
+  "id": "rocketboi-round",
+  "name": "Rocketboi Round",
+  "category": "Backward Tricks",
+  "group": "Backflip",
+  "aka": [],
+  "needs": [
+   "Rocketboi"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/backflip/rocketboiRound.mp4"
+ },
+ {
+  "id": "arabian-axe",
+  "name": "Arabian Axe",
+  "category": "Backward Tricks",
+  "group": "Backflip",
+  "aka": [],
+  "needs": [
+   "Arabian",
+   "Front Axe"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/backflip/arabianAxe.mp4"
+ },
+ {
+  "id": "arabian-scissor",
+  "name": "Arabian Scissor",
+  "category": "Backward Tricks",
+  "group": "Backflip",
+  "aka": [],
+  "needs": [
+   "Arabian Axe"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/backflip/arabianScissor.mp4"
+ },
+ {
+  "id": "arabian-x-out",
+  "name": "Arabian X-Out",
+  "category": "Backward Tricks",
+  "group": "Backflip",
+  "aka": [],
+  "needs": [
+   "Arabian",
+   "Front X-Out"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/backflip/arabianXOut.mp4"
+ },
+ {
+  "id": "lonestar",
+  "name": "Lonestar",
+  "category": "Backward Tricks",
+  "group": "Backflip",
+  "aka": [],
+  "needs": [
+   "Arabian"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/backflip/lonestar.mp4"
+ },
+ {
+  "id": "flash-knife",
+  "name": "Flash Knife",
+  "category": "Backward Tricks",
+  "group": "Backflip",
+  "aka": [],
+  "needs": [
+   "Flash Kick"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/backflip/flashKnife.mp4"
+ },
+ {
+  "id": "dragonfly-hyperhook",
+  "name": "Dragonfly Hyperhook",
+  "category": "Backward Tricks",
+  "group": "Backflip",
+  "aka": [
+   "Dragonfly Flash Knife"
+  ],
+  "needs": [
+   "Flash Kick"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/backflip/dragonflyHyperhook.mp4"
+ },
+ {
+  "id": "terada-grab",
+  "name": "Terada Grab",
+  "category": "Backward Tricks",
+  "group": "Backflip",
+  "aka": [],
+  "needs": [
+   "Flash Kick",
+   "Arabian"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/backflip/teradaGrab.mp4"
+ },
+ {
+  "id": "lonestar-hyperhook",
+  "name": "Lonestar Hyperhook",
+  "category": "Backward Tricks",
+  "group": "Backflip",
+  "aka": [],
+  "needs": [
+   "Lonestar"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/backflip/lonestarHyperhook.mp4"
+ },
+ {
+  "id": "lonestar-scissor",
+  "name": "Lonestar Scissor",
+  "category": "Backward Tricks",
+  "group": "Backflip",
+  "aka": [],
+  "needs": [
+   "Lonestar",
+   "Arabian Scissor"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/backflip/lonestarScissor.mp4"
+ },
+ {
+  "id": "rocketboi-scissor-switch",
+  "name": "Rocketboi Scissor Switch",
+  "category": "Backward Tricks",
+  "group": "Backflip",
+  "aka": [],
+  "needs": [
+   "Rocketboi"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/backflip/rocketboiScissorSwitch.mp4"
+ },
+ {
+  "id": "flash-helicoptero",
+  "name": "Flash Helicoptero",
+  "category": "Backward Tricks",
+  "group": "Backflip",
+  "aka": [],
+  "needs": [
+   "Flash Kick",
+   "Helicoptero"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/backflip/flashHelicoptero.mp4"
+ },
+ {
+  "id": "double-back-tuck",
+  "name": "Double Back Tuck",
+  "category": "Backward Tricks",
+  "group": "Backflip",
+  "aka": [],
+  "needs": [
+   "Back Tuck"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/backflip/doubleBackTuck.mp4"
+ },
+ {
+  "id": "double-nike",
+  "name": "Double Nike",
+  "category": "Backward Tricks",
+  "group": "Backflip",
+  "aka": [],
+  "needs": [
+   "Double Back Tuck"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/backflip/doubleNike.mp4"
+ },
+ {
+  "id": "back-in-rocketboi-out",
+  "name": "Back-In Rocketboi-Out",
+  "category": "Backward Tricks",
+  "group": "Backflip",
+  "aka": [],
+  "needs": [
+   "Double Back Tuck"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/backflip/backInRocketboiOut.mp4"
+ },
+ {
+  "id": "back-in-squirrel-out",
+  "name": "Back-In Squirrel-Out",
+  "category": "Backward Tricks",
+  "group": "Backflip",
+  "aka": [],
+  "needs": [
+   "Double Back Tuck"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/backflip/backInSquirrelOut.mp4"
+ },
+ {
+  "id": "back-in-x-out",
+  "name": "Back-In X-Out",
+  "category": "Backward Tricks",
+  "group": "Backflip",
+  "aka": [],
+  "needs": [
+   "Double Back Tuck"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/backflip/backInXOut.mp4"
+ },
+ {
+  "id": "x-out-in-back-out",
+  "name": "X-Out-In Back-Out",
+  "category": "Backward Tricks",
+  "group": "Backflip",
+  "aka": [],
+  "needs": [
+   "Double Back Tuck"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/backflip/xOutInBackOut.mp4"
+ },
+ {
+  "id": "double-layout",
+  "name": "Double Layout",
+  "category": "Backward Tricks",
+  "group": "Backflip",
+  "aka": [],
+  "needs": [
+   "Double Back Tuck"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/backflip/doubleLayout.mp4"
+ },
+ {
+  "id": "terada-grab-in-shant-out",
+  "name": "Terada Grab In Shant Out",
+  "category": "Backward Tricks",
+  "group": "Backflip",
+  "aka": [],
+  "needs": [
+   "Terada Grab"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/backflip/teradaGrabInShantOut.mp4"
+ },
+ {
+  "id": "double-arabian",
+  "name": "Double Arabian",
+  "category": "Backward Tricks",
+  "group": "Backflip",
+  "aka": [],
+  "needs": [
+   "Arabian"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/backflip/doubleArabian.mp4"
+ },
+ {
+  "id": "sideflip-unwind-sideflip",
+  "name": "Sideflip Unwind Sideflip",
+  "category": "Backward Tricks",
+  "group": "Backflip",
+  "aka": [],
+  "needs": [
+   "Sideflip"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/backflip/sideflipUnwindSideflip.mp4"
+ },
+ {
+  "id": "gainer-tuck",
+  "name": "Gainer Tuck",
+  "category": "Backward Tricks",
+  "group": "Gainer",
+  "aka": [
+   "True Gainer",
+   "Parkour Gainer"
+  ],
+  "needs": [
+   "Back Tuck"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/gainer/gainerTuck.mp4"
+ },
+ {
+  "id": "gainer-flash",
+  "name": "Gainer Flash",
+  "category": "Backward Tricks",
+  "group": "Gainer",
+  "aka": [
+   "Gainer",
+   "Slant Gainer",
+   "Cheat Gainer",
+   "Kick the Moon"
+  ],
+  "needs": [
+   "Flash Kick"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/gainer/gainerFlash.mp4"
+ },
+ {
+  "id": "gainer-switch",
+  "name": "Gainer Switch",
+  "category": "Backward Tricks",
+  "group": "Gainer",
+  "aka": [],
+  "needs": [
+   "Gainer Flash"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/gainer/gainerSwitch.mp4"
+ },
+ {
+  "id": "gainer-x-out",
+  "name": "Gainer X-Out",
+  "category": "Backward Tricks",
+  "group": "Gainer",
+  "aka": [],
+  "needs": [
+   "Gainer Tuck",
+   "X-Out"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/gainer/gainerXOut.mp4"
+ },
+ {
+  "id": "gainer-triple",
+  "name": "Gainer Triple",
+  "category": "Backward Tricks",
+  "group": "Gainer",
+  "aka": [
+   "Gainer Switch Switch"
+  ],
+  "needs": [
+   "Gainer Switch"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/gainer/gainerTriple.mp4"
+ },
+ {
+  "id": "gainer-figure-4",
+  "name": "Gainer Figure 4",
+  "category": "Backward Tricks",
+  "group": "Gainer",
+  "aka": [],
+  "needs": [
+   "Gainer Flash",
+   "Arabian"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/gainer/gainerFigure4.mp4"
+ },
+ {
+  "id": "gainer-rocketboi",
+  "name": "Gainer Rocketboi",
+  "category": "Backward Tricks",
+  "group": "Gainer",
+  "aka": [],
+  "needs": [
+   "Rocketboi",
+   "Gainer Flash"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/gainer/gainerRocketboi.mp4"
+ },
+ {
+  "id": "rodeo-gainer-switch",
+  "name": "Rodeo Gainer Switch",
+  "category": "Backward Tricks",
+  "group": "Gainer",
+  "aka": [],
+  "needs": [
+   "Gainer Switch"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/gainer/rodeoGainerSwitch.mp4"
+ },
+ {
+  "id": "gainer-switch-hawkeye",
+  "name": "Gainer Switch Hawkeye",
+  "category": "Backward Tricks",
+  "group": "Gainer",
+  "aka": [],
+  "needs": [
+   "Gainer Switch"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/gainer/gainerSwitchHawkeye.mp4"
+ },
+ {
+  "id": "double-gainer",
+  "name": "Double Gainer",
+  "category": "Backward Tricks",
+  "group": "Gainer",
+  "aka": [],
+  "needs": [
+   "Gainer Tuck"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/gainer/doubleGainer.mp4"
+ },
+ {
+  "id": "gainer-in-shant-out",
+  "name": "Gainer-In Shant-Out",
+  "category": "Backward Tricks",
+  "group": "Gainer",
+  "aka": [
+   "Swing Double Shant",
+   "Gainer Late Shant"
+  ],
+  "needs": [
+   "Gainer Flash"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/gainer/gainerInShantOut.mp4"
+ },
+ {
+  "id": "gainer-hook",
+  "name": "Gainer Hook",
+  "category": "Backward Tricks",
+  "group": "Gainer",
+  "aka": [
+   "Moonkick",
+   "Gainer Hyperook"
+  ],
+  "needs": [
+   "Gainer Flash",
+   "Skip Hook"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/gainer/gainerHook.mp4"
+ },
+ {
+  "id": "dragonfly-moonkick",
+  "name": "Dragonfly Moonkick",
+  "category": "Backward Tricks",
+  "group": "Gainer",
+  "aka": [],
+  "needs": [
+   "Gainer Hook"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/gainer/dragonflyMoonkick.mp4"
+ },
+ {
+  "id": "gainer-switch-hyperhook",
+  "name": "Gainer Switch Hyperhook",
+  "category": "Backward Tricks",
+  "group": "Gainer",
+  "aka": [
+   "Moonkick Triple"
+  ],
+  "needs": [
+   "Gainer Triple"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/gainer/gainerSwitchHyperhook.mp4"
+ },
+ {
+  "id": "gainer-arabian",
+  "name": "Gainer Arabian",
+  "category": "Backward Tricks",
+  "group": "Gainer",
+  "aka": [],
+  "needs": [
+   "Gainer Flash",
+   "Arabian"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/gainer/gainerArabian.mp4"
+ },
+ {
+  "id": "touchdown-quat",
+  "name": "Touchdown Quat",
+  "category": "Backward Tricks",
+  "group": "Gainer",
+  "aka": [
+   "Gainer Arabian Touchdown"
+  ],
+  "needs": [
+   "Gainer Arabian"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/gainer/touchdownQuat.mp4"
+ },
+ {
+  "id": "gainer-switch-half",
+  "name": "Gainer Switch Half",
+  "category": "Backward Tricks",
+  "group": "Gainer",
+  "aka": [],
+  "needs": [
+   "Gainer Switch",
+   "Gainer Arabian"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/gainer/gainerSwitchHalf.mp4"
+ },
+ {
+  "id": "gainer-figure-4-sidekick",
+  "name": "Gainer Figure 4 Sidekick",
+  "category": "Backward Tricks",
+  "group": "Gainer",
+  "aka": [],
+  "needs": [
+   "Gainer Figure 4"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/gainer/gainerFigure4Sidekick.mp4"
+ },
+ {
+  "id": "gainer-scissor",
+  "name": "Gainer Scissor",
+  "category": "Backward Tricks",
+  "group": "Gainer",
+  "aka": [],
+  "needs": [
+   "Gainer Arabian"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/gainer/gainerScissor.mp4"
+ },
+ {
+  "id": "gainer-scissor-round",
+  "name": "Gainer Scissor Round",
+  "category": "Backward Tricks",
+  "group": "Gainer",
+  "aka": [],
+  "needs": [
+   "Gainer Scissor"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/gainer/gainerScissorRound.mp4"
+ },
+ {
+  "id": "gainer-late-round",
+  "name": "Gainer Late Round",
+  "category": "Backward Tricks",
+  "group": "Gainer",
+  "aka": [],
+  "needs": [
+   "Gainer Flash"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/gainer/gainerLateRound.mp4"
+ },
+ {
+  "id": "gainer-wackknife",
+  "name": "Gainer Wackknife",
+  "category": "Backward Tricks",
+  "group": "Gainer",
+  "aka": [],
+  "needs": [
+   "Gainer Flash",
+   "Wackknife"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/gainer/gainerWackknife.mp4"
+ },
+ {
+  "id": "gainer-helicoptero",
+  "name": "Gainer Helicoptero",
+  "category": "Backward Tricks",
+  "group": "Gainer",
+  "aka": [],
+  "needs": [
+   "Gainer Flash",
+   "Helicoptero"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/gainer/gainerHelicoptero.mp4"
+ },
+ {
+  "id": "crashmoon",
+  "name": "Crashmoon",
+  "category": "Backward Tricks",
+  "group": "Gainer",
+  "aka": [
+   "Gainer Hook Late Hook",
+   "Moonkick Late7"
+  ],
+  "needs": [
+   "Gainer Hook"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/gainer/crashmoon.mp4"
+ },
+ {
+  "id": "shattermoon",
+  "name": "Shattermoon",
+  "category": "Backward Tricks",
+  "group": "Gainer",
+  "aka": [],
+  "needs": [
+   "Crashmoon"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/gainer/shattermoon.mp4"
+ },
+ {
+  "id": "gainer-scissor-swipe",
+  "name": "Gainer Scissor Swipe",
+  "category": "Backward Tricks",
+  "group": "Gainer",
+  "aka": [],
+  "needs": [
+   "Gainer Scissor"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/gainer/gainerScissorSwipe.mp4"
+ },
+ {
+  "id": "broken-full",
+  "name": "Broken Full",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Broken Touchdown Raiz"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/brokenFull.mp4"
+ },
+ {
+  "id": "full-twist",
+  "name": "Full Twist",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Arabian"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullTwist.mp4"
+ },
+ {
+  "id": "full-gumbi",
+  "name": "Full Gumbi",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Twist",
+   "Aerial Twist Gumbi"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullGumbi.mp4"
+ },
+ {
+  "id": "full-elbow-gumbi",
+  "name": "Full Elbow Gumbi",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Twist",
+   "Aerial Twist Gumbi"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullElbowGumbi.mp4"
+ },
+ {
+  "id": "touchdown-full",
+  "name": "Touchdown Full",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Twist",
+   "Touchdown Raiz"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/touchdownFull.mp4"
+ },
+ {
+  "id": "full-round",
+  "name": "Full Round",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Twist",
+   "Backside 900"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullRound.mp4"
+ },
+ {
+  "id": "full-shuriken",
+  "name": "Full Shuriken",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Twist"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullShuriken.mp4"
+ },
+ {
+  "id": "full-doubleleg",
+  "name": "Full Doubleleg",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Twist"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullDoubleleg.mp4"
+ },
+ {
+  "id": "x-out-full",
+  "name": "X-Out Full",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "X-Out",
+   "Full Twist"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/xOutFull.mp4"
+ },
+ {
+  "id": "rodeo-backflip-full-down",
+  "name": "Rodeo Backflip Full Down",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/rodeoBackflipFullDown.mp4"
+ },
+ {
+  "id": "full-crowd-awakener",
+  "name": "Full Crowd Awakener",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Twist"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullCrowdAwakener.mp4"
+ },
+ {
+  "id": "rodeo-full",
+  "name": "Rodeo Full",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [
+   "Squirrel Full"
+  ],
+  "needs": [
+   "Full Twist"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/rodeoFull.mp4"
+ },
+ {
+  "id": "rodeo-full-round",
+  "name": "Rodeo Full Round",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Rodeo Full",
+   "Full Round"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/rodeoFullRound.mp4"
+ },
+ {
+  "id": "rodeo-full-doubleleg",
+  "name": "Rodeo Full Doubleleg",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Rodeo Full",
+   "Full Doubleleg"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/rodeoFullDoubleleg.mp4"
+ },
+ {
+  "id": "rodeo-full-shuriken",
+  "name": "Rodeo Full Shuriken",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Rodeo Full",
+   "Full Shuriken"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/rodeoFullShuriken.mp4"
+ },
+ {
+  "id": "kick-full",
+  "name": "Kick Full",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [
+   "Flashkick Full"
+  ],
+  "needs": [
+   "Flash Kick",
+   "Full Twist"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/kickFull.mp4"
+ },
+ {
+  "id": "kick-full-doubleleg",
+  "name": "Kick Full Doubleleg",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Kick Full",
+   "Full Doubleleg"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/kickFullDoubleleg.mp4"
+ },
+ {
+  "id": "triple-flash-kick-full",
+  "name": "Triple Flash Kick Full",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Kick Full"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/tripleFlashKickFull.mp4"
+ },
+ {
+  "id": "full-down",
+  "name": "Full Down",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Twist"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullDown.mp4"
+ },
+ {
+  "id": "full-up",
+  "name": "Full Up",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [
+   "Ironman Full"
+  ],
+  "needs": [
+   "Full Twist"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullUp.mp4"
+ },
+ {
+  "id": "full-up-crowd-awakener",
+  "name": "Full Up Crowd Awakener",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [
+   "Ironman Full Crowd Awakener"
+  ],
+  "needs": [
+   "Full Crowd Awakener"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullUpCrowdAwakener.mp4"
+ },
+ {
+  "id": "full-up-doubleleg",
+  "name": "Full Up Doubleleg",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [
+   "Ironman Full Doubleelg"
+  ],
+  "needs": [
+   "Full Doubleleg"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullUpDoubleleg.mp4"
+ },
+ {
+  "id": "full-tai-fighter",
+  "name": "Full Tai Fighter",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Pop Tai Fighter",
+   "Full Round"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullTaiFighter.mp4"
+ },
+ {
+  "id": "terada-full",
+  "name": "Terada Full",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Terada Grab",
+   "Full Twist"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/teradaFull.mp4"
+ },
+ {
+  "id": "full-doubleleg-hawkeye",
+  "name": "Full Doubleleg Hawkeye",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Doubleleg"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullDoublelegHawkeye.mp4"
+ },
+ {
+  "id": "arabian-half",
+  "name": "Arabian Half",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Arabian",
+   "Full Twist"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/arabianHalf.mp4"
+ },
+ {
+  "id": "full-feilong",
+  "name": "Full Feilong",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Shuriken",
+   "Full Round"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullFeilong.mp4"
+ },
+ {
+  "id": "full-rocketboi",
+  "name": "Full Rocketboi",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Rocketboi",
+   "Full Twist"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullRocketboi.mp4"
+ },
+ {
+  "id": "full-pike",
+  "name": "Full Pike",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Doubleleg",
+   "Back Pike"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullPike.mp4"
+ },
+ {
+  "id": "full-pike-round",
+  "name": "Full Pike Round",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Pike"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullPikeRound.mp4"
+ },
+ {
+  "id": "pop-donut-boy",
+  "name": "Pop Donut Boy",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/popDonutBoy.mp4"
+ },
+ {
+  "id": "pop-donut-boy-round",
+  "name": "Pop Donut Boy Round",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/popDonutBoyRound.mp4"
+ },
+ {
+  "id": "full-wackknife",
+  "name": "Full Wackknife",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Twist",
+   "Wackknife"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullWackknife.mp4"
+ },
+ {
+  "id": "rodeo-full-wackknife",
+  "name": "Rodeo Full Wackknife",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Rodeo Full",
+   "Full Wackknife"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/rodeoFullWackknife.mp4"
+ },
+ {
+  "id": "full-wackknife-round",
+  "name": "Full Wackknife Round",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Wackknife"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullWackknifeRound.mp4"
+ },
+ {
+  "id": "full-cobra",
+  "name": "Full Cobra",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Twist"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullCobra.mp4"
+ },
+ {
+  "id": "lonestar-twist",
+  "name": "Lonestar Twist",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Lonestar"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/lonestarTwist.mp4"
+ },
+ {
+  "id": "full-hyper",
+  "name": "Full Hyper",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Twist"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullHyper.mp4"
+ },
+ {
+  "id": "full-swipe",
+  "name": "Full Swipe",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Twist"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullSwipe.mp4"
+ },
+ {
+  "id": "full-hyperhook",
+  "name": "Full Hyperhook",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Twist"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullHyperhook.mp4"
+ },
+ {
+  "id": "full-swipeknife",
+  "name": "Full Swipeknife",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Swipe",
+   "Full Hyperhook"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullSwipeknife.mp4"
+ },
+ {
+  "id": "full-doubleleg-hyperhook",
+  "name": "Full Doubleleg Hyperhook",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [
+   "Full Switchblade"
+  ],
+  "needs": [
+   "Full Doubleleg",
+   "Full Hyperhook"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullDoublelegHyperhook.mp4"
+ },
+ {
+  "id": "full-shuriken-hyperhook",
+  "name": "Full Shuriken Hyperhook",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [
+   "Full Shuriken Cutter"
+  ],
+  "needs": [
+   "Full Shuriken",
+   "Full Hyperhook"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullShurikenHyperhook.mp4"
+ },
+ {
+  "id": "full-shuriken-hyperhook-feilong",
+  "name": "Full Shuriken Hyperhook Feilong",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Shuriken Hyperhook"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullShurikenHyperhookFeilong.mp4"
+ },
+ {
+  "id": "full-feilong-knife",
+  "name": "Full Feilong Knife",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Feilong",
+   "Full Shuriken Hyperhook"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullFeilongKnife.mp4"
+ },
+ {
+  "id": "rodeo-full-hyperhook",
+  "name": "Rodeo Full Hyperhook",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Rodeo Full",
+   "Full Hyperhook"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/rodeoFullHyperhook.mp4"
+ },
+ {
+  "id": "full-wackknife-hyperhook",
+  "name": "Full Wackknife Hyperhook",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Wackknife",
+   "Full Hyperhook"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullWackknifeHyperhook.mp4"
+ },
+ {
+  "id": "full-up-hyperhook",
+  "name": "Full Up Hyperhook",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [
+   "Ironman Full Hyperhook"
+  ],
+  "needs": [
+   "Full Hyperhook"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullUpHyperhook.mp4"
+ },
+ {
+  "id": "arabian-scissor-hyperhook",
+  "name": "Arabian Scissor Hyperhook",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Arabian Scissor",
+   "Full Hyperhook"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/arabianScissorHyperhook.mp4"
+ },
+ {
+  "id": "full-tai-fighter-hyperhook",
+  "name": "Full Tai-Fighter Hyperhook",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Hyperhook"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullTaiFighterHyperhook.mp4"
+ },
+ {
+  "id": "full-tai-fighter-knife",
+  "name": "Full Tai Fighter Knife",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [
+   "Full Tai Fighter Hyperhook"
+  ],
+  "needs": [
+   "Full Tai Fighter",
+   "Full Swipeknife"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullTaiFighterKnife.mp4"
+ },
+ {
+  "id": "full-hyperhook-turbo",
+  "name": "Full Hyperhook Turbo",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Hyperhook"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullHyperhookTurbo.mp4"
+ },
+ {
+  "id": "full-terada-grab",
+  "name": "Full Terada Grab",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Hyperhook",
+   "Terada Grab"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullTeradaGrab.mp4"
+ },
+ {
+  "id": "full-late-round",
+  "name": "Full Late Round",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [
+   "Full Late9",
+   "Full Mega Round"
+  ],
+  "needs": [
+   "Full Round"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullLateRound.mp4"
+ },
+ {
+  "id": "full-swipe-late-round",
+  "name": "Full Swipe Late Round",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Late Round",
+   "Full Swipe"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullSwipeLateRound.mp4"
+ },
+ {
+  "id": "full-feilong-double",
+  "name": "Full Feilong Double",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [
+   "Full Feilong Late Round",
+   "Full Feilong Late9"
+  ],
+  "needs": [
+   "Full Feilong"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullFeilongDouble.mp4"
+ },
+ {
+  "id": "rocketboi-full-doubleleg-rocketboi",
+  "name": "Rocketboi Full Doubleleg Rocketboi",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Rocketboi"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/rocketboiFullDoublelegRocketboi.mp4"
+ },
+ {
+  "id": "filipino",
+  "name": "Filipino",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Hyper",
+   "Arabian"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/filipino.mp4"
+ },
+ {
+  "id": "full-scissor",
+  "name": "Full Scissor",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Arabian Scissor"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullScissor.mp4"
+ },
+ {
+  "id": "arabian-scissor-round",
+  "name": "Arabian Scissor Round",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Scissor"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/arabianScissorRound.mp4"
+ },
+ {
+  "id": "arabian-scissor-half",
+  "name": "Arabian Scissor Half",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Scissor"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/arabianScissorHalf.mp4"
+ },
+ {
+  "id": "double-full",
+  "name": "Double Full",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Hyper"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/doubleFull.mp4"
+ },
+ {
+  "id": "double-full-hyper",
+  "name": "Double Full Hyper",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Double Full"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/doubleFullHyper.mp4"
+ },
+ {
+  "id": "double-full-round",
+  "name": "Double Full Round",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Double Full"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/doubleFullRound.mp4"
+ },
+ {
+  "id": "full-snapu",
+  "name": "Full Snapu",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Swipe",
+   "Double Full"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullSnapu.mp4"
+ },
+ {
+  "id": "full-doubleleg-twist",
+  "name": "Full Doubleleg Twist",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Doubleleg",
+   "Double Full"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullDoublelegTwist.mp4"
+ },
+ {
+  "id": "double-full-doubleleg",
+  "name": "Double Full Doubleleg",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Doubleleg",
+   "Double Full"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/doubleFullDoubleleg.mp4"
+ },
+ {
+  "id": "full-snapu-doubleleg",
+  "name": "Full Snapu Doubleleg",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Snapu",
+   "Double Full Doubleleg"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullSnapuDoubleleg.mp4"
+ },
+ {
+  "id": "full-doubleleg-twist-doubleleg",
+  "name": "Full Doubleleg Twist Doubleleg",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Doubleleg Twist"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullDoublelegTwistDoubleleg.mp4"
+ },
+ {
+  "id": "full-crowd-awakener-snapu",
+  "name": "Full Crowd Awakener Snapu",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Crowd Awakener",
+   "Full Snapu"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullCrowdAwakenerSnapu.mp4"
+ },
+ {
+  "id": "full-mcdirty",
+  "name": "Full McDirty",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [
+   "Full Feilong Snapu"
+  ],
+  "needs": [
+   "Full Feilong",
+   "Full Snapu"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullMcDirty.mp4"
+ },
+ {
+  "id": "arabian-pike-snapu",
+  "name": "Arabian Pike Snapu",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Arabian Pike",
+   "Full Snapu"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/arabianPikeSnapu.mp4"
+ },
+ {
+  "id": "ironman-full-snapu",
+  "name": "Ironman Full Snapu",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Ironman Full",
+   "Full Snapu"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/ironmanFullSnapu.mp4"
+ },
+ {
+  "id": "rodeo-full-snapu",
+  "name": "Rodeo Full Snapu",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Rodeo Full",
+   "Full Snapu"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/rodeoFullSnapu.mp4"
+ },
+ {
+  "id": "full-up-twist",
+  "name": "Full Up Twist",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Up",
+   "Double Full"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullUpTwist.mp4"
+ },
+ {
+  "id": "full-kyro",
+  "name": "Full Kyro",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Hyperhook",
+   "Double Full"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullKyro.mp4"
+ },
+ {
+  "id": "full-snapu-round",
+  "name": "Full Snapu Round",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Snapu"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullSnapuRound.mp4"
+ },
+ {
+  "id": "kick-double-full",
+  "name": "Kick Double Full",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Kick Full"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/kickDoubleFull.mp4"
+ },
+ {
+  "id": "kick-full-snapu",
+  "name": "Kick Full Snapu",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/kickFullSnapu.mp4"
+ },
+ {
+  "id": "rocketboi-scissor-snapu",
+  "name": "Rocketboi Scissor Snapu",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Rocketboi",
+   "Full Snapu"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/rocketboiScissorSnapu.mp4"
+ },
+ {
+  "id": "full-cobra-twist",
+  "name": "Full Cobra Twist",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Cobra",
+   "Double Full"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullCobraTwist.mp4"
+ },
+ {
+  "id": "full-up-rocketboi-twist",
+  "name": "Full Up Rocketboi Twist",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [
+   "Ironman Full Rocketboi Twist"
+  ],
+  "needs": [
+   "Full Rocketboi"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullUpRocketboiTwist.mp4"
+ },
+ {
+  "id": "double-full-crowd-awakener",
+  "name": "Double Full Crowd Awakener",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Double Full",
+   "Full Crowd Awakener"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/doubleFullCrowdAwakener.mp4"
+ },
+ {
+  "id": "double-full-swipe",
+  "name": "Double Full Swipe",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Swipe",
+   "Double Full"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/doubleFullSwipe.mp4"
+ },
+ {
+  "id": "double-full-hyperhook",
+  "name": "Double Full Hyperhook",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Hyperhook",
+   "Double Full"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/doubleFullHyperhook.mp4"
+ },
+ {
+  "id": "double-full-swipeknife",
+  "name": "Double Full Swipeknife",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Double Full Swipe",
+   "Double Full Hyperhook"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/doubleFullSwipeknife.mp4"
+ },
+ {
+  "id": "full-snapu-hyper",
+  "name": "Full Snapu Hyper",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Snapu"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullSnapuHyper.mp4"
+ },
+ {
+  "id": "full-snapu-swipe",
+  "name": "Full Snapu Swipe",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Snapu"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullSnapuSwipe.mp4"
+ },
+ {
+  "id": "full-snapu-hyperhook",
+  "name": "Full Snapu Hyperhook",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Snapu",
+   "Double Full Hyperhook"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullSnapuHyperhook.mp4"
+ },
+ {
+  "id": "double-full-shuriken-hyperhook",
+  "name": "Double Full Shuriken Hyperhook",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Double Full Hyperhook",
+   "Full Shuriken Hyperhook"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/doubleFullShurikenHyperhook.mp4"
+ },
+ {
+  "id": "full-shurikane",
+  "name": "Full Shurikane",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Shuriken Hyperhook"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullShurikane.mp4"
+ },
+ {
+  "id": "double-full-shuriken-hyperhook-turbo",
+  "name": "Double Full Shuriken Hyperhook Turbo",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Double Full Shuriken Hyperhook"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/doubleFullShurikenHyperhookTurbo.mp4"
+ },
+ {
+  "id": "double-full-shurikane",
+  "name": "Double Full Shurikane",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Double Full Shuriken Hyperhook"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/doubleFullShurikane.mp4"
+ },
+ {
+  "id": "full-feilong-late-swipeknife",
+  "name": "Full Feilong Late Swipeknife",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Feilong"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullFeilongLateSwipeknife.mp4"
+ },
+ {
+  "id": "triple-full",
+  "name": "Triple Full",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Double Full"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/tripleFull.mp4"
+ },
+ {
+  "id": "triple-full-round",
+  "name": "Triple Full Round",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Triple Full",
+   "Double Full Round"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/tripleFullRound.mp4"
+ },
+ {
+  "id": "full-snapu-twist",
+  "name": "Full Snapu Twist",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Snapu",
+   "Triple Full"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullSnapuTwist.mp4"
+ },
+ {
+  "id": "double-full-snapu",
+  "name": "Double Full Snapu",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Snapu",
+   "Triple Full"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/doubleFullSnapu.mp4"
+ },
+ {
+  "id": "double-full-mcdirty",
+  "name": "Double Full McDirty",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [
+   "Double Full Feilong Snapu"
+  ],
+  "needs": [
+   "Double Full Snapu"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/doubleFullMcDirty.mp4"
+ },
+ {
+  "id": "full-doubleleg-double-twist",
+  "name": "Full Doubleleg Double Twist",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Doubleleg Twist",
+   "Triple Full"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullDoublelegDoubleTwist.mp4"
+ },
+ {
+  "id": "double-full-doubleleg-twist",
+  "name": "Double Full Doubleleg Twist",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Double Full Doubleleg",
+   "Triple Full"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/doubleFullDoublelegTwist.mp4"
+ },
+ {
+  "id": "full-snapu-snapu",
+  "name": "Full Snapu Snapu",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Snapu",
+   "Triple Full"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullSnapuSnapu.mp4"
+ },
+ {
+  "id": "triple-full-hyper",
+  "name": "Triple Full Hyper",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Triple Full"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/tripleFullHyper.mp4"
+ },
+ {
+  "id": "triple-full-hyperhook",
+  "name": "Triple Full Hyperhook",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Triple Full",
+   "Double Full Hyperhook"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/tripleFullHyperhook.mp4"
+ },
+ {
+  "id": "triple-full-shuriken-hyperhook",
+  "name": "Triple Full Shuriken Hyperhook",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Triple Full Hyperhook"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/tripleFullShurikenHyperhook.mp4"
+ },
+ {
+  "id": "quad-full",
+  "name": "Quad Full",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Triple Full"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/quadFull.mp4"
+ },
+ {
+  "id": "double-full-doubleleg-double-twist",
+  "name": "Double Full Doubleleg Double Twist",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Quad Full",
+   "Double Full Doubleleg Twist"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/doubleFullDoublelegDoubleTwist.mp4"
+ },
+ {
+  "id": "double-full-snapu-twist",
+  "name": "Double Full Snapu Twist",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Double Full Snapu",
+   "Quad Full"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/doubleFullSnapuTwist.mp4"
+ },
+ {
+  "id": "frappe",
+  "name": "Frappe",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [
+   "Full Late Swipe"
+  ],
+  "needs": [
+   "Full Late Round"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/frappe.mp4"
+ },
+ {
+  "id": "popcorn",
+  "name": "Popcorn",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Pike"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/popcorn.mp4"
+ },
+ {
+  "id": "popcorn-hyper",
+  "name": "Popcorn Hyper",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Popcorn"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/popcornHyper.mp4"
+ },
+ {
+  "id": "full-in-back-out",
+  "name": "Full-In Back-Out",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Double Back Tuck"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullInBackOut.mp4"
+ },
+ {
+  "id": "arabian-unhalf-in-back-out",
+  "name": "Arabian Unhalf-In Back-Out",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [
+   "Arabian Unwind-In Back-Out"
+  ],
+  "needs": [
+   "Arabian Unhalf"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/arabianUnHalfInBackOut.mp4"
+ },
+ {
+  "id": "full-in-back-out-hyper",
+  "name": "Full-In Back-Out Hyper",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full-In Back-Out"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullInBackOutHyper.mp4"
+ },
+ {
+  "id": "full-in-full-out",
+  "name": "Full-In Full-Out",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full-In Back-Out"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullInFullOut.mp4"
+ },
+ {
+  "id": "double-full-in-back-out",
+  "name": "Double Full-In Back-Out",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full-In Back-Out"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/doubleFullInBackOut.mp4"
+ },
+ {
+  "id": "full-snapu-in-back-out",
+  "name": "Full Snapu-In Back-Out",
+  "category": "Backward Tricks",
+  "group": "Full",
+  "aka": [],
+  "needs": [
+   "Full Snapu",
+   "Double Full-In Back-Out"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/full/fullSnapuInBackOut.mp4"
+ },
+ {
+  "id": "corkscrew",
+  "name": "Corkscrew",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [],
+  "needs": [
+   "Gainer Flash"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/corkscrew.mp4"
+ },
+ {
+  "id": "touchdown-corkscrew",
+  "name": "Touchdown Corkscrew",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [],
+  "needs": [
+   "Corkscrew",
+   "Touchdown Raiz"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/touchdownCorkscrew.mp4"
+ },
+ {
+  "id": "corkscrew-hyper",
+  "name": "Corkscrew Hyper",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [],
+  "needs": [
+   "Corkscrew"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/corkscrewHyper.mp4"
+ },
+ {
+  "id": "gainer-kyro",
+  "name": "Gainer Kyro",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [],
+  "needs": [
+   "Gainer Hook",
+   "Corkscrew"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/gainerKyro.mp4"
+ },
+ {
+  "id": "corkscrew-round",
+  "name": "Corkscrew Round",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [],
+  "needs": [
+   "Corkscrew"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/corkscrewRound.mp4"
+ },
+ {
+  "id": "corkscrew-shuriken",
+  "name": "Corkscrew Shuriken",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [],
+  "needs": [
+   "Corkscrew",
+   "Pop 360"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/corkscrewShuriken.mp4"
+ },
+ {
+  "id": "corkscrew-doubleleg",
+  "name": "Corkscrew Doubleleg",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [],
+  "needs": [
+   "Corkscrew",
+   "Doubleleg"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/corkscrewDoubleleg.mp4"
+ },
+ {
+  "id": "corkscrew-feilong",
+  "name": "Corkscrew Feilong",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [],
+  "needs": [
+   "Corkscrew Shuriken",
+   "Corkscrew Round",
+   "Pop Feilong"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/corkscrewFeilong.mp4"
+ },
+ {
+  "id": "rodeo-corkscrew",
+  "name": "Rodeo Corkscrew",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [],
+  "needs": [
+   "Corkscrew"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/rodeoCorkscrew.mp4"
+ },
+ {
+  "id": "dragonfly-corkscrew",
+  "name": "Dragonfly Corkscrew",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [],
+  "needs": [
+   "Corkscrew"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/dragonflyCorkscrew.mp4"
+ },
+ {
+  "id": "dragonfly-corkscrew-round",
+  "name": "Dragonfly Corkscrew Round",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [],
+  "needs": [
+   "Dragonfly Corkscrew",
+   "Corkscrew Round"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/dragonflyCorkscrewRound.mp4"
+ },
+ {
+  "id": "dragonfly-corkscrew-doubleleg",
+  "name": "Dragonfly Corkscrew Doubleleg",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [],
+  "needs": [
+   "Dragonfly Corkscrew",
+   "Corkscrew Doubleleg"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/dragonflyCorkscrewDoubleleg.mp4"
+ },
+ {
+  "id": "corkscrew-crowd-awakener",
+  "name": "Corkscrew Crowd Awakener",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [],
+  "needs": [
+   "Corkscrew"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/corkscrewCrowdAwakener.mp4"
+ },
+ {
+  "id": "corkscrew-crowd-awakener-round",
+  "name": "Corkscrew Crowd Awakener Round",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [],
+  "needs": [
+   "Corkscrew Crowd Awakener"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/corkscrewCrowdAwakenerRound.mp4"
+ },
+ {
+  "id": "outstretched-corkscrew",
+  "name": "Outstretched Corkscrew",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [
+   "Star Cork"
+  ],
+  "needs": [
+   "Corkscrew"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/outstretchedCorkscrew.mp4"
+ },
+ {
+  "id": "straddle-corkscrew",
+  "name": "Straddle Corkscrew",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [],
+  "needs": [
+   "Corkscrew"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/straddleCorkscrew.mp4"
+ },
+ {
+  "id": "handcuff-corkscrew",
+  "name": "Handcuff Corkscrew",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [],
+  "needs": [
+   "Corkscrew"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/handcuffCorkscrew.mp4"
+ },
+ {
+  "id": "corkscrew-wackknife",
+  "name": "Corkscrew Wackknife",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [],
+  "needs": [
+   "Corkscrew",
+   "Wackknife"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/corkscrewWackknife.mp4"
+ },
+ {
+  "id": "gainer-arabian-grab-crowd-awakener",
+  "name": "Gainer Arabian Grab Crowd Awakener",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [],
+  "needs": [
+   "Gainer Arabian"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/gainerArabianGrabCrowdAwakener.mp4"
+ },
+ {
+  "id": "gainer-sidewinder",
+  "name": "Gainer Sidewinder",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [],
+  "needs": [
+   "Gainer Hook"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/gainerSidewinder.mp4"
+ },
+ {
+  "id": "donut-boy",
+  "name": "Donut Boy",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [],
+  "needs": [],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/donutBoy.mp4"
+ },
+ {
+  "id": "corkscrew-swipe",
+  "name": "Corkscrew Swipe",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [],
+  "needs": [
+   "Corkscrew Hyper"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/corkscrewSwipe.mp4"
+ },
+ {
+  "id": "boxcutter",
+  "name": "Boxcutter",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [
+   "Corkscrew Hyperhook"
+  ],
+  "needs": [
+   "Corkscrew"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/boxcutter.mp4"
+ },
+ {
+  "id": "dragonfly-boxcutter",
+  "name": "Dragonfly Boxcutter",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [
+   "Dragonfly Corkscrew Hyperhook"
+  ],
+  "needs": [
+   "Boxcutter",
+   "Dragonfly Corkscrew"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/dragonflyBoxcutter.mp4"
+ },
+ {
+  "id": "corkscrew-swipeknife",
+  "name": "Corkscrew Swipeknife",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [
+   "Cork Knife"
+  ],
+  "needs": [
+   "Corkscrew Swipe",
+   "Boxcutter"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/corkscrewSwipeknife.mp4"
+ },
+ {
+  "id": "dragonfly-corkscrew-swipeknife",
+  "name": "Dragonfly Corkscrew Swipeknife",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [
+   "Dragonfly Corkscrew Knife"
+  ],
+  "needs": [
+   "Dragonfly Boxcutter",
+   "Corkscrew Swipeknife"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/dragonflyCorkscrewSwipeknife.mp4"
+ },
+ {
+  "id": "corkscrew-doubleleg-hyperhook",
+  "name": "Corkscrew Doubleleg Hyperhook",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [
+   "Corkscrew Switchblade"
+  ],
+  "needs": [
+   "Corkscrew Doubleleg"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/corkscrewDoublelegHyperhook.mp4"
+ },
+ {
+  "id": "shuriken-cutter",
+  "name": "Shuriken Cutter",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [
+   "Corksrew Shuriken Hyperhook"
+  ],
+  "needs": [
+   "Boxcutter",
+   "Corkscrew Shuriken"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/shurikenCutter.mp4"
+ },
+ {
+  "id": "dragonfly-shuriken-cutter",
+  "name": "Dragonfly Shuriken Cutter",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [
+   "Dragonfly Corkscrew Shuriken Hyperhook"
+  ],
+  "needs": [
+   "Dragonfly Corkscrew",
+   "Shuriken Cutter"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/dragonflyShurikenCutter.mp4"
+ },
+ {
+  "id": "rodeo-boxcutter",
+  "name": "Rodeo Boxcutter",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [
+   "Rodeo Corkscrew Hyperhook"
+  ],
+  "needs": [
+   "Rodeo Corkscrew",
+   "Boxcutter"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/rodeoBoxcutter.mp4"
+ },
+ {
+  "id": "corkscrew-feilong-knife",
+  "name": "Corkscrew Feilong Knife",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [],
+  "needs": [
+   "Corkscrew Swipeknife",
+   "Corkscrew Feilong"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/corkscrewFeilongKnife.mp4"
+ },
+ {
+  "id": "rodeo-corkscrew-shuriken-cutter",
+  "name": "Rodeo Corkscrew Shuriken Cutter",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [],
+  "needs": [
+   "Rodeo Corkscrew",
+   "Shuriken Cutter"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/rodeoCorkscrewShurikenCutter.mp4"
+ },
+ {
+  "id": "corkscrew-crowd-awakener-hyper",
+  "name": "Corkscrew Crowd Awakener Hyper",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [],
+  "needs": [
+   "Corkscrew Crowd Awakener"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/corkscrewCrowdAwakenerHyper.mp4"
+ },
+ {
+  "id": "corkscrew-crowd-awakener-knife",
+  "name": "Corkscrew Crowd Awakener Knife",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [],
+  "needs": [
+   "Corkscrew Swipeknife"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/corkscrewCrowdAwakenerKnife.mp4"
+ },
+ {
+  "id": "outstretched-boxcutter",
+  "name": "Outstretched Boxcutter",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [
+   "Star Boxcutter"
+  ],
+  "needs": [
+   "Boxcutter"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/outstretchedBoxcutter.mp4"
+ },
+ {
+  "id": "dragonfly-corkscrew-feilong-knife",
+  "name": "Dragonfly Corkscrew Feilong Knife",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [
+   "Slaughtermelon"
+  ],
+  "needs": [
+   "Dragonfly Corkscrew",
+   "Corkscrew Feilong Knife"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/dragonflyCorkscrewFeilongKnife.mp4"
+ },
+ {
+  "id": "donut-boy-hyperhook",
+  "name": "Donut Boy Hyperhook",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [],
+  "needs": [
+   "Donut Boy"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/donutBoyHyperhook.mp4"
+ },
+ {
+  "id": "boxcutter-turbo",
+  "name": "Boxcutter Turbo",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [],
+  "needs": [
+   "Boxcutter"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/boxcutterTurbo.mp4"
+ },
+ {
+  "id": "corkscrew-swipe-late-round",
+  "name": "Corkscrew Swipe Late Round",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [],
+  "needs": [
+   "Corkscrew Swipe"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/corkscrewSwipeLateRound.mp4"
+ },
+ {
+  "id": "corkscrew-doubleleg-late-round",
+  "name": "Corkscrew Doubleleg Late Round",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [
+   "Corkscrew Doubleleg Late9",
+   "Corkscrew Doubleleg Mega Round"
+  ],
+  "needs": [
+   "Corkscrew Doubleleg",
+   "Corkscrew Late Round"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/corkscrewDoublelegLateRound.mp4"
+ },
+ {
+  "id": "dragonfly-corkscrew-sidewinder-late-round",
+  "name": "Dragonfly Corkscrew Sidewinder Late Round",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [
+   "Dragonfly Gainer Sidewinder Late Round"
+  ],
+  "needs": [
+   "Gainer Sidewinder",
+   "Dragonfly Corkscrew"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/dragonflyCorkscrewSidewinderLateRound.mp4"
+ },
+ {
+  "id": "gainer-scissor-late-round",
+  "name": "Gainer Scissor Late Round",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [],
+  "needs": [
+   "Gainer Scissor"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/gainerScissorLateRound.mp4"
+ },
+ {
+  "id": "shuriken-cutter-scissor",
+  "name": "Shuriken Cutter Scissor",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [
+   "Shuriken Cutter Feilong"
+  ],
+  "needs": [
+   "Shuriken Cutter"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/shurikenCutterScissor.mp4"
+ },
+ {
+  "id": "corkscrew-swipe-late-swipe",
+  "name": "Corkscrew Swipe Late Swipe",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [
+   "Corkscrew Frappe"
+  ],
+  "needs": [
+   "Corkscrew Late Round"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/corkscrewSwipeLateSwipe.mp4"
+ },
+ {
+  "id": "double-corkscrew",
+  "name": "Double Corkscrew",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [],
+  "needs": [
+   "Corkscrew Hyper"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/doubleCorkscrew.mp4"
+ },
+ {
+  "id": "double-corkscrew-round",
+  "name": "Double Corkscrew Round",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [],
+  "needs": [
+   "Double Corkscrew",
+   "Corkscrew Round"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/doubleCorkscrewRound.mp4"
+ },
+ {
+  "id": "double-corkscrew-shuriken",
+  "name": "Double Corkscrew Shuriken",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [],
+  "needs": [
+   "Double Corkscrew",
+   "Corkscrew Shuriken"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/doubleCorkscrewShuriken.mp4"
+ },
+ {
+  "id": "double-corkscrew-doubleleg",
+  "name": "Double Corkscrew Doubleleg",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [],
+  "needs": [
+   "Double Corkscrew",
+   "Corkscrew Doubleleg"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/doubleCorkscrewDoubleleg.mp4"
+ },
+ {
+  "id": "corkscrew-snapu",
+  "name": "Corkscrew Snapu",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [],
+  "needs": [
+   "Double Corkscrew",
+   "Corkscrew Swipe"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/corkscrewSnapu.mp4"
+ },
+ {
+  "id": "corkscrew-doubleleg-twist",
+  "name": "Corkscrew Doubleleg Twist",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [
+   "Horwing-Whacker"
+  ],
+  "needs": [
+   "Corkscrew Doubleleg",
+   "Double Corkscrew"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/corkscrewDoublelegTwist.mp4"
+ },
+ {
+  "id": "corkscrew-mcdirty",
+  "name": "Corkscrew McDirty",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [
+   "Corkscrew Feilong Snapu"
+  ],
+  "needs": [
+   "Corkscrew Feilong",
+   "Corkscrew Snapu"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/corkscrewMcdirty.mp4"
+ },
+ {
+  "id": "rodeo-corkscrew-twist",
+  "name": "Rodeo Corkscrew Twist",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [],
+  "needs": [
+   "Rodeo Corkscrew",
+   "Double Corkscrew"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/rodeoCorkscrewTwist.mp4"
+ },
+ {
+  "id": "rodeo-corkscrew-snapu",
+  "name": "Rodeo Corkscrew Snapu",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [],
+  "needs": [
+   "Rodeo Corkscrew",
+   "Double Corkscrew"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/rodeoCorkscrewSnapu.mp4"
+ },
+ {
+  "id": "corkscrew-kyro",
+  "name": "Corkscrew Kyro",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [
+   "Boxcutter Gyro"
+  ],
+  "needs": [
+   "Boxcutter",
+   "Double Corkscrew"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/corkscrewKyro.mp4"
+ },
+ {
+  "id": "corkscrew-sidewinder",
+  "name": "Corkscrew Sidewinder",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [
+   "Border Slicer",
+   "Boxcutter Sidewinder"
+  ],
+  "needs": [
+   "Sidewinder",
+   "Double Corkscrew"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/corkscrewSidewinder.mp4"
+ },
+ {
+  "id": "corkscrew-shuriken-kyro",
+  "name": "Corkscrew Shuriken Kyro",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [
+   "Shuriken Cutter Kyro"
+  ],
+  "needs": [
+   "Shuriken Cutter",
+   "Corkscrew Kyro"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/corkscrewShurikenKyro.mp4"
+ },
+ {
+  "id": "corkscrew-skullsnapper",
+  "name": "Corkscrew Skullsnapper",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [],
+  "needs": [
+   "Double Corkscrew"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/corkscrewSkullsnapper.mp4"
+ },
+ {
+  "id": "gainer-scissor-twist",
+  "name": "Gainer Scissor Twist",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [
+   "Gainer Scissor Snapu"
+  ],
+  "needs": [
+   "Gainer Scissor"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/gainerScissorTwist.mp4"
+ },
+ {
+  "id": "dragonfly-double-corkscrew",
+  "name": "Dragonfly Double Corkscrew",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [],
+  "needs": [
+   "Dragonfly Corkscrew",
+   "Double Corkscrew"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/dragonflyDoubleCorkscrew.mp4"
+ },
+ {
+  "id": "dragonfly-double-corkscrew-round",
+  "name": "Dragonfly Double Corkscrew Round",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [],
+  "needs": [
+   "Dragonfly Double Corkscrew"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/dragonflyDoubleCorkscrewRound.mp4"
+ },
+ {
+  "id": "peter-pan-double-corkscrew",
+  "name": "Peter Pan Double Corkscrew",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [],
+  "needs": [
+   "Corkscrew"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/peterPanDoubleCorkscrew.mp4"
+ },
+ {
+  "id": "corkscrew-snapu-hyper",
+  "name": "Corkscrew Snapu Hyper",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [],
+  "needs": [
+   "Corkscrew Snapu"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/corkscrewSnapuHyper.mp4"
+ },
+ {
+  "id": "sheep-shearer",
+  "name": "Sheep Shearer",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [
+   "Double Corkscrew Hyperhook"
+  ],
+  "needs": [
+   "Double Corkscrew",
+   "Boxcutter"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/sheepShearer.mp4"
+ },
+ {
+  "id": "double-corkscrew-shuriken-cutter",
+  "name": "Double Corkscrew Shuriken Cutter",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [],
+  "needs": [
+   "Sheep Shearer",
+   "Shuriken Cutter"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/doubleCorkscrewShurikenCutter.mp4"
+ },
+ {
+  "id": "dragonfly-double-corkscrew-hyperhook",
+  "name": "Dragonfly Double Corkscrew Hyperhook",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [
+   "Dragonfly Sheep Shearer"
+  ],
+  "needs": [
+   "Dragonfly Double Corkscrew",
+   "Double Corkscrew Hyperhook"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/dragonflyDoubleCorkscrewHyperhook.mp4"
+ },
+ {
+  "id": "double-corkscrew-wackknife",
+  "name": "Double Corkscrew Wackknife",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [],
+  "needs": [
+   "Corkscrew Wackknife",
+   "Double Corkscrew"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/doubleCorkscrewWackknife.mp4"
+ },
+ {
+  "id": "shurikane",
+  "name": "Shurikane",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [],
+  "needs": [
+   "Shuriken Cutter"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/shurikane.mp4"
+ },
+ {
+  "id": "triple-corkscrew",
+  "name": "Triple Corkscrew",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [],
+  "needs": [
+   "Double Corkscrew",
+   "Triple Full"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/tripleCorkscrew.mp4"
+ },
+ {
+  "id": "dragonfly-triple-corkscrew",
+  "name": "Dragonfly Triple Corkscrew",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [],
+  "needs": [
+   "Dragonfly Double Corkscrew",
+   "Triple Corkscrew"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/dragonflyTripleCorkscrew.mp4"
+ },
+ {
+  "id": "triple-corkscrew-round",
+  "name": "Triple Corkscrew Round",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [],
+  "needs": [
+   "Triple Corkscrew"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/tripleCorkscrewRound.mp4"
+ },
+ {
+  "id": "double-corkscrew-snapu",
+  "name": "Double Corkscrew Snapu",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [],
+  "needs": [
+   "Triple Corkscrew",
+   "Corkscrew Snapu"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/doubleCorkscrewSnapu.mp4"
+ },
+ {
+  "id": "double-corkscrew-doubleleg-twist",
+  "name": "Double Corkscrew Doubleleg Twist",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [],
+  "needs": [
+   "Triple Corkscrew",
+   "Double Corkscrew Doubleleg"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/doubleCorkscrewDoublelegTwist.mp4"
+ },
+ {
+  "id": "snatch-cannon",
+  "name": "Snatch Cannon",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [
+   "Cork-In Back-Out"
+  ],
+  "needs": [
+   "Corkscrew",
+   "Full-In Back-Out"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/snatchCannon.mp4"
+ },
+ {
+  "id": "shurikane-late-hook",
+  "name": "Shurikane Late Hook",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [
+   "Shurikane-Z"
+  ],
+  "needs": [
+   "Shurikane"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/shurikaneLateHook.mp4"
+ },
+ {
+  "id": "quad-corkscrew",
+  "name": "Quad Corkscrew",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [],
+  "needs": [
+   "Quad Full",
+   "Triple Corkscrew"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/quadCorkscrew.mp4"
+ },
+ {
+  "id": "peter-pan-corkscrew",
+  "name": "Peter Pan Corkscrew",
+  "category": "Backward Tricks",
+  "group": "Corkscrew",
+  "aka": [],
+  "needs": [],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/backward/cork/peterPanCorkscrew.mp4"
+ },
+ {
+  "id": "360-cartwheel-twist",
+  "name": "360 Cartwheel Twist",
+  "category": "Forward Tricks",
+  "group": "Frontflip",
+  "aka": [],
+  "needs": [
+   "360 Cartwheel"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/forward/frontflip/360CartwheelTwist.mp4"
+ },
+ {
+  "id": "dive-roll",
+  "name": "Dive Roll",
+  "category": "Forward Tricks",
+  "group": "Frontflip",
+  "aka": [],
+  "needs": [],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/forward/frontflip/diveRoll.mp4"
+ },
+ {
+  "id": "front-handspring",
+  "name": "Front Handspring",
+  "category": "Forward Tricks",
+  "group": "Frontflip",
+  "aka": [],
+  "needs": [],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/forward/frontflip/frontHandspring.mp4"
+ },
+ {
+  "id": "front-tuck",
+  "name": "Front Tuck",
+  "category": "Forward Tricks",
+  "group": "Frontflip",
+  "aka": [],
+  "needs": [
+   "Dive Roll"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/forward/frontflip/frontTuck.mp4"
+ },
+ {
+  "id": "russian-front",
+  "name": "Russian Front",
+  "category": "Forward Tricks",
+  "group": "Frontflip",
+  "aka": [],
+  "needs": [
+   "Front Tuck"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/forward/frontflip/russianFront.mp4"
+ },
+ {
+  "id": "front-pike",
+  "name": "Front Pike",
+  "category": "Forward Tricks",
+  "group": "Frontflip",
+  "aka": [],
+  "needs": [
+   "Front Tuck"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/forward/frontflip/frontPike.mp4"
+ },
+ {
+  "id": "front-x-out",
+  "name": "Front X-Out",
+  "category": "Forward Tricks",
+  "group": "Frontflip",
+  "aka": [],
+  "needs": [
+   "Front Tuck"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/forward/frontflip/frontXOut.mp4"
+ },
+ {
+  "id": "front-axe",
+  "name": "Front Axe",
+  "category": "Forward Tricks",
+  "group": "Frontflip",
+  "aka": [],
+  "needs": [
+   "Front Tuck"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/forward/frontflip/frontAxe.mp4"
+ },
+ {
+  "id": "superman-front",
+  "name": "Superman Front",
+  "category": "Forward Tricks",
+  "group": "Frontflip",
+  "aka": [],
+  "needs": [
+   "Front Tuck"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/forward/frontflip/supermanFront.mp4"
+ },
+ {
+  "id": "front-half",
+  "name": "Front Half",
+  "category": "Forward Tricks",
+  "group": "Frontflip",
+  "aka": [
+   "Barahni",
+   "Brandy"
+  ],
+  "needs": [
+   "Front Tuck"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/forward/frontflip/frontHalf.mp4"
+ },
+ {
+  "id": "360-dive-roll",
+  "name": "360 Dive Roll",
+  "category": "Forward Tricks",
+  "group": "Frontflip",
+  "aka": [],
+  "needs": [],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/forward/frontflip/360Diveroll.mp4"
+ },
+ {
+  "id": "handcuff-360-dive-roll",
+  "name": "Handcuff 360 Dive Roll",
+  "category": "Forward Tricks",
+  "group": "Frontflip",
+  "aka": [],
+  "needs": [
+   "360 Dive Roll"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/forward/frontflip/handcuff360DiveRoll.mp4"
+ },
+ {
+  "id": "720-dive-roll",
+  "name": "720 Dive Roll",
+  "category": "Forward Tricks",
+  "group": "Frontflip",
+  "aka": [],
+  "needs": [],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/forward/frontflip/720Diveroll.mp4"
+ },
+ {
+  "id": "front-full",
+  "name": "Front Full",
+  "category": "Forward Tricks",
+  "group": "Frontflip",
+  "aka": [],
+  "needs": [],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/forward//frontFull.mp4"
+ },
+ {
+  "id": "webster",
+  "name": "Webster",
+  "category": "Forward Tricks",
+  "group": "Webster",
+  "aka": [],
+  "needs": [
+   "Front Tuck",
+   "Aerial"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/forward/webster/webster.mp4"
+ },
+ {
+  "id": "webster-axe",
+  "name": "Webster Axe",
+  "category": "Forward Tricks",
+  "group": "Webster",
+  "aka": [],
+  "needs": [
+   "Webster"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/forward/webster/websterAxe.mp4"
+ },
+ {
+  "id": "webster-x-out",
+  "name": "Webster X-Out",
+  "category": "Forward Tricks",
+  "group": "Webster",
+  "aka": [],
+  "needs": [
+   "Webster",
+   "Front X-Out"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/forward/webster/websterXOut.mp4"
+ },
+ {
+  "id": "webster-half",
+  "name": "Webster Half",
+  "category": "Forward Tricks",
+  "group": "Webster",
+  "aka": [],
+  "needs": [
+   "Front Half"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/forward/webster/websterHalf.mp4"
+ },
+ {
+  "id": "webster-hyperhook",
+  "name": "Webster Hyperhook",
+  "category": "Forward Tricks",
+  "group": "Webster",
+  "aka": [],
+  "needs": [
+   "Webster Half"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/forward/webster/websterHyperhook.mp4"
+ },
+ {
+  "id": "janitor-flip",
+  "name": "Janitor Flip",
+  "category": "Forward Tricks",
+  "group": "Janitor",
+  "aka": [],
+  "needs": [
+   "Butterfly Kick"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/forward/janitor/janitorFlip.mp4"
+ },
+ {
+  "id": "janitor-twist",
+  "name": "Janitor Twist",
+  "category": "Forward Tricks",
+  "group": "Janitor",
+  "aka": [],
+  "needs": [
+   "Butterfly Twist"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/forward/janitor/janitorTwist.mp4"
+ },
+ {
+  "id": "rodeo-janitor-twist",
+  "name": "Rodeo Janitor Twist",
+  "category": "Forward Tricks",
+  "group": "Janitor",
+  "aka": [],
+  "needs": [
+   "Janitor Twist"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/forward/janitor/rodeoJanitorTwist.mp4"
+ },
+ {
+  "id": "janitor-scissor-twist",
+  "name": "Janitor Scissor Twist",
+  "category": "Forward Tricks",
+  "group": "Janitor",
+  "aka": [],
+  "needs": [
+   "Janitor Flip"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/forward/janitor/janitorScissorTwist.mp4"
+ },
+ {
+  "id": "butterfly-kick",
+  "name": "Butterfly Kick",
+  "category": "Inside Tricks",
+  "group": "Butterfly",
+  "aka": [],
+  "needs": [
+   "Cartwheel"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/butterfly/butterflyKick.mp4"
+ },
+ {
+  "id": "butter-knife",
+  "name": "Butter Knife",
+  "category": "Inside Tricks",
+  "group": "Butterfly",
+  "aka": [],
+  "needs": [
+   "Butterfly Kick"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/butterfly/butterKnife.mp4"
+ },
+ {
+  "id": "butterfly-kick-switch",
+  "name": "Butterfly Kick Switch",
+  "category": "Inside Tricks",
+  "group": "Butterfly",
+  "aka": [],
+  "needs": [
+   "Butterfly Kick"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/butterfly/butterflyKickSwitch.mp4"
+ },
+ {
+  "id": "butterfly-kick-switch-hyperhook",
+  "name": "Butterfly Kick Switch Hyperhook",
+  "category": "Inside Tricks",
+  "group": "Butterfly",
+  "aka": [],
+  "needs": [
+   "Butterfly Kick Switch"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/butterfly/butterflyKickSwitchHyperhook.mp4"
+ },
+ {
+  "id": "butterfly-kick-terada-grab",
+  "name": "Butterfly Kick Terada Grab",
+  "category": "Inside Tricks",
+  "group": "Butterfly",
+  "aka": [],
+  "needs": [
+   "Butter Knife"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/butterfly/butterflyKickTeradaGrab.mp4"
+ },
+ {
+  "id": "illusion-twist",
+  "name": "Illusion Twist",
+  "category": "Inside Tricks",
+  "group": "Butterfly",
+  "aka": [],
+  "needs": [
+   "Butterfly Kick",
+   "Pop 360"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/butterfly/illusionTwist.mp4"
+ },
+ {
+  "id": "butterfly-kick-scissor",
+  "name": "Butterfly Kick Scissor",
+  "category": "Inside Tricks",
+  "group": "Butterfly",
+  "aka": [],
+  "needs": [
+   "Butterfly Kick"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/butterfly/butterflyKickScissor.mp4"
+ },
+ {
+  "id": "butterfly-kick-late-hook",
+  "name": "Butterfly Kick Late Hook",
+  "category": "Inside Tricks",
+  "group": "Butterfly",
+  "aka": [],
+  "needs": [
+   "Butterfly Kick"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/butterfly/butterflyKickLateHook.mp4"
+ },
+ {
+  "id": "butterfly-kick-helicoptero",
+  "name": "Butterfly Kick Helicoptero",
+  "category": "Inside Tricks",
+  "group": "Butterfly",
+  "aka": [],
+  "needs": [
+   "Butterfly Kick",
+   "Helicoptero"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/butterfly/butterflyKickHelicoptero.mp4"
+ },
+ {
+  "id": "butterfly-twist",
+  "name": "Butterfly Twist",
+  "category": "Inside Tricks",
+  "group": "Butterfly",
+  "aka": [],
+  "needs": [
+   "Butterfly Kick"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/butterfly/butterflyTwist.mp4"
+ },
+ {
+  "id": "touchdown-butterfly-twist",
+  "name": "Touchdown Butterfly Twist",
+  "category": "Inside Tricks",
+  "group": "Butterfly",
+  "aka": [],
+  "needs": [
+   "Butterfly Twist",
+   "Touchdown Raiz"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/butterfly/touchdownButterflyTwist.mp4"
+ },
+ {
+  "id": "butterfly-twist-shuriken",
+  "name": "Butterfly Twist Shuriken",
+  "category": "Inside Tricks",
+  "group": "Butterfly",
+  "aka": [],
+  "needs": [
+   "Butterfly Twist",
+   "Pop 360 Shuriken"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/butterfly/butterflyTwistShuriken.mp4"
+ },
+ {
+  "id": "butterfly-twist-round",
+  "name": "Butterfly Twist Round",
+  "category": "Inside Tricks",
+  "group": "Butterfly",
+  "aka": [],
+  "needs": [
+   "Butterfly Twist",
+   "Backside 900"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/butterfly/butterflyTwistRound.mp4"
+ },
+ {
+  "id": "butterfly-twist-doubleleg",
+  "name": "Butterfly Twist Doubleleg",
+  "category": "Inside Tricks",
+  "group": "Butterfly",
+  "aka": [],
+  "needs": [
+   "Butterfly Twist"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/butterfly/butterflyTwistDoubleleg.mp4"
+ },
+ {
+  "id": "butterfly-kick-helicoptero-round",
+  "name": "Butterfly Kick Helicoptero Round",
+  "category": "Inside Tricks",
+  "group": "Butterfly",
+  "aka": [],
+  "needs": [
+   "Butterfly Kick Helicoptero"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/butterfly/butterflyKickHelicopteroRound.mp4"
+ },
+ {
+  "id": "butterfly-twist-double-round",
+  "name": "Butterfly Twist Double Round",
+  "category": "Inside Tricks",
+  "group": "Butterfly",
+  "aka": [],
+  "needs": [
+   "Butterfly Twist Round"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/butterfly/butterflyTwistDoubleRound.mp4"
+ },
+ {
+  "id": "butterfly-twist-twist-kick",
+  "name": "Butterfly Twist Twist-Kick",
+  "category": "Inside Tricks",
+  "group": "Butterfly",
+  "aka": [],
+  "needs": [
+   "Butterfly Twist Round"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/butterfly/butterflyTwistTwistKick.mp4"
+ },
+ {
+  "id": "butterfly-twist-hawkeye",
+  "name": "Butterfly Twist Hawkeye",
+  "category": "Inside Tricks",
+  "group": "Butterfly",
+  "aka": [],
+  "needs": [
+   "Butterfly Twist Round"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/butterfly/butterflyTwistHawkeye.mp4"
+ },
+ {
+  "id": "butterfly-twist-axe",
+  "name": "Butterfly Twist Axe",
+  "category": "Inside Tricks",
+  "group": "Butterfly",
+  "aka": [],
+  "needs": [
+   "Butterfly Twist"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/butterfly/butterflyTwistAxe.mp4"
+ },
+ {
+  "id": "sidewinder",
+  "name": "Sidewinder",
+  "category": "Inside Tricks",
+  "group": "Butterfly",
+  "aka": [],
+  "needs": [
+   "Butterfly Twist"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/butterfly/sidewinder.mp4"
+ },
+ {
+  "id": "butterfly-twist-wackknife",
+  "name": "Butterfly Twist Wackknife",
+  "category": "Inside Tricks",
+  "group": "Butterfly",
+  "aka": [],
+  "needs": [
+   "Butterfly Twist Doubleleg",
+   "Wackknife"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/butterfly/butterflyTwistWackknife.mp4"
+ },
+ {
+  "id": "butterfly-twist-hyper",
+  "name": "Butterfly Twist Hyper",
+  "category": "Inside Tricks",
+  "group": "Butterfly",
+  "aka": [],
+  "needs": [
+   "Butterfly Twist"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/butterfly/butterflyTwistHyper.mp4"
+ },
+ {
+  "id": "butterfly-twist-swipe",
+  "name": "Butterfly Twist Swipe",
+  "category": "Inside Tricks",
+  "group": "Butterfly",
+  "aka": [],
+  "needs": [
+   "Butterfly Twist Round"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/butterfly/butterflyTwistSwipe.mp4"
+ },
+ {
+  "id": "butterfly-twist-hyperhook",
+  "name": "Butterfly Twist Hyperhook",
+  "category": "Inside Tricks",
+  "group": "Butterfly",
+  "aka": [],
+  "needs": [
+   "Butterfly Twist Hyper"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/butterfly/butterflyTwistHyperhook.mp4"
+ },
+ {
+  "id": "butterfly-twist-feilong-swipe",
+  "name": "Butterfly Twist Feilong Swipe",
+  "category": "Inside Tricks",
+  "group": "Butterfly",
+  "aka": [],
+  "needs": [
+   "Butterfly Twist Swipe"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/butterfly/butterflyTwistFeilongSwipe.mp4"
+ },
+ {
+  "id": "butterfly-twist-shuriken-hyperhook",
+  "name": "Butterfly Twist Shuriken Hyperhook",
+  "category": "Inside Tricks",
+  "group": "Butterfly",
+  "aka": [],
+  "needs": [
+   "Butterfly Twist Shuriken",
+   "Butterfly Twist Hyperhook"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/butterfly/butterflyTwistShurikenHyperhook.mp4"
+ },
+ {
+  "id": "butterfly-twist-knife",
+  "name": "Butterfly Twist Knife",
+  "category": "Inside Tricks",
+  "group": "Butterfly",
+  "aka": [
+   "Butterfly Twist Jackknife",
+   "Butterfly Twist Swipeknife"
+  ],
+  "needs": [
+   "Butterfly Twist Round",
+   "Butterfly Twist Hyperhook"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/butterfly/butterflyTwistKnife.mp4"
+ },
+ {
+  "id": "butterfly-twist-round-late-round",
+  "name": "Butterfly Twist Round Late Round",
+  "category": "Inside Tricks",
+  "group": "Butterfly",
+  "aka": [],
+  "needs": [
+   "Butterfly Twist Round"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/butterfly/butterflyTwistRoundLateRound.mp4"
+ },
+ {
+  "id": "double-butterfly-twist",
+  "name": "Double Butterfly Twist",
+  "category": "Inside Tricks",
+  "group": "Butterfly",
+  "aka": [],
+  "needs": [
+   "Butterfly Twist Hyper"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/butterfly/doubleButterflyTwist.mp4"
+ },
+ {
+  "id": "touchup-double-butterfly-twist",
+  "name": "Touchup Double Butterfly Twist",
+  "category": "Inside Tricks",
+  "group": "Butterfly",
+  "aka": [],
+  "needs": [
+   "Double Butterfly Twist"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/butterfly/touchupDoubleButterflyTwist.mp4"
+ },
+ {
+  "id": "double-peter-pan-butterfly-twist",
+  "name": "Double Peter Pan Butterfly Twist",
+  "category": "Inside Tricks",
+  "group": "Butterfly",
+  "aka": [],
+  "needs": [
+   "Double Butterfly Twist"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/butterfly/doublePeterPanButterflyTwist.mp4"
+ },
+ {
+  "id": "double-butterfly-twist-round",
+  "name": "Double Butterfly Twist Round",
+  "category": "Inside Tricks",
+  "group": "Butterfly",
+  "aka": [],
+  "needs": [
+   "Butterfly Twist Round",
+   "Double Butterfly Twist"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/butterfly/doubleButterflyTwistRound.mp4"
+ },
+ {
+  "id": "butterfly-twist-snapu",
+  "name": "Butterfly Twist Snapu",
+  "category": "Inside Tricks",
+  "group": "Butterfly",
+  "aka": [],
+  "needs": [
+   "Butterfly Twist Swipe",
+   "Snapu"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/butterfly/butterflyTwistSnapu.mp4"
+ },
+ {
+  "id": "butterfly-twist-shuriken-twist",
+  "name": "Butterfly Twist Shuriken Twist",
+  "category": "Inside Tricks",
+  "group": "Butterfly",
+  "aka": [],
+  "needs": [
+   "Butterfly Twist Shuriken",
+   "Double Butterfly Twist"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/butterfly/butterflyTwistShurikenTwist.mp4"
+ },
+ {
+  "id": "butterfly-twist-doubleleg-twist",
+  "name": "Butterfly Twist Doubleleg Twist",
+  "category": "Inside Tricks",
+  "group": "Butterfly",
+  "aka": [],
+  "needs": [
+   "Butterfly Twist Doubleleg",
+   "Double Butterfly Twist"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/butterfly/butterflyTwistDoublelegTwist.mp4"
+ },
+ {
+  "id": "double-butterfly-twist-hyper",
+  "name": "Double Butterfly Twist Hyper",
+  "category": "Inside Tricks",
+  "group": "Butterfly",
+  "aka": [],
+  "needs": [
+   "Butterfly Twist"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/butterfly/doubleButterflyTwistHyper.mp4"
+ },
+ {
+  "id": "butterfly-twist-shurikane",
+  "name": "Butterfly Twist Shurikane",
+  "category": "Inside Tricks",
+  "group": "Butterfly",
+  "aka": [],
+  "needs": [
+   "Butterfly Twist Shuriken Hyperhook"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/butterfly/butterflyTwistShurikane.mp4"
+ },
+ {
+  "id": "triple-butterfly-twist",
+  "name": "Triple Butterfly Twist",
+  "category": "Inside Tricks",
+  "group": "Butterfly",
+  "aka": [],
+  "needs": [
+   "Double Butterfly Twist"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/butterfly/tripleButterflyTwist.mp4"
+ },
+ {
+  "id": "double-butterfly-twist-snapu",
+  "name": "Double Butterfly Twist Snapu",
+  "category": "Inside Tricks",
+  "group": "Butterfly",
+  "aka": [],
+  "needs": [
+   "Double Butterfly Twist",
+   "Butterfly Twist Snapu"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/butterfly/doubleButterflyTwistSnapu.mp4"
+ },
+ {
+  "id": "butterfly-twist-in",
+  "name": "Butterfly Twist-In",
+  "category": "Inside Tricks",
+  "group": "Butterfly",
+  "aka": [],
+  "needs": [
+   "Butterfly Twist"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/butterfly/butterflyTwistIn.mp4"
+ },
+ {
+  "id": "blasterscoot",
+  "name": "Blasterscoot",
+  "category": "Inside Tricks",
+  "group": "Aerial",
+  "aka": [],
+  "needs": [],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/aerial/blasterscoot.mp4"
+ },
+ {
+  "id": "kaydem",
+  "name": "Kaydem",
+  "category": "Inside Tricks",
+  "group": "Aerial",
+  "aka": [],
+  "needs": [
+   "Blasterscoot"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/aerial/kaydem.mp4"
+ },
+ {
+  "id": "cartwheel",
+  "name": "Cartwheel",
+  "category": "Inside Tricks",
+  "group": "Aerial",
+  "aka": [],
+  "needs": [],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/aerial/cartwheel.mp4"
+ },
+ {
+  "id": "cartwheel-late-swipe",
+  "name": "Cartwheel Late Swipe",
+  "category": "Inside Tricks",
+  "group": "Aerial",
+  "aka": [],
+  "needs": [
+   "Cartwheel"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/aerial/cartwheelLateSwipe.mp4"
+ },
+ {
+  "id": "roundoff",
+  "name": "Roundoff",
+  "category": "Inside Tricks",
+  "group": "Aerial",
+  "aka": [],
+  "needs": [
+   "Cartwheel"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/aerial/roundoff.mp4"
+ },
+ {
+  "id": "one-handed-cartwheel",
+  "name": "One-Handed Cartwheel",
+  "category": "Inside Tricks",
+  "group": "Aerial",
+  "aka": [],
+  "needs": [
+   "Cartwheel"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/aerial/oneHandedCartwheel.mp4"
+ },
+ {
+  "id": "palmkick",
+  "name": "Palmkick",
+  "category": "Inside Tricks",
+  "group": "Aerial",
+  "aka": [],
+  "needs": [
+   "Cartwheel"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/aerial/palmkick.mp4"
+ },
+ {
+  "id": "helicoptero",
+  "name": "Helicoptero",
+  "category": "Inside Tricks",
+  "group": "Aerial",
+  "aka": [],
+  "needs": [
+   "Cartwheel"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/aerial/helicoptero.mp4"
+ },
+ {
+  "id": "helicoptero-e-kick",
+  "name": "Helicoptero E-Kick",
+  "category": "Inside Tricks",
+  "group": "Aerial",
+  "aka": [],
+  "needs": [
+   "Helicoptero",
+   "E-Kick"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/aerial/helicopteroEKick.mp4"
+ },
+ {
+  "id": "aerial",
+  "name": "Aerial",
+  "category": "Inside Tricks",
+  "group": "Aerial",
+  "aka": [],
+  "needs": [
+   "Cartwheel",
+   "One-Handed Cartwheel"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/aerial/aerial.mp4"
+ },
+ {
+  "id": "aerial-hook",
+  "name": "Aerial Hook",
+  "category": "Inside Tricks",
+  "group": "Aerial",
+  "aka": [],
+  "needs": [
+   "Aerial",
+   "Skip Hook"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/aerial/aerialHook.mp4"
+ },
+ {
+  "id": "aerial-mega",
+  "name": "Aerial Mega",
+  "category": "Inside Tricks",
+  "group": "Aerial",
+  "aka": [],
+  "needs": [
+   "Aerial"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/aerial/aerialMega.mp4"
+ },
+ {
+  "id": "aerial-scissor",
+  "name": "Aerial Scissor",
+  "category": "Inside Tricks",
+  "group": "Aerial",
+  "aka": [],
+  "needs": [
+   "Aerial Mega"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/aerial/aerialScissor.mp4"
+ },
+ {
+  "id": "aerial-helicoptero",
+  "name": "Aerial Helicoptero",
+  "category": "Inside Tricks",
+  "group": "Aerial",
+  "aka": [],
+  "needs": [
+   "Helicoptero",
+   "Aerial Scissor"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/aerial/aerialHelicoptero.mp4"
+ },
+ {
+  "id": "macaron",
+  "name": "Macaron",
+  "category": "Inside Tricks",
+  "group": "Aerial",
+  "aka": [],
+  "needs": [
+   "Aerial"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/aerial/macaron.mp4"
+ },
+ {
+  "id": "cartwheel-twist",
+  "name": "Cartwheel Twist",
+  "category": "Inside Tricks",
+  "group": "Aerial",
+  "aka": [],
+  "needs": [
+   "Cartwheel"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/aerial/cartwheelTwist.mp4"
+ },
+ {
+  "id": "one-handed-cartwheel-twist",
+  "name": "One-Handed Cartwheel Twist",
+  "category": "Inside Tricks",
+  "group": "Aerial",
+  "aka": [],
+  "needs": [
+   "One-Handed Cartwheel"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/aerial/oneHandedCartwheelTwist.mp4"
+ },
+ {
+  "id": "one-elbow-cartwheel-twist",
+  "name": "One-Elbow Cartwheel Twist",
+  "category": "Inside Tricks",
+  "group": "Aerial",
+  "aka": [],
+  "needs": [
+   "One-Handed Cartwheel Twist"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/aerial/oneElbowCartwheelTwist.mp4"
+ },
+ {
+  "id": "palmkick-kyro",
+  "name": "Palmkick Kyro",
+  "category": "Inside Tricks",
+  "group": "Aerial",
+  "aka": [],
+  "needs": [
+   "Palmkick"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/aerial/palmkickKyro.mp4"
+ },
+ {
+  "id": "palmkick-scissor-swipe",
+  "name": "Palmkick Scissor Swipe",
+  "category": "Inside Tricks",
+  "group": "Aerial",
+  "aka": [],
+  "needs": [
+   "Palmkick"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/aerial/palmkickScissorSwipe.mp4"
+ },
+ {
+  "id": "aerial-twist",
+  "name": "Aerial Twist",
+  "category": "Inside Tricks",
+  "group": "Aerial",
+  "aka": [],
+  "needs": [
+   "Aerial",
+   "Butterfly Twist"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/aerial/aerialTwist.mp4"
+ },
+ {
+  "id": "touchdown-aerial-twist",
+  "name": "Touchdown Aerial Twist",
+  "category": "Inside Tricks",
+  "group": "Aerial",
+  "aka": [],
+  "needs": [
+   "Aerial Twist",
+   "Touchdown Raiz"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/aerial/touchdownAerialTwist.mp4"
+ },
+ {
+  "id": "aerial-twist-gumbi",
+  "name": "Aerial Twist Gumbi",
+  "category": "Inside Tricks",
+  "group": "Aerial",
+  "aka": [],
+  "needs": [
+   "Aerial Twist",
+   "Gumbi"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/aerial/aerialTwistGumbi.mp4"
+ },
+ {
+  "id": "aerial-twist-gumbi-helicoptero",
+  "name": "Aerial Twist Gumbi Helicoptero",
+  "category": "Inside Tricks",
+  "group": "Aerial",
+  "aka": [],
+  "needs": [
+   "Aerial Twist Gumbi",
+   "Helicoptero"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/aerial/aerialTwistGumbiHelicoptero.mp4"
+ },
+ {
+  "id": "aerial-twist-doubleleg",
+  "name": "Aerial Twist Doubleleg",
+  "category": "Inside Tricks",
+  "group": "Aerial",
+  "aka": [],
+  "needs": [
+   "Aerial Twist"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/aerial/aerialTwistDoubleleg.mp4"
+ },
+ {
+  "id": "aerial-sidewinder",
+  "name": "Aerial Sidewinder",
+  "category": "Inside Tricks",
+  "group": "Aerial",
+  "aka": [],
+  "needs": [
+   "Aerial",
+   "Sidewinder"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/aerial/aerialSidewinder.mp4"
+ },
+ {
+  "id": "double-aerial-twist",
+  "name": "Double Aerial Twist",
+  "category": "Inside Tricks",
+  "group": "Aerial",
+  "aka": [],
+  "needs": [
+   "Aerial Twist"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/aerial/doubleAerialTwist.mp4"
+ },
+ {
+  "id": "triple-aerial-twist",
+  "name": "Triple Aerial Twist",
+  "category": "Inside Tricks",
+  "group": "Aerial",
+  "aka": [],
+  "needs": [
+   "Double Aerial Twist"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/aerial/tripleAerialTwist.mp4"
+ },
+ {
+  "id": "scoot",
+  "name": "Scoot",
+  "category": "Inside Tricks",
+  "group": "Masterswing",
+  "aka": [],
+  "needs": [],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/masterswing/scoot.mp4"
+ },
+ {
+  "id": "masterscoot",
+  "name": "Masterscoot",
+  "category": "Inside Tricks",
+  "group": "Masterswing",
+  "aka": [],
+  "needs": [
+   "Scoot"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/masterswing/masterscoot.mp4"
+ },
+ {
+  "id": "inward-360-dive-roll",
+  "name": "Inward 360 Dive Roll",
+  "category": "Inside Tricks",
+  "group": "Masterswing",
+  "aka": [],
+  "needs": [
+   "Forward Roll"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/masterswing/inward360DiveRoll.mp4"
+ },
+ {
+  "id": "scoot-hyper",
+  "name": "Scoot Hyper",
+  "category": "Inside Tricks",
+  "group": "Masterswing",
+  "aka": [],
+  "needs": [
+   "Scoot"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/masterswing/scootHyper.mp4"
+ },
+ {
+  "id": "masterswipe",
+  "name": "Masterswipe",
+  "category": "Inside Tricks",
+  "group": "Masterswing",
+  "aka": [],
+  "needs": [
+   "Masterscoot",
+   "Cartwheel"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/masterswing/masterswipe.mp4"
+ },
+ {
+  "id": "sketchdown-raiz",
+  "name": "Sketchdown Raiz",
+  "category": "Inside Tricks",
+  "group": "Masterswing",
+  "aka": [
+   "Masterswing Valdez"
+  ],
+  "needs": [
+   "Masterscoot"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/masterswing/sketchdownRaiz.mp4"
+ },
+ {
+  "id": "masterswipe-helicoptero",
+  "name": "Masterswipe Helicoptero",
+  "category": "Inside Tricks",
+  "group": "Masterswing",
+  "aka": [
+   "Master Helicoptero"
+  ],
+  "needs": [
+   "Masterswipe",
+   "Helicoptero"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/masterswing/masterswipeHelicoptero.mp4"
+ },
+ {
+  "id": "scoot-twist",
+  "name": "Scoot Twist",
+  "category": "Inside Tricks",
+  "group": "Masterswing",
+  "aka": [
+   "Scapuswipe",
+   "Egg Roll"
+  ],
+  "needs": [
+   "Scoot"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/masterswing/scootTwist.mp4"
+ },
+ {
+  "id": "masterscoot-twist",
+  "name": "Masterscoot Twist",
+  "category": "Inside Tricks",
+  "group": "Masterswing",
+  "aka": [],
+  "needs": [
+   "Masterscoot"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/masterswing/masterscootTwist.mp4"
+ },
+ {
+  "id": "grand-master-scoot",
+  "name": "Grand Master Scoot",
+  "category": "Inside Tricks",
+  "group": "Masterswing",
+  "aka": [],
+  "needs": [
+   "Masterscoot"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/masterswing/grandMasterScoot.mp4"
+ },
+ {
+  "id": "grand-master-swipe",
+  "name": "Grand Master Swipe",
+  "category": "Inside Tricks",
+  "group": "Masterswing",
+  "aka": [],
+  "needs": [
+   "Aerial",
+   "Sideswipe",
+   "Masterswipe"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/masterswing/grandMasterSwipe.mp4"
+ },
+ {
+  "id": "grand-master-rocketboi",
+  "name": "Grand Master Rocketboi",
+  "category": "Inside Tricks",
+  "group": "Masterswing",
+  "aka": [],
+  "needs": [
+   "Grand Master Swipe",
+   "Rocketboi"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/masterswing/grandMasterRocketboi.mp4"
+ },
+ {
+  "id": "rodeo-grand-master-swipe",
+  "name": "Rodeo Grand Master Swipe",
+  "category": "Inside Tricks",
+  "group": "Masterswing",
+  "aka": [],
+  "needs": [
+   "Grand Master Swipe"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/masterswing/rodeoGrandMasterSwipe.mp4"
+ },
+ {
+  "id": "grand-master-swipeknife",
+  "name": "Grand Master Swipeknife",
+  "category": "Inside Tricks",
+  "group": "Masterswing",
+  "aka": [],
+  "needs": [
+   "Grand Master Swipe"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/masterswing/grandMasterSwipeknife.mp4"
+ },
+ {
+  "id": "grand-master-arabian",
+  "name": "Grand Master Arabian",
+  "category": "Inside Tricks",
+  "group": "Masterswing",
+  "aka": [],
+  "needs": [
+   "Arabian",
+   "Grand Master Swipe"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/masterswing/grandMasterArabian.mp4"
+ },
+ {
+  "id": "grand-master-scissor",
+  "name": "Grand Master Scissor",
+  "category": "Inside Tricks",
+  "group": "Masterswing",
+  "aka": [],
+  "needs": [
+   "Grand Master Swipe",
+   "Gainer Scissor"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/masterswing/grandMasterScissor.mp4"
+ },
+ {
+  "id": "grand-master-twist",
+  "name": "Grand Master Twist",
+  "category": "Inside Tricks",
+  "group": "Masterswing",
+  "aka": [
+   "GMT"
+  ],
+  "needs": [
+   "Grand Master Swipe",
+   "Corkscrew"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/masterswing/grandMasterTwist.mp4"
+ },
+ {
+  "id": "grand-master-twist-doubleleg",
+  "name": "Grand Master Twist Doubleleg",
+  "category": "Inside Tricks",
+  "group": "Masterswing",
+  "aka": [],
+  "needs": [
+   "Grand Master Twist",
+   "Full Doubleleg"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/masterswing/grandMasterTwistDoubleleg.mp4"
+ },
+ {
+  "id": "wrap-arabian",
+  "name": "Wrap Arabian",
+  "category": "Inside Tricks",
+  "group": "Wrap",
+  "aka": [],
+  "needs": [
+   "Arabian"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/wrap/wrapArabian.mp4"
+ },
+ {
+  "id": "wrap-arabian-scissor",
+  "name": "Wrap Arabian Scissor",
+  "category": "Inside Tricks",
+  "group": "Wrap",
+  "aka": [],
+  "needs": [
+   "Wrap Arabian",
+   "Arabian Scissor"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/wrap/wrapArabianScissor.mp4"
+ },
+ {
+  "id": "wrap-full",
+  "name": "Wrap Full",
+  "category": "Inside Tricks",
+  "group": "Wrap",
+  "aka": [],
+  "needs": [
+   "Full Twist"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/wrap/wrapFull.mp4"
+ },
+ {
+  "id": "touchdown-wrap-full",
+  "name": "Touchdown Wrap Full",
+  "category": "Inside Tricks",
+  "group": "Wrap",
+  "aka": [],
+  "needs": [
+   "Wrap Full",
+   "Touchdown Raiz"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/wrap/touchdownWrapFull.mp4"
+ },
+ {
+  "id": "wrap-full-round",
+  "name": "Wrap Full Round",
+  "category": "Inside Tricks",
+  "group": "Wrap",
+  "aka": [],
+  "needs": [
+   "Wrap Full"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/wrap/wrapFullRound.mp4"
+ },
+ {
+  "id": "wrap-full-doubleleg",
+  "name": "Wrap Full Doubleleg",
+  "category": "Inside Tricks",
+  "group": "Wrap",
+  "aka": [],
+  "needs": [
+   "Wrap Full",
+   "Full Doubleleg"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/wrap/wrapFullDoubleleg.mp4"
+ },
+ {
+  "id": "wrap-full-pike",
+  "name": "Wrap Full Pike",
+  "category": "Inside Tricks",
+  "group": "Wrap",
+  "aka": [],
+  "needs": [
+   "Wrap Full",
+   "Full Pike"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/wrap/wrapFullPike.mp4"
+ },
+ {
+  "id": "wrap-full-hyper",
+  "name": "Wrap Full Hyper",
+  "category": "Inside Tricks",
+  "group": "Wrap",
+  "aka": [],
+  "needs": [
+   "Wrap Full"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/wrap/wrapFullHyper.mp4"
+ },
+ {
+  "id": "wrap-full-swipe",
+  "name": "Wrap Full Swipe",
+  "category": "Inside Tricks",
+  "group": "Wrap",
+  "aka": [],
+  "needs": [
+   "Wrap Full",
+   "Full Swipe"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/wrap/wrapFullSwipe.mp4"
+ },
+ {
+  "id": "wrap-full-hyperhook",
+  "name": "Wrap Full Hyperhook",
+  "category": "Inside Tricks",
+  "group": "Wrap",
+  "aka": [
+   "Wraptorcutter"
+  ],
+  "needs": [
+   "Full Hyperhook",
+   "Wrap Full"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/wrap/wrapFullHyperhook.mp4"
+ },
+ {
+  "id": "wrap-full-swipeknife",
+  "name": "Wrap Full Swipeknife",
+  "category": "Inside Tricks",
+  "group": "Wrap",
+  "aka": [],
+  "needs": [
+   "Wrap Full Hyperhook",
+   "Full Swipeknife"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/wrap/wrapFullSwipeknife.mp4"
+ },
+ {
+  "id": "wrap-full-shuriken-hyperhook",
+  "name": "Wrap Full Shuriken Hyperhook",
+  "category": "Inside Tricks",
+  "group": "Wrap",
+  "aka": [
+   "Wrap Shuriken Cutter"
+  ],
+  "needs": [
+   "Shuriken Cutter",
+   "Wrap Full Hyperhook"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/wrap/wrapFullShurikenHyperhook.mp4"
+ },
+ {
+  "id": "wrap-double-full",
+  "name": "Wrap Double Full",
+  "category": "Inside Tricks",
+  "group": "Wrap",
+  "aka": [],
+  "needs": [
+   "Wrap Full",
+   "Double Full"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/wrap/wrapDoubleFull.mp4"
+ },
+ {
+  "id": "wrap-full-doubleleg-twist",
+  "name": "Wrap Full Doubleleg Twist",
+  "category": "Inside Tricks",
+  "group": "Wrap",
+  "aka": [],
+  "needs": [
+   "Wrap Double Full"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/wrap/wrapFullDoublelegTwist.mp4"
+ },
+ {
+  "id": "wrap-full-late-round",
+  "name": "Wrap Full Late Round",
+  "category": "Inside Tricks",
+  "group": "Wrap",
+  "aka": [
+   "Wrap Full Late9",
+   "Wrap Full Mega Round"
+  ],
+  "needs": [
+   "Wrap Full"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/wrap/wrapFullLateRound.mp4"
+ },
+ {
+  "id": "wrap-full-snapu",
+  "name": "Wrap Full Snapu",
+  "category": "Inside Tricks",
+  "group": "Wrap",
+  "aka": [],
+  "needs": [
+   "Wrap Full Swipe",
+   "Wrap Double Full"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/wrap/wrapFullSnapu.mp4"
+ },
+ {
+  "id": "wrap-double-full-mega",
+  "name": "Wrap Double Full Mega",
+  "category": "Inside Tricks",
+  "group": "Wrap",
+  "aka": [],
+  "needs": [
+   "Wrap Double Full"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/wrap/wrapDoubleFullMega.mp4"
+ },
+ {
+  "id": "wrap-triple-full",
+  "name": "Wrap Triple Full",
+  "category": "Inside Tricks",
+  "group": "Wrap",
+  "aka": [],
+  "needs": [
+   "Wrap Double Full",
+   "Triple Full"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/wrap/wrapTripleFull.mp4"
+ },
+ {
+  "id": "wrap-full-shurikane",
+  "name": "Wrap Full Shurikane",
+  "category": "Inside Tricks",
+  "group": "Wrap",
+  "aka": [],
+  "needs": [
+   "Wrap Full Shuriken Hyperhook"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/wrap/wrapFullShurikane.mp4"
+ },
+ {
+  "id": "wrap-double-full-snapu",
+  "name": "Wrap Double Full Snapu",
+  "category": "Inside Tricks",
+  "group": "Wrap",
+  "aka": [],
+  "needs": [
+   "Wrap Full Snapu",
+   "Wrap Triple Full"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/wrap/wrapDoubleFullSnapu.mp4"
+ },
+ {
+  "id": "takuraba",
+  "name": "Takuraba",
+  "category": "Inside Tricks",
+  "group": "Tak",
+  "aka": [
+   "Tak Arabian",
+   "Tak Front"
+  ],
+  "needs": [
+   "Arabian",
+   "Tornado"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/tak/takuraba.mp4"
+ },
+ {
+  "id": "takuraba-scissor",
+  "name": "Takuraba Scissor",
+  "category": "Inside Tricks",
+  "group": "Tak",
+  "aka": [
+   "Tak Arabian Scissor"
+  ],
+  "needs": [
+   "Takuraba",
+   "Arabian Scissor"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/tak/takurabaScissor.mp4"
+ },
+ {
+  "id": "tak-full",
+  "name": "Tak Full",
+  "category": "Inside Tricks",
+  "group": "Tak",
+  "aka": [],
+  "needs": [
+   "Cheat 900",
+   "Full Twist"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/tak/takFull.mp4"
+ },
+ {
+  "id": "touchdown-tak-full",
+  "name": "Touchdown Tak Full",
+  "category": "Inside Tricks",
+  "group": "Tak",
+  "aka": [],
+  "needs": [
+   "Tak Full",
+   "Touchdown Raiz"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/tak/touchdownTakFull.mp4"
+ },
+ {
+  "id": "tak-full-round",
+  "name": "Tak Full Round",
+  "category": "Inside Tricks",
+  "group": "Tak",
+  "aka": [
+   "Tak9"
+  ],
+  "needs": [
+   "Tak Full",
+   "Cheat 900"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/tak/takFullRound.mp4"
+ },
+ {
+  "id": "tak-rodeo-full",
+  "name": "Tak Rodeo Full",
+  "category": "Inside Tricks",
+  "group": "Tak",
+  "aka": [],
+  "needs": [
+   "Tak Full",
+   "Rodeo Full"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/tak/takRodeoFull.mp4"
+ },
+ {
+  "id": "tak-full-wackknife",
+  "name": "Tak Full Wackknife",
+  "category": "Inside Tricks",
+  "group": "Tak",
+  "aka": [],
+  "needs": [
+   "Tak Full",
+   "Full Wackknife"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/tak/takFullWackknife.mp4"
+ },
+ {
+  "id": "tak-full-swipe",
+  "name": "Tak Full Swipe",
+  "category": "Inside Tricks",
+  "group": "Tak",
+  "aka": [],
+  "needs": [
+   "Tak Full",
+   "Full Swipe"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/tak/takFullSwipe.mp4"
+ },
+ {
+  "id": "tak-full-hyperhook",
+  "name": "Tak Full Hyperhook",
+  "category": "Inside Tricks",
+  "group": "Tak",
+  "aka": [
+   "Tak10"
+  ],
+  "needs": [
+   "Tak Full",
+   "Full Hyperhook"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/tak/takFullHyperhook.mp4"
+ },
+ {
+  "id": "tak-full-shuriken-hyperhook",
+  "name": "Tak Full Shuriken Hyperhook",
+  "category": "Inside Tricks",
+  "group": "Tak",
+  "aka": [
+   "Tak Full Shuriken Cutter"
+  ],
+  "needs": [
+   "Tak Full Hyperhook"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/tak/takFullShurikenHyperhook.mp4"
+ },
+ {
+  "id": "tak-double-full",
+  "name": "Tak Double Full",
+  "category": "Inside Tricks",
+  "group": "Tak",
+  "aka": [],
+  "needs": [
+   "Tak Full",
+   "Double Full"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/tak/takDoubleFull.mp4"
+ },
+ {
+  "id": "tak-full-pizzaboy",
+  "name": "Tak Full Pizzaboy",
+  "category": "Inside Tricks",
+  "group": "Tak",
+  "aka": [
+   "Tak Full Swipe Scissor"
+  ],
+  "needs": [
+   "Tak Full"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/tak/takFullPizzaboy.mp4"
+ },
+ {
+  "id": "tak-double-full-round",
+  "name": "Tak Double Full Round",
+  "category": "Inside Tricks",
+  "group": "Tak",
+  "aka": [],
+  "needs": [
+   "Double Full Round",
+   "Tak Double Full"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/tak/takDoubleFullRound.mp4"
+ },
+ {
+  "id": "tak-double-full-touchdown",
+  "name": "Tak Double Full Touchdown",
+  "category": "Inside Tricks",
+  "group": "Tak",
+  "aka": [],
+  "needs": [
+   "Tak Double Full"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/tak/takDoubleFullTouchdown.mp4"
+ },
+ {
+  "id": "tak-full-kyro",
+  "name": "Tak Full Kyro",
+  "category": "Inside Tricks",
+  "group": "Tak",
+  "aka": [],
+  "needs": [
+   "Tak Full Hyperhook"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/tak/takFullKyro.mp4"
+ },
+ {
+  "id": "tak-double-full-hyper",
+  "name": "Tak Double Full Hyper",
+  "category": "Inside Tricks",
+  "group": "Tak",
+  "aka": [],
+  "needs": [
+   "Tak Double Full"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/tak/takDoubleFullHyper.mp4"
+ },
+ {
+  "id": "tak-double-full-hyperhook",
+  "name": "Tak Double Full Hyperhook",
+  "category": "Inside Tricks",
+  "group": "Tak",
+  "aka": [],
+  "needs": [
+   "Tak Double Full",
+   "Double Full Hyperhook"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/tak/takDoubleFullHyperhook.mp4"
+ },
+ {
+  "id": "tak-triple-full",
+  "name": "Tak Triple Full",
+  "category": "Inside Tricks",
+  "group": "Tak",
+  "aka": [],
+  "needs": [
+   "Tak Double Full",
+   "Triple Full"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/inside/tak/takTripleFull.mp4"
+ },
+ {
+  "id": "gumbi",
+  "name": "Gumbi",
+  "category": "Outside Tricks",
+  "group": "Raiz",
+  "aka": [
+   "Meia Lua De Compasso"
+  ],
+  "needs": [
+   "Cartwheel"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/raiz/gumbi.mp4"
+ },
+ {
+  "id": "reversao",
+  "name": "Reversao",
+  "category": "Outside Tricks",
+  "group": "Raiz",
+  "aka": [],
+  "needs": [
+   "Compasso"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/raiz/reversao.mp4"
+ },
+ {
+  "id": "raiz",
+  "name": "Raiz",
+  "category": "Outside Tricks",
+  "group": "Raiz",
+  "aka": [],
+  "needs": [
+   "Gumbi",
+   "Tornado"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/raiz/raiz.mp4"
+ },
+ {
+  "id": "sailor-moon",
+  "name": "Sailor Moon",
+  "category": "Outside Tricks",
+  "group": "Raiz",
+  "aka": [],
+  "needs": [
+   "Raiz"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/raiz/sailorMoon.mp4"
+ },
+ {
+  "id": "sailor-gumbi",
+  "name": "Sailor Gumbi",
+  "category": "Outside Tricks",
+  "group": "Raiz",
+  "aka": [],
+  "needs": [
+   "Gumbi",
+   "Sailor Moon"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/raiz/sailorGumbi.mp4"
+ },
+ {
+  "id": "touchdown-raiz",
+  "name": "Touchdown Raiz",
+  "category": "Outside Tricks",
+  "group": "Raiz",
+  "aka": [],
+  "needs": [
+   "Raiz"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/raiz/touchdownRaiz.mp4"
+ },
+ {
+  "id": "touchdown-raiz-roll",
+  "name": "Touchdown Raiz Roll",
+  "category": "Outside Tricks",
+  "group": "Raiz",
+  "aka": [],
+  "needs": [
+   "Touchdown Raiz"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/raiz/touchdownRaizRoll.mp4"
+ },
+ {
+  "id": "scrubba",
+  "name": "Scrubba",
+  "category": "Outside Tricks",
+  "group": "Raiz",
+  "aka": [
+   "Cactus"
+  ],
+  "needs": [
+   "Sailor Moon",
+   "Touchdown Raiz"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/raiz/scrubba.mp4"
+ },
+ {
+  "id": "sailor-moon-round",
+  "name": "Sailor Moon Round",
+  "category": "Outside Tricks",
+  "group": "Raiz",
+  "aka": [],
+  "needs": [
+   "Sailor Moon"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/raiz/sailorMoonRound.mp4"
+ },
+ {
+  "id": "sailor-moon-hawkeye",
+  "name": "Sailor Moon Hawkeye",
+  "category": "Outside Tricks",
+  "group": "Raiz",
+  "aka": [],
+  "needs": [
+   "Sailor Moon"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/raiz/sailorMoonHawkeye.mp4"
+ },
+ {
+  "id": "sailor-moon-wackknife",
+  "name": "Sailor Moon Wackknife",
+  "category": "Outside Tricks",
+  "group": "Raiz",
+  "aka": [],
+  "needs": [
+   "Sailor Moon",
+   "Wackknife"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/raiz/sailorMoonWackknife.mp4"
+ },
+ {
+  "id": "sailor-moon-reversao",
+  "name": "Sailor Moon Reversao",
+  "category": "Outside Tricks",
+  "group": "Raiz",
+  "aka": [],
+  "needs": [
+   "Sailor Moon"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/raiz/sailorMoonReversao.mp4"
+ },
+ {
+  "id": "sailor-moon-doubleleg",
+  "name": "Sailor Moon Doubleleg",
+  "category": "Outside Tricks",
+  "group": "Raiz",
+  "aka": [],
+  "needs": [
+   "Sailor Moon"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/raiz/sailorMoonDoubleleg.mp4"
+ },
+ {
+  "id": "sailor-moon-hyperhook",
+  "name": "Sailor Moon Hyperhook",
+  "category": "Outside Tricks",
+  "group": "Raiz",
+  "aka": [
+   "Sailor 7"
+  ],
+  "needs": [
+   "Sailor Moon"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/raiz/sailorMoonHyperhook.mp4"
+ },
+ {
+  "id": "sailor-moon-late-round",
+  "name": "Sailor Moon Late Round",
+  "category": "Outside Tricks",
+  "group": "Raiz",
+  "aka": [],
+  "needs": [
+   "Sailor Moon"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/raiz/sailorMoonLateRound.mp4"
+ },
+ {
+  "id": "sailor-moon-doubleleg-twist",
+  "name": "Sailor Moon Doubleleg Twist",
+  "category": "Outside Tricks",
+  "group": "Raiz",
+  "aka": [],
+  "needs": [
+   "Sailor Moon Doubleleg"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/raiz/sailorMoonDoublelegTwist.mp4"
+ },
+ {
+  "id": "raiz-reversao",
+  "name": "Raiz Reversao",
+  "category": "Outside Tricks",
+  "group": "Raiz",
+  "aka": [
+   "Raiz Scissor"
+  ],
+  "needs": [
+   "Raiz",
+   "Reversao"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/raiz/raizReversao.mp4"
+ },
+ {
+  "id": "sideswipe",
+  "name": "Sideswipe",
+  "category": "Outside Tricks",
+  "group": "Raiz",
+  "aka": [],
+  "needs": [
+   "Raiz",
+   "540"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/raiz/sideswipe.mp4"
+ },
+ {
+  "id": "touchdown-swipe",
+  "name": "Touchdown Swipe",
+  "category": "Outside Tricks",
+  "group": "Raiz",
+  "aka": [
+   "Touchdown Sideswipe"
+  ],
+  "needs": [
+   "Touchdown Raiz",
+   "Sideswipe"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/raiz/touchdownSwipe.mp4"
+ },
+ {
+  "id": "envergado",
+  "name": "Envergado",
+  "category": "Outside Tricks",
+  "group": "Raiz",
+  "aka": [],
+  "needs": [
+   "Sideswipe"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/raiz/envergado.mp4"
+ },
+ {
+  "id": "broken-touchdown-raiz",
+  "name": "Broken Touchdown Raiz",
+  "category": "Outside Tricks",
+  "group": "Raiz",
+  "aka": [],
+  "needs": [
+   "Sideswipe"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/raiz/brokenTouchdownRaiz.mp4"
+ },
+ {
+  "id": "broken-scrubba",
+  "name": "Broken Scrubba",
+  "category": "Outside Tricks",
+  "group": "Raiz",
+  "aka": [],
+  "needs": [
+   "Scrubba",
+   "Broken Touchdown Raiz"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/raiz/brokenScrubba.mp4"
+ },
+ {
+  "id": "raiz-hyperhook",
+  "name": "Raiz Hyperhook",
+  "category": "Outside Tricks",
+  "group": "Raiz",
+  "aka": [
+   "Windex"
+  ],
+  "needs": [
+   "Raiz",
+   "Cheat 720"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/raiz/raizHyperhook.mp4"
+ },
+ {
+  "id": "swipeknife",
+  "name": "Swipeknife",
+  "category": "Outside Tricks",
+  "group": "Raiz",
+  "aka": [],
+  "needs": [
+   "Sideswipe",
+   "Jackknife"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/raiz/swipeknife.mp4"
+ },
+ {
+  "id": "crackknife",
+  "name": "Crackknife",
+  "category": "Outside Tricks",
+  "group": "Raiz",
+  "aka": [
+   "Sideswipe Wackknife"
+  ],
+  "needs": [
+   "Wackknife",
+   "Sideswipe"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/raiz/crackknife.mp4"
+ },
+ {
+  "id": "swipeknife-turbo",
+  "name": "Swipeknife Turbo",
+  "category": "Outside Tricks",
+  "group": "Raiz",
+  "aka": [],
+  "needs": [
+   "Swipeknife"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/raiz/swipeknifeTurbo.mp4"
+ },
+ {
+  "id": "sideswipe-late-round",
+  "name": "Sideswipe Late Round",
+  "category": "Outside Tricks",
+  "group": "Raiz",
+  "aka": [
+   "Shadowswipe",
+   "Sideswipe Late9",
+   "Sideswipe Mega Round"
+  ],
+  "needs": [
+   "Sideswipe"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/raiz/sideswipeLateRound.mp4"
+ },
+ {
+  "id": "raiz-hyperhook-turbo",
+  "name": "Raiz Hyperhook Turbo",
+  "category": "Outside Tricks",
+  "group": "Raiz",
+  "aka": [
+   "Windex Turbo",
+   "Cheat 720 Illusion"
+  ],
+  "needs": [
+   "Raiz Hyperhook"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/raiz/raizHyperhookTurbo.mp4"
+ },
+ {
+  "id": "sideswipe-late-swipe",
+  "name": "Sideswipe Late Swipe",
+  "category": "Outside Tricks",
+  "group": "Raiz",
+  "aka": [],
+  "needs": [
+   "Sideswipe Late Round"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/raiz/sideswipeLateSwipe.mp4"
+ },
+ {
+  "id": "cheat-720-twist",
+  "name": "Cheat 720 Twist",
+  "category": "Outside Tricks",
+  "group": "Raiz",
+  "aka": [
+   "Raiz Twist"
+  ],
+  "needs": [
+   "Raiz",
+   "Butterfly Twist",
+   "Cheat 900"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/raiz/cheat720Twist.mp4"
+ },
+ {
+  "id": "sailor-moon-twist",
+  "name": "Sailor Moon Twist",
+  "category": "Outside Tricks",
+  "group": "Raiz",
+  "aka": [],
+  "needs": [
+   "Sailor Moon",
+   "Cheat 720 Twist"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/raiz/sailorMoonTwist.mp4"
+ },
+ {
+  "id": "envergado-twist",
+  "name": "Envergado Twist",
+  "category": "Outside Tricks",
+  "group": "Raiz",
+  "aka": [],
+  "needs": [
+   "Envergado"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/raiz/envergadoTwist.mp4"
+ },
+ {
+  "id": "snapu",
+  "name": "Snapu",
+  "category": "Outside Tricks",
+  "group": "Raiz",
+  "aka": [],
+  "needs": [
+   "Sideswipe"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/raiz/snapu.mp4"
+ },
+ {
+  "id": "touchdown-raiz-twist",
+  "name": "Touchdown Raiz Twist",
+  "category": "Outside Tricks",
+  "group": "Raiz",
+  "aka": [],
+  "needs": [
+   "Touchdown Raiz",
+   "Snapu"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/raiz/touchdownRaizTwist.mp4"
+ },
+ {
+  "id": "sailor-moon-snapu",
+  "name": "Sailor Moon Snapu",
+  "category": "Outside Tricks",
+  "group": "Raiz",
+  "aka": [],
+  "needs": [
+   "Sailor Moon",
+   "Snapu"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/raiz/sailorMoonSnapu.mp4"
+ },
+ {
+  "id": "rodeo-snapu",
+  "name": "Rodeo Snapu",
+  "category": "Outside Tricks",
+  "group": "Raiz",
+  "aka": [],
+  "needs": [
+   "Snapu"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/raiz/rodeoSnapu.mp4"
+ },
+ {
+  "id": "feilong-snapu",
+  "name": "Feilong Snapu",
+  "category": "Outside Tricks",
+  "group": "Raiz",
+  "aka": [
+   "McDirty"
+  ],
+  "needs": [
+   "Snapu"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/raiz/feilongSnapu.mp4"
+ },
+ {
+  "id": "cheat-720-twist-round",
+  "name": "Cheat 720 Twist Round",
+  "category": "Outside Tricks",
+  "group": "Raiz",
+  "aka": [
+   "Raiz Twist Round"
+  ],
+  "needs": [
+   "Cheat 720 Twist",
+   "Cheat 900"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/raiz/cheat720TwistRound.mp4"
+ },
+ {
+  "id": "snapu-round",
+  "name": "Snapu Round",
+  "category": "Outside Tricks",
+  "group": "Raiz",
+  "aka": [],
+  "needs": [
+   "Snapu"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/raiz/snapuRound.mp4"
+ },
+ {
+  "id": "snapu-doubleleg",
+  "name": "Snapu Doubleleg",
+  "category": "Outside Tricks",
+  "group": "Raiz",
+  "aka": [],
+  "needs": [
+   "Snapu"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/raiz/snapuDoubleleg.mp4"
+ },
+ {
+  "id": "cheat-720-twist-broken",
+  "name": "Cheat 720 Twist Broken",
+  "category": "Outside Tricks",
+  "group": "Raiz",
+  "aka": [
+   "Graham Cracker Broken"
+  ],
+  "needs": [
+   "Cheat 720 Twist"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/raiz/cheat720TwistBroken.mp4"
+ },
+ {
+  "id": "cheat-720-twist-hyperhook",
+  "name": "Cheat 720 Twist Hyperhook",
+  "category": "Outside Tricks",
+  "group": "Raiz",
+  "aka": [
+   "Graham Cracker",
+   "Raiz Twist Hyperhook"
+  ],
+  "needs": [
+   "Cheat 720 Twist",
+   "Cheat 1080"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/raiz/cheat720TwistHyperhook.mp4"
+ },
+ {
+  "id": "snapu-hyperhook",
+  "name": "Snapu Hyperhook",
+  "category": "Outside Tricks",
+  "group": "Raiz",
+  "aka": [],
+  "needs": [
+   "Snapu"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/raiz/snapuHyperhook.mp4"
+ },
+ {
+  "id": "raiz-shurikane",
+  "name": "Raiz Shurikane",
+  "category": "Outside Tricks",
+  "group": "Raiz",
+  "aka": [],
+  "needs": [
+   "Hurricane Kick"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/raiz/raizShurikane.mp4"
+ },
+ {
+  "id": "cali-roll",
+  "name": "Cali Roll",
+  "category": "Outside Tricks",
+  "group": "Raiz",
+  "aka": [
+   "Cheat 1080 Twist"
+  ],
+  "needs": [
+   "Cheat 720 Twist"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/raiz/caliRoll.mp4"
+ },
+ {
+  "id": "snapu-twist",
+  "name": "Snapu Twist",
+  "category": "Outside Tricks",
+  "group": "Raiz",
+  "aka": [
+   "Snapu Double"
+  ],
+  "needs": [
+   "Snapu"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/raiz/snapuTwist.mp4"
+ },
+ {
+  "id": "envergado-double-twist",
+  "name": "Envergado Double Twist",
+  "category": "Outside Tricks",
+  "group": "Raiz",
+  "aka": [],
+  "needs": [
+   "Envergado Twist"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/raiz/envergadoDoubleTwist.mp4"
+ },
+ {
+  "id": "raiz-in",
+  "name": "Raiz-In",
+  "category": "Outside Tricks",
+  "group": "Raiz",
+  "aka": [
+   "Raisin"
+  ],
+  "needs": [
+   "Raiz"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/raiz/raizIn.mp4"
+ },
+ {
+  "id": "doubleleg",
+  "name": "Doubleleg",
+  "category": "Outside Tricks",
+  "group": "Doubleleg",
+  "aka": [
+   "Armada Dupla"
+  ],
+  "needs": [
+   "Pop 360"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/doubleleg/doubleleg.mp4"
+ },
+ {
+  "id": "pop-tai-fighter",
+  "name": "Pop Tai Fighter",
+  "category": "Outside Tricks",
+  "group": "Doubleleg",
+  "aka": [],
+  "needs": [
+   "Pop Tornado"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/doubleleg/popTaiFighter.mp4"
+ },
+ {
+  "id": "doubleleg-rodeo",
+  "name": "Doubleleg Rodeo",
+  "category": "Outside Tricks",
+  "group": "Doubleleg",
+  "aka": [
+   "Rodeo Kim Do Kick"
+  ],
+  "needs": [
+   "Doubleleg"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/doubleleg/doublelegRodeo.mp4"
+ },
+ {
+  "id": "doubleleg-x-out",
+  "name": "Doubleleg X-Out",
+  "category": "Outside Tricks",
+  "group": "Doubleleg",
+  "aka": [
+   "Kim Do Kick"
+  ],
+  "needs": [
+   "Doubleleg"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/doubleleg/doublelegXOut.mp4"
+ },
+ {
+  "id": "doubleleg-sidekick",
+  "name": "Doubleleg Sidekick",
+  "category": "Outside Tricks",
+  "group": "Doubleleg",
+  "aka": [],
+  "needs": [
+   "Doubleleg"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/doubleleg/doublelegSidekick.mp4"
+ },
+ {
+  "id": "doubleleg-x-out-hyperhook",
+  "name": "Doubleleg X-Out Hyperhook",
+  "category": "Outside Tricks",
+  "group": "Doubleleg",
+  "aka": [],
+  "needs": [
+   "Doubleleg X-Out"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/doubleleg/doublelegXOutHyperhook.mp4"
+ },
+ {
+  "id": "pop-swipeknife",
+  "name": "Pop Swipeknife",
+  "category": "Outside Tricks",
+  "group": "Doubleleg",
+  "aka": [],
+  "needs": [
+   "Pop Swipe"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/doubleleg/popSwipeknife.mp4"
+ },
+ {
+  "id": "doubleleg-twist",
+  "name": "Doubleleg Twist",
+  "category": "Outside Tricks",
+  "group": "Doubleleg",
+  "aka": [],
+  "needs": [
+   "Doubleleg"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/doubleleg/doublelegTwist.mp4"
+ },
+ {
+  "id": "doubleleg-twist-round",
+  "name": "Doubleleg Twist Round",
+  "category": "Outside Tricks",
+  "group": "Doubleleg",
+  "aka": [],
+  "needs": [
+   "Doubleleg"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/doubleleg/doublelegTwistRound.mp4"
+ },
+ {
+  "id": "pop-snapu",
+  "name": "Pop Snapu",
+  "category": "Outside Tricks",
+  "group": "Doubleleg",
+  "aka": [],
+  "needs": [
+   "Pop Swipe"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/doubleleg/popSnapu.mp4"
+ },
+ {
+  "id": "doubleleg-double-twist",
+  "name": "Doubleleg Double Twist",
+  "category": "Outside Tricks",
+  "group": "Doubleleg",
+  "aka": [],
+  "needs": [
+   "Doubleleg Twist"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/doubleleg/doublelegDoubleTwist.mp4"
+ },
+ {
+  "id": "double-doubleleg",
+  "name": "Double Doubleleg",
+  "category": "Outside Tricks",
+  "group": "Doubleleg",
+  "aka": [],
+  "needs": [
+   "Doubleleg"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/doubleleg/doubleDoubleleg.mp4"
+ },
+ {
+  "id": "e-kick",
+  "name": "E-Kick",
+  "category": "Outside Tricks",
+  "group": "Spyder",
+  "aka": [],
+  "needs": [
+   "Palmkick"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/spyder/eKick.mp4"
+ },
+ {
+  "id": "machine",
+  "name": "Machine",
+  "category": "Outside Tricks",
+  "group": "Spyder",
+  "aka": [],
+  "needs": [],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/spyder/machine.mp4"
+ },
+ {
+  "id": "spyder",
+  "name": "Spyder",
+  "category": "Outside Tricks",
+  "group": "Spyder",
+  "aka": [
+   "Snowbubble"
+  ],
+  "needs": [],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/spyder/spyder.mp4"
+ },
+ {
+  "id": "spyder-twist",
+  "name": "Spyder Twist",
+  "category": "Outside Tricks",
+  "group": "Spyder",
+  "aka": [
+   "Snowbubble"
+  ],
+  "needs": [
+   "Spyder",
+   "Butterfly Twist"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/spyder/spyderTwist.mp4"
+ },
+ {
+  "id": "spyder-twist-round",
+  "name": "Spyder Twist Round",
+  "category": "Outside Tricks",
+  "group": "Spyder",
+  "aka": [],
+  "needs": [
+   "Spyder Twist"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/spyder/spyderTwistRound.mp4"
+ },
+ {
+  "id": "lotus-doubleleg",
+  "name": "Lotus Doubleleg",
+  "category": "Outside Tricks",
+  "group": "Lotus",
+  "aka": [],
+  "needs": [
+   "Doubleleg"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/lotus/lotusDoubleleg.mp4"
+ },
+ {
+  "id": "lotus-shuriken",
+  "name": "Lotus Shuriken",
+  "category": "Outside Tricks",
+  "group": "Lotus",
+  "aka": [],
+  "needs": [
+   "Lotus Doubleleg"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/lotus/lotusShuriken.mp4"
+ },
+ {
+  "id": "lotus-crowd-awakener",
+  "name": "Lotus Crowd Awakener",
+  "category": "Outside Tricks",
+  "group": "Lotus",
+  "aka": [],
+  "needs": [
+   "Lotus Doubleleg"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/lotus/lotusCrowdAwakener.mp4"
+ },
+ {
+  "id": "lotus-rodeo",
+  "name": "Lotus Rodeo",
+  "category": "Outside Tricks",
+  "group": "Lotus",
+  "aka": [],
+  "needs": [
+   "Lotus Doubleleg"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/lotus/lotusRodeo.mp4"
+ },
+ {
+  "id": "lotus-doubleleg-hyperhook",
+  "name": "Lotus Doubleleg Hyperhook",
+  "category": "Outside Tricks",
+  "group": "Lotus",
+  "aka": [
+   "Lotus Switchblade"
+  ],
+  "needs": [
+   "Lotus Doubleleg"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/lotus/lotusDoublelegHyperhook.mp4"
+ },
+ {
+  "id": "lotus-late-round",
+  "name": "Lotus Late Round",
+  "category": "Outside Tricks",
+  "group": "Lotus",
+  "aka": [],
+  "needs": [
+   "Lotus Doubleleg"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/lotus/lotusLateRound.mp4"
+ },
+ {
+  "id": "sideflip",
+  "name": "Sideflip",
+  "category": "Outside Tricks",
+  "group": "Sideflip",
+  "aka": [],
+  "needs": [],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/sideflip/sideflip.mp4"
+ },
+ {
+  "id": "sideflip-round",
+  "name": "Sideflip Round",
+  "category": "Outside Tricks",
+  "group": "Sideflip",
+  "aka": [],
+  "needs": [
+   "Sideflip"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/sideflip/sideflipRound.mp4"
+ },
+ {
+  "id": "double-sideflip",
+  "name": "Double Sideflip",
+  "category": "Outside Tricks",
+  "group": "Sideflip",
+  "aka": [],
+  "needs": [
+   "Sideflip"
+  ],
+  "clip_url": "https://loopkicks.s3-us-west-1.amazonaws.com/app/videos/tricktionary/individualTricks/categories/outside/sideflip/doubleSideflip.mp4"
+ }
+]

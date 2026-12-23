@@ -1,0 +1,361 @@
+# Vertical Kicks: Cheat
+
+tornado
+- Step across, eyes over your shoulder
+- Jump the instant the kicking foot plants
+- Drive free knee and both arms up
+- Turn hips over, then chamber the round
+- Snap through the target, toes pointed
+- Chest up, land on ball of foot
+
+tornado-sidekick < tornado
+- Keep your hips side-on to the target
+- Pull the kicking knee to your chest
+- Push the heel straight out, foot flat
+- Pull the knee back before landing
+
+tornado-double < tornado
+- First round early, on the way up
+- Snap back only the lower leg
+- Keep the knee high between kicks
+- Second round through, same leg
+
+tornado-hawkeye < tornado
+- Lift the inside knee across the target
+- Open your arms to stop the spin
+- Extend the leg, hook the heel back
+- Stay upright as it pulls
+
+cheat-feilong < tornado
+- Straighten the lead leg into a crescent
+- Kick it high, right across the target
+- Turn that hip out as it drops
+- Let the drop drive the round kick
+
+crowd-awakener
+- Set a tall tornado: height before twist
+- Slow the spin as you rise
+- Throw lead leg high, then the second
+- Spread wide, hold the split up top
+- Finish the kicks, then let legs drop
+
+cheat-double-hook
+- Step across, jump as you turn away
+- Throw the outside leg up on the rise
+- Fold the knee fast, keep hips turning
+- Hook the same leg again, heel through
+- Stay upright, land on the inside leg
+
+parafuso
+- Cheat step, jump just before facing target
+- Swing arms and a straight lead leg up
+- Torso upright, eyes on target
+- Snap the second leg up to meet it
+- Squeeze legs together, toes pointed
+- Open hips, push feet down to land
+
+parafuso-twist-kick < parafuso
+- Sweep across, keep the legs high
+- Open your arms to stop the turn
+- Drop the outside leg, hold inside knee up
+- Round kick back the way it came
+
+parafuso-hawkeye < parafuso
+- Sweep across, keep the legs high
+- Open your arms to stop the turn
+- Drop the outside leg away
+- Hook the inside heel back against the spin
+
+540
+- Step low and fast, eyes on target
+- Turn the takeoff foot fully before jumping
+- Drive free knee and elbow up, across
+- Leave the ground, see target, then kick
+- Turn hips over, kick right through
+- Land on ball of kicking foot
+
+wackknife
+- Set it like a 540 with a crescent
+- Hips and chest square to the target
+- Swing the inside leg across, outside to in
+- Open your arms to stop the spin
+- Switch from the hips, outside leg kicks out
+- Land on the inside leg
+
+wackknife-turbo < wackknife
+- Kick early, so both feet have time
+- Let the outside kick fall straight down
+- Bring both feet together under you
+- Land both at once, chest to your DOM
+
+wackknife-round < wackknife
+- Set higher: one more kick to fit
+- Snap the switch, small and fast
+- Drop the outside leg, inside knee up
+- Round kick through, land on the outside leg
+
+wackknife-doubleleg < wackknife
+- Set higher: one more kick to fit
+- Snap the switch, small and fast
+- Bring both legs together straight after
+- Sweep them across, then drop the feet
+
+cheat-720
+- Step across, pivot, eyes over your shoulder
+- Drive first knee and arms up at target
+- Finish the spin before you kick
+- Pump second knee to open your hips
+- Tilt back slightly, hook heel through target
+- Open arms to brake, eyes on target
+
+cheat-720-double < cheat-720
+- Straighten the outside leg on the rise
+- Fold it back fast, knee still high
+- Keep turning through the first kick
+- Hook the same leg through the target
+
+jackknife
+- Cheat step, drive first knee straight up
+- Pump second knee up and across
+- Snap the round out and back early
+- Keep the hook leg tucked until then
+- Whip head and hips round, chamber hook
+- Lean away, drive the hook through
+
+paraknife < parafuso
+- Do the doubleleg early and small
+- Fold both knees straight after it
+- Whip head and hips round to the target
+- Hook through, land on the inside leg
+
+twist-knife < jackknife
+- Let the inside knee pass the target
+- Round kick back the way it came
+- Keep the shoulders turning underneath
+- Fold it fast, then hook
+
+crowd-awakener-knife < crowd-awakener
+- Split early, on the way up
+- Snap both knees in, start turning again
+- Whip head round to the target
+- Hook through, land on the inside leg
+
+wackest-knife < wackknife
+- Set higher: one more hook to fit
+- Keep the first kicks small and fast
+- Fold the outside leg, turn hips again
+- Hook through, land on the inside leg
+
+jackknife-turbo < jackknife
+- Swing the second kick over straight
+- Open your arms to slow the turn
+- Bring the inside leg under you
+- Land both feet at once
+
+cheat-720-turbo < cheat-720
+- Kick a straight crescent, not a hook
+- Stay upright, knee to the sky
+- Swipe it down to meet the other foot
+- Land both feet at once
+
+cheat-720-shuriken < cheat-720
+- Kick a straight crescent, not a hook
+- Kick early, while still rising
+- Swing it over and straight down
+- Tuck inside leg, land on the kicking foot
+
+jackknife-shuriken < jackknife
+- Round kick earlier, leave time after it
+- Swing the outside leg over straight
+- Drive it down under your hips
+- Tuck inside leg, land on the kicking foot
+
+cheat-900
+- Step across, wait until hips face target
+- Drive knee, elbows and shoulders up together
+- Wrap arms tight, keep lead knee up
+- Spot the target again before switching legs
+- Switch about three-quarters of the way round
+- Turn hips over, snap the round
+
+cheat-900-sidekick < cheat-900
+- Switch legs a touch earlier
+- Chamber the knee high, hips side-on
+- Push the heel straight out, foot flat
+- Pull the knee back before you land
+
+cheat-900-feilong < cheat-900
+- Open slightly early to fit two kicks
+- Sweep the lead leg across, straight
+- Turn that hip out as it drops
+- Let the drop drive the round kick
+
+cheat-900-rodeo < cheat-900
+- Tuck the heels up behind you
+- Grab one ankle at the top, chest up
+- Let go as the target appears
+- Round kick through
+
+cheat-900-doubleleg < cheat-900
+- Keep the lead leg up, don't switch
+- Bring the second leg up to meet it
+- Sweep both across, toes pointed
+- Open hips, push feet down to land
+
+cheat-900-double < cheat-900
+- First round as soon as you see target
+- Snap back only the lower leg
+- Keep the knee high, keep turning
+- Second round through, same leg
+
+cheat-900-crowd-awakener < cheat-900
+- Get the spin done early
+- Open arms as you face the target
+- Throw legs wide, hold the split
+- Bring them under you late
+
+cheat-900-double-tai-fighter < cheat-900-double
+- First round early, near the top
+- Catch that foot as it snaps back
+- Keep the knee high while you hold
+- Let go, kick the second through
+
+540-gyro < 540
+- Jump hard, set tall
+- Kick through the target, not just at it
+- Wait until the kick is coming down
+- Pull the kicking leg down under you
+- Punch arms across, wrap low and tight
+- Look round last, land on the outside leg
+
+parafuso-gyro < parafuso
+- Do the doubleleg early, at the top
+- Keep the legs together as they drop
+- Feet under you, punch arms across
+- Look round last, land on the outside leg
+
+cheat-900-hyper < cheat-900
+- Kick at the top, not coming down
+- Carry the round through and down
+- Tuck the outside leg out of the way
+- Land on ball of kicking foot, still turning
+
+cheat-1080
+- Bend knees, big step, turn it fully
+- Push off hard, knee and arms up
+- Wrap tight and stay upright
+- Pump second knee high, same arm across
+- Hold the hook until the last second
+- Spot target, drive the heel through
+
+cheat-1080-double < cheat-1080
+- Straighten the outside leg on the way round
+- Fold it back fast, knee still high
+- Keep turning through the first kick
+- Hook the same leg through the target
+
+cheat-900-knife < cheat-900
+- Round kick early, at the top
+- Snap it back, don't let it hang
+- Keep the hook leg tucked until then
+- Whip head round to the target again
+- Hook through, land on the inside leg
+
+cheat-900-paraknife < cheat-900-doubleleg
+- Sweep the legs early and small
+- Fold both knees straight after
+- Whip head and hips round again
+- Hook through, land on the inside leg
+
+cheat-900-crowd-awakener-knife < cheat-900-crowd-awakener
+- Split early, on the way up
+- Snap both knees in, keep turning
+- Whip head round to the target
+- Hook through, land on the inside leg
+
+hurricane-kick
+- Step fast and powerful, upper body upright
+- Throw a straight leg up and out
+- Drive the opposite arm up as you jump
+- Keep that leg straight through every pass
+- Carry the last kick through, hips open
+
+cheat-900-double-hyper < cheat-900-double
+- Both kicks early, near the top
+- Carry the second through and down
+- Tuck the outside leg out of the way
+- Land on ball of kicking foot, still turning
+
+cheat-900-double-knife < cheat-900-double
+- Keep both rounds short and fast
+- Hold the hook leg tucked throughout
+- Whip head round after the second kick
+- Hook through, land on the inside leg
+
+540-gyroknife < 540-gyro
+- Twist faster: the hook needs room
+- Keep the outside knee high as you wrap
+- Spot the target over your shoulder
+- Hook through, land on the inside leg
+
+jackknife-1080 < jackknife
+- Set higher: one more spin to fit
+- Do the round and hook early, fast
+- Fold the hook back, pull arms in
+- Spin again, hook the same leg through
+
+cheat-1260
+- Plant with legs split, turn speed into height
+- Spot the target before you twist
+- Drive knee and arms up, wrap tight
+- Stay upright and closed for both spins
+- See target, pump outside knee, round kick
+
+cheat-1080-shuriken < cheat-1080
+- Kick a straight crescent, not a hook
+- Kick early, while still high
+- Swing it over and straight down
+- Tuck inside leg, land on the kicking foot
+
+cheat-1260-double < cheat-1260
+- Open early enough for two kicks
+- First round as soon as you see target
+- Snap back only the lower leg
+- Second round through, same leg
+
+cheat-1260-doubleleg < cheat-1260
+- Keep legs together through the spin
+- See the target, lift both legs
+- Sweep them across, toes pointed
+- Push feet down to land
+
+cheat-900-doubleleg-twist < cheat-900-doubleleg
+- Sweep early, at the top
+- Keep the legs together as they drop
+- Punch arms across, look round last
+- Land on the outside leg
+
+cheat-900-gyro < cheat-900-hyper
+- Kick at the very top, leave time
+- Wait for the kick to come down
+- Pull the kicking leg under you
+- Wrap arms low and tight, look round
+- Land on the outside leg
+
+cheat-1260-hyper < cheat-1260
+- Kick a beat earlier than usual
+- Carry the round through and down
+- Tuck the outside leg out of the way
+- Land on ball of kicking foot, still turning
+
+cheat-1440 < cheat-1080
+- Faster step, same straight-up jump
+- Stay wrapped for one more full spin
+- Let the target pass, hook next time round
+- Open arms to brake as you hook
+
+cheat-1620 < cheat-1260
+- Turn all your speed into height
+- Wrap the instant you leave the floor
+- Stay rigid: any bend kills the spin
+- Kick on the last spot, not before

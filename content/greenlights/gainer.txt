@@ -1,0 +1,172 @@
+# Gainer
+
+gainer-tuck
+- Step in, plant your jumping foot firmly
+- Drive the swing knee and both arms up
+- Push your hips forward, keep them square
+- Look straight ahead, don't lean back
+- At the top, snap both knees to your chest
+- Stay tucked until you see the floor
+
+gainer-flash
+- Jump into your takeoff foot, chest over it
+- Swing the leg and both arms up together
+- Push your hips forward with the swing leg
+- Stay grounded until the swing finishes
+- Lean back, look overhead for the floor
+- Kick the straight leg all the way down
+
+gainer-switch
+- Balance over the takeoff leg, hips square
+- Swing the leg straight up, not across you
+- Drive hips forward, keep the swing-side arm out
+- Look overhead for the floor
+- Kick the takeoff leg down, hold the other back
+- Land on the ball of your takeoff foot
+
+gainer-x-out < gainer-tuck
+- Swing higher: the split needs time
+- Instead of tucking, kick both legs wide
+- Open the arms with the legs, chest up
+- Snap the feet under you to land
+
+gainer-triple < gainer-switch
+- Swing higher: the legs pass twice
+- Switch early, as you go over the top
+- Keep both legs long, hips lifted
+- Switch back, land on the swing leg
+
+gainer-figure-4 < gainer-flash
+- Let the swing knee bend at the top
+- Cross that ankle over the other knee
+- Hold the 4 as you go over
+- Uncross early, reach the swing leg down
+
+gainer-rocketboi < gainer-flash
+- Swing higher: the pose needs time
+- Bring the second leg up into a pike
+- One hand to the opposite ankle, other reaches out
+- Let go early, reach for the floor
+
+rodeo-gainer-switch < gainer-switch
+- Swing higher: the grab needs time
+- Fold one heel up behind you, arch
+- Catch the ankle, chest open
+- Let go in time to reach the landing leg
+
+gainer-switch-hawkeye < gainer-switch
+- Switch early, as you go over the top
+- Open the arms to stop the turn
+- Lift the inside knee across you
+- Hook that heel back against the spin
+
+double-gainer < gainer-tuck
+- Swing and jump as high as you can
+- Let the hips lift before you tuck
+- Hold the shins, stay small for both flips
+- Spot the floor the second time, then open
+
+gainer-in-shant-out < gainer-flash
+- Swing up tall, set over one shoulder
+- Let the first flip tip off to the side
+- Tuck over the top, keep the hips turning
+- Drop the chest into the second flip
+- Spot the floor late, hand ready
+
+gainer-hook
+- Set like a gainer: swing leg and arms together
+- Swing the leg slightly out to the side
+- Once airborne, turn chest and hips halfway round
+- Tuck the hooking leg, find your target
+- Whip the hook through in one big circle
+- Land swing leg first, then the hooking leg
+
+dragonfly-moonkick < gainer-hook
+- Swing a straight leg, don't chamber it yet
+- Once airborne, chamber it, hips turning over
+- Side kick near the peak
+- Fold it away before the hook
+
+gainer-switch-hyperhook < gainer-switch
+- Swing higher: a kick follows the switch
+- Switch early, as you go over the top
+- Instead of landing, turn the hips over
+- Hook through, land on the inside leg
+
+gainer-arabian
+- Set like a gainer, arms straight overhead
+- Look over your shoulder, start turning early
+- Let your setup's turn carry you round
+- Grab behind the swing knee, pull it over
+- Tuck tight, like finishing a front flip
+- Open, land on bent knees
+
+touchdown-quat < gainer-arabian
+- Instead of the grab, look for the floor
+- Reach one hand down, arm long and strong
+- Load it, hips stacked above
+- Carry the legs over, finish chest up
+
+gainer-switch-half < gainer-switch
+- Switch early, as you go over the top
+- Turn the chest over as the legs pass
+- Look for the floor in front of you
+- Land facing the other way, chest up
+
+gainer-figure-4-sidekick < gainer-figure-4
+- Lean back rather than right over
+- Hit the 4 shape early
+- Push the crossed leg out, heel first
+- Fold it back in time to land
+
+gainer-scissor
+- Control the setup, reach both arms overhead
+- Swing a straight, tight leg high, turn slightly
+- Keep that leg up beside your head
+- Push the other leg down into a split
+- Keep your eyes up on your target
+- Land under yourself, knee bent, pivot out
+
+gainer-scissor-round < gainer-scissor
+- Scissor early, at the top
+- Keep turning, fold the inside knee back in
+- Lift the outside knee, turn that hip out
+- Round kick through, land on the outside leg
+
+gainer-late-round < gainer-flash
+- Swing harder: the hips keep flipping
+- Reach the outside foot down early
+- Keep the inside knee chambered as you touch
+- Snap the round kick as you land
+
+gainer-wackknife < gainer-flash
+- Swing higher: the kicks need air
+- Arms open, hips square to the target
+- Swing the inside leg across, outside to in
+- Switch from the hips, outside leg kicks out
+- Land on the inside leg
+
+gainer-helicoptero < gainer-flash
+- Swing higher: the circle needs time
+- Float upside down a moment, legs apart
+- Pull the first leg back as the other falls
+- Sweep both legs in one big circle
+- Land on the outside leg, facing your DOM
+
+crashmoon < gainer-hook
+- Kick the first hook early and small
+- Keep flipping, let the chest drop
+- Reach the inside foot down, knee soft
+- Hook the outside leg again as you land
+
+shattermoon < crashmoon
+- First hook as early as you can
+- Keep the hips turning after the late hook
+- Stay low on the ball of the foot
+- Fold the knee, hook once more
+
+gainer-scissor-swipe < gainer-scissor
+- Scissor early, at the top
+- Keep flipping past the usual landing
+- Swipe the inside leg over, hip turned over
+- Land on the kicking leg, hand ready

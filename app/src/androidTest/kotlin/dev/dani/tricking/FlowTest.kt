@@ -1,0 +1,263 @@
+package dev.dani.tricking
+
+import android.app.Activity
+import android.app.Instrumentation.ActivityResult
+import android.content.Intent
+import android.view.KeyEvent
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasStateDescription
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isHeading
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performImeAction
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToIndex
+import androidx.compose.ui.test.performTextClearance
+import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.performTouchInput
+import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.Lifecycle
+import androidx.test.platform.app.InstrumentationRegistry
+import java.io.File
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+
+class FlowTest {
+    @get:Rule val rule = createAndroidComposeRule<MainActivity>()
+    private val app get() = rule.activity.application as App
+    private val twist get() = app.catalogue.byId.getValue("butterfly-twist")
+    private val stored get() = GreenlightStore(File(app.filesDir, "greenlights.json")).edits.value
+
+    @Before @After fun forgetEdits() = app.greenlights.edits.value.keys.forEach { app.greenlights.reset(it) }
+
+    private fun type(text: String) = rule.onNodeWithContentDescription("Search tricks").performTextReplacement(text)
+    private fun onPage(name: String) = rule.onNode(isHeading() and hasText(name)).assertIsDisplayed()
+    private fun back() = rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+    private fun tapResult(name: String) = rule.onAllNodes(hasText(name) and hasClickAction() and !hasSetTextAction())[0].performClick()
+    private fun tapLink(name: String) = rule.onAllNodes(hasText(name) and hasClickAction())[0].performScrollTo().performClick()
+    /** With the back key, as the phone does it: the app must leave that key to the keyboard. */
+    private fun closeKeyboard() {
+        val open = { WindowInsetsCompat.toWindowInsetsCompat(rule.activity.window.decorView.rootWindowInsets).isVisible(WindowInsetsCompat.Type.ime()) }
+        rule.waitUntil(5_000) { open() }
+        InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
+        rule.waitUntil(5_000) { !open() }
+        rule.onNodeWithContentDescription("Clear").assertIsDisplayed() // and the search is still there
+    }
+    private fun openTwist() {
+        type("b twist")
+        rule.onAllNodes(hasText("Butterfly Twist", substring = true) and hasClickAction())[0].assertTextContains("Butterfly Twist").performClick()
+        onPage("Butterfly Twist")
+    }
+    private fun editTwist() {
+        openTwist()
+        rule.onNodeWithText("Edit").performScrollTo().performClick()
+        rule.onNodeWithText("Add").assertExists()
+    }
+    private fun field(i: Int) = rule.onAllNodesWithContentDescription("Greenlight")[i]
+    private fun fields() = rule.onAllNodesWithContentDescription("Greenlight").fetchSemanticsNodes()
+        .map { it.config.getOrNull(SemanticsProperties.EditableText)?.text }
+
+    @Test fun bTwistOpensButterflyTwistWithItsGreenlights() {
+        openTwist()
+        assertTrue(twist.greenlights.size >= 3)
+        for (cue in twist.greenlights) rule.onNodeWithText(cue).performScrollTo().assertIsDisplayed()
+    }
+
+    @Test fun prerequisitesLeadOnAndBackReturns() {
+        openTwist()
+        tapLink("Butterfly Kick")
+        onPage("Butterfly Kick")
+        back()
+        onPage("Butterfly Twist")
+        back()
+        rule.onNodeWithContentDescription("Search tricks").assertTextContains("b twist")
+    }
+
+    @Test fun aLongChainOfPrerequisitesComesBackPageByPage() {
+        val chain = generateSequence(app.catalogue.byId.getValue("double-butterfly-twist-snapu")) { t -> t.needs.firstNotNullOfOrNull { app.catalogue.byId[it.id] } }.toList()
+        assertTrue("$chain", chain.size >= 4)
+        type(chain.first().name)
+        tapResult(chain.first().name)
+        for ((_, next) in chain.zipWithNext()) tapLink(next.name).also { onPage(next.name) }
+        for (trick in chain.dropLast(1).reversed()) {
+            back()
+            onPage(trick.name)
+            if (trick.clip != null) waitForClip("${trick.name} clip", "Playing")
+        }
+    }
+
+    @Test fun aCategoryNarrowsTheList() {
+        rule.onNodeWithContentDescription("Inside Tricks").performClick()
+        rule.onNode(isHeading() and hasText("Butterfly")).assertIsDisplayed()
+        rule.onNodeWithText("Butterfly Kick").assertIsDisplayed()
+        rule.onNodeWithText("Pop Tornado").assertDoesNotExist()
+        rule.onNodeWithContentDescription("Inside Tricks").performClick() // again: everything
+        rule.onNodeWithText("Pop Tornado").assertIsDisplayed()
+    }
+
+    @Test fun aSearchThatOnlyMatchesElsewhereOffersEverywhere() {
+        rule.onNodeWithContentDescription("Inside Tricks").performClick()
+        type("cork")
+        rule.onNodeWithText("No match for “cork” in Inside Tricks").assertIsDisplayed()
+        rule.onNodeWithText("Search all categories").performClick()
+        rule.onAllNodes(hasText("Corkscrew") and hasClickAction())[0].assertIsDisplayed()
+    }
+
+    @Test fun aSearchWithNoMatchSaysSo() {
+        type("zzzqqq")
+        rule.onNodeWithText("No match for “zzzqqq”").assertIsDisplayed()
+        rule.onNodeWithText("Search all categories").assertDoesNotExist()
+        rule.onNodeWithContentDescription("Clear").performClick()
+        rule.onNodeWithText("Pop Tornado").assertIsDisplayed()
+    }
+
+    @Test fun resultsStartAtTheTopAfterScrolling() {
+        type("cork")
+        rule.onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.ScrollToIndex)).performTouchInput { down(center); repeat(8) { moveBy(androidx.compose.ui.geometry.Offset(0f, -150f)) }; up() }
+        type("b twist")
+        rule.onAllNodes(hasText("Butterfly Twist") and hasClickAction())[0].assertIsDisplayed()
+    }
+
+    @Test fun backClearsTheSearchAndTheCategoryBeforeItLeaves() {
+        rule.onNodeWithContentDescription("Inside Tricks").performClick()
+        type("b twist")
+        closeKeyboard()
+        back()
+        rule.onNodeWithContentDescription("Clear").assertDoesNotExist()
+        rule.onNodeWithText("Butterfly Kick").assertIsDisplayed() // still in Inside Tricks
+        back()
+        rule.onNodeWithText("Pop Tornado").assertIsDisplayed()
+        assertTrue(!rule.activity.isFinishing)
+    }
+
+    @Test fun tappingTheOpenTabGoesBackToTheTop() {
+        val list = rule.onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.ScrollToIndex))
+        list.performScrollToIndex(300)
+        rule.onNodeWithText("Pop Tornado").assertDoesNotExist()
+        rule.onNodeWithText("Tricks").performClick()
+        rule.onNodeWithText("Pop Tornado").assertIsDisplayed()
+    }
+
+    @Test fun anEditStaysAfterBackAndAfterReopening() {
+        editTwist()
+        field(0).performTextReplacement("Chest lower than low")
+        back()
+        rule.onNodeWithText("Chest lower than low").performScrollTo().assertIsDisplayed()
+        assertEquals(listOf("Chest lower than low") + twist.greenlights.drop(1), stored["butterfly-twist"])
+        rule.activityRule.scenario.recreate()
+        rule.onNodeWithText("Chest lower than low").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test fun textTypedJustBeforeTheAppIsClosedIsKept() {
+        editTwist()
+        rule.onNodeWithText("Add").performScrollTo().performClick()
+        field(twist.greenlights.size).performTextInput("Snap the hips")
+        rule.activityRule.scenario.moveToState(Lifecycle.State.CREATED)
+        assertEquals(twist.greenlights + "Snap the hips", stored["butterfly-twist"])
+        rule.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
+    }
+
+    @Test fun textIsKeptWhileStillTyping() { // so an update, a crash or an empty battery loses nothing
+        editTwist()
+        field(0).performTextReplacement("Chest lower than low")
+        rule.waitUntil(3_000) { stored["butterfly-twist"]?.first() == "Chest lower than low" }
+    }
+
+    @Test fun greenlightsCanBeRemovedAndResetAndTheResetUndone() {
+        editTwist()
+        val draft = twist.greenlights
+        rule.onNodeWithText("Reset").assertDoesNotExist()
+        rule.onNodeWithContentDescription("Remove “${draft[0]}”").performClick()
+        assertEquals(draft.drop(1), fields())
+        rule.onNodeWithText("Reset").performClick()
+        assertEquals(draft, fields())
+        rule.onNodeWithText("Undo reset").performClick()
+        assertEquals(draft.drop(1), fields())
+        rule.onNodeWithText("Reset").performClick()
+        back()
+        onPage("Butterfly Twist")
+        assertEquals(null, stored["butterfly-twist"])
+    }
+
+    @Test fun greenlightsCanBeDraggedIntoAnotherOrder() {
+        editTwist()
+        val (a, b, c) = twist.greenlights
+        rule.onNodeWithContentDescription("Move “$a”").performTouchInput {
+            down(center)
+            repeat(30) { moveBy(androidx.compose.ui.geometry.Offset(0f, height * 1.35f / 30)) }
+            up()
+        }
+        assertEquals(listOf(b, a, c), fields().take(3))
+        back()
+        assertEquals(listOf(b, a, c), stored.getValue("butterfly-twist").take(3))
+    }
+
+    @Test fun theClipPlaysAndPauses() {
+        openTwist()
+        waitForClip("Butterfly Twist clip", "Playing")
+        rule.onNodeWithContentDescription("Butterfly Twist clip").performClick()
+        waitForClip("Butterfly Twist clip", "Paused")
+        rule.onNodeWithContentDescription("Butterfly Twist clip").performClick()
+        waitForClip("Butterfly Twist clip", "Playing")
+    }
+
+    @Test fun aTrickWithoutAClipSaysSo() {
+        type("corkscrew hyper")
+        tapResult("Corkscrew Hyper")
+        rule.onNodeWithText("Loopkicks has no working clip for this trick.").assertIsDisplayed()
+    }
+
+    @Test fun tutorialsOpenOutsideTheApp() {
+        openTwist()
+        for ((row, link) in listOf(twist.tutorials[0].title to "watch?v=${twist.tutorials[0].id}", "Search YouTube" to "Butterfly%20Twist%20tricking%20tutorial")) {
+            val instrumentation = InstrumentationRegistry.getInstrumentation()
+            var opened: String? = null
+            val monitor = object : android.app.Instrumentation.ActivityMonitor() {
+                override fun onStartActivity(intent: Intent): ActivityResult? {
+                    if (intent.action != Intent.ACTION_VIEW) return null
+                    opened = intent.dataString
+                    return ActivityResult(Activity.RESULT_OK, null) // and do not really leave
+                }
+            }
+            instrumentation.addMonitor(monitor)
+            rule.onNodeWithText(row).performScrollTo().performClick()
+            rule.waitForIdle()
+            instrumentation.removeMonitor(monitor)
+            assertTrue("$row opened $opened", opened.orEmpty().startsWith("https://www.youtube.com/") && link in opened.orEmpty())
+        }
+    }
+
+    @Test fun theGlossaryExplainsATermAndShowsIt() {
+        rule.onNodeWithText("Glossary").performClick()
+        rule.onNode(isHeading() and hasText("Basics")).assertIsDisplayed()
+        rule.onNodeWithContentDescription("Search terms").performTextInput("hypper")
+        val hyper = app.catalogue.glossary.flatMap { it.terms }.first { it.term == "Hyper" }
+        rule.onNodeWithText(hyper.text).assertIsDisplayed()
+        rule.onAllNodes(hasText("Hyper") and hasClickAction())[0].performClick()
+        waitForClip("Hyper clip", "Playing")
+        rule.onNodeWithContentDescription("Search terms").performTextClearance()
+        rule.onNodeWithContentDescription("Search terms").performImeAction() // the keyboard covers the tabs
+        rule.onNodeWithText("Tricks").performClick()
+        rule.onNodeWithText("Pop Tornado").assertIsDisplayed()
+    }
+
+    private fun waitForClip(label: String, state: String) =
+        rule.waitUntil(10_000) { rule.onAllNodes(hasContentDescription(label) and hasStateDescription(state)).fetchSemanticsNodes().size == 1 }
+}
