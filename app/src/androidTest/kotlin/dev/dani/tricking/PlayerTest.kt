@@ -104,6 +104,20 @@ class PlayerTest {
         shows(125)
     }
 
+    @Test fun theFirstFrameComesBackAfterGoingOnFromIt() {
+        openTwist()
+        pause()
+        goTo(50)
+        goTo(0)
+        tap("Frame forward")
+        moves(0, 1)
+        tap("Frame back")
+        moves(1, -1)
+        goTo(5)
+        goTo(0)
+        assertEquals(0, still())
+    }
+
     @Test fun aStepWhilePlayingPausesFirst() {
         openTwist()
         val before = number()!!

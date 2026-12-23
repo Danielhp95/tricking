@@ -118,7 +118,9 @@ class ClipPlayer(context: Context, val clip: ClipInfo, private val start: Long =
         arrived = false
         // The first frame shown is the first one after the place, so any place between two frames will do. But the player
         // ignores a seek to the millisecond it is at: of two such places, the one further off.
-        player.seekTo(listOf(.25f, .75f).map(::before).maxBy { abs(it - player.currentPosition) })
+        val place = listOf(.25f, .75f).map(::before).maxBy { abs(it - player.currentPosition) }
+        if (place == player.currentPosition) player.seekTo(place + 1) // the first frame has only one place, so it leaves that first
+        player.seekTo(place)
     }
 
     fun hold(still: Boolean) {
