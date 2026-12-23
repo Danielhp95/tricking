@@ -48,3 +48,8 @@ private val type = Typography(
 @Composable
 fun TrickingTheme(content: @Composable () -> Unit) =
     MaterialTheme(if (isSystemInDarkTheme()) dark else light, typography = type, content = content)
+
+/** For what lies over a clip on the full screen. */
+@Composable
+fun WhiteOnBlack(content: @Composable () -> Unit) =
+    MaterialTheme(dark.copy(onSurfaceVariant = Color.White, outline = Color(0x80FFFFFF)), typography = type, content = content)
