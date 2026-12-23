@@ -63,11 +63,13 @@ class FlowTest {
     private fun tapLink(name: String) = rule.onAllNodes(hasText(name) and hasClickAction())[0].performScrollTo().performClick()
     /** With the back key, as the phone does it: the app must leave that key to the keyboard. */
     private fun closeKeyboard() {
-        val open = { WindowInsetsCompat.toWindowInsetsCompat(rule.activity.window.decorView.rootWindowInsets).isVisible(WindowInsetsCompat.Type.ime()) }
-        rule.waitUntil(5_000) { open() }
+        waitForKeyboard()
         InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
-        rule.waitUntil(5_000) { !open() }
+        waitForKeyboard(false)
         rule.onNodeWithContentDescription("Clear").assertIsDisplayed() // and the search is still there
+    }
+    private fun waitForKeyboard(open: Boolean = true) = rule.waitUntil(5_000) {
+        WindowInsetsCompat.toWindowInsetsCompat(rule.activity.window.decorView.rootWindowInsets).isVisible(WindowInsetsCompat.Type.ime()) == open
     }
     private fun openTwist() {
         type("b twist")
@@ -254,6 +256,17 @@ class FlowTest {
         editTwist()
         field(0).performTextReplacement("Chest lower than low")
         rule.waitUntil(3_000) { stored["butterfly-twist"]?.first() == "Chest lower than low" }
+    }
+
+    @Test fun aLongGreenlightStaysAboveTheKeyboardWhileTyping() {
+        editTwist()
+        repeat(10) { rule.onNodeWithText("Add").performScrollTo().performClick() }
+        waitForKeyboard()
+        val last = field(fields().size - 1)
+        for (word in "Snap the hips open and look back over the shoulder until both of the feet are down".split(' ')) {
+            last.performTextInput("$word ")
+            last.assertInSight()
+        }
     }
 
     @Test fun greenlightsCanBeRemovedAndResetAndTheResetUndone() {
