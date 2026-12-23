@@ -17,7 +17,7 @@ import androidx.compose.ui.unit.sp
 private val light = lightColorScheme(
     primary = Color(0xFFB4441E), onPrimary = Color.White,
     primaryContainer = Color(0xFFF4E5DF), onPrimaryContainer = Color(0xFFB4441E), // whatever is picked or switched on
-    secondary = Color(0xFFC83700), // a link in a line of text, more vivid than the buttons because grey words stand beside it
+    secondary = Color(0xFFD33000), // a link in a line of text, more vivid than the buttons because grey words stand beside it
     tertiary = Color(0xFF7A4219), // the names over a list
     background = Color(0xFFF6F5F1), onBackground = Color(0xFF1D1C1A),
     surface = Color.White, onSurface = Color(0xFF1D1C1A),
@@ -27,7 +27,7 @@ private val light = lightColorScheme(
 private val dark = darkColorScheme(
     primary = Color(0xFFF0895C), onPrimary = Color(0xFF1B0E07),
     primaryContainer = Color(0xFF3A2A23), onPrimaryContainer = Color(0xFFF0895C),
-    secondary = Color(0xFFFF7734),
+    secondary = Color(0xFFFF6A12),
     tertiary = Color(0xFFE3B48A),
     background = Color(0xFF131312), onBackground = Color(0xFFEDEBE7),
     surface = Color(0xFF1C1B1A), onSurface = Color(0xFFEDEBE7),
