@@ -39,7 +39,8 @@
           sdk = sdkFor emulator;
           home = "${sdk}/libexec/android-sdk";
         in pkgs.mkShell {
-          packages = [ jdk gradle sdk ];
+          # Python and ffmpeg are for tools/, the rest for the app.
+          packages = [ jdk gradle sdk pkgs.python3 pkgs.ffmpeg-headless ];
           JAVA_HOME = jdk.home;
           ANDROID_HOME = home;
           ANDROID_SDK_ROOT = home;
