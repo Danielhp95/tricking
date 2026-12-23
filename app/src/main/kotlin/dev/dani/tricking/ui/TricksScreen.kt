@@ -15,7 +15,9 @@ import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -60,7 +62,7 @@ fun TricksScreen(catalogue: Catalogue, search: Search<Trick>, list: LazyListStat
         } else LazyColumn(Modifier.fillMaxSize(), list, PaddingValues(bottom = 24.dp)) {
             if (searching) items(found, { it.id }) { TrickRow(it, it.category.takeIf { category == null }, open) }
             else for ((group, tricks) in found.groupBy { it.category to it.group }) {
-                stickyHeader(group.toString()) { StickyHeading(if (category == null) "${group.first} · ${group.second}" else group.second) }
+                stickyHeader(group.toString()) { StickyHeading(if (category == null) dotted(group.first, group.second) else group.second) }
                 items(tricks, { it.id }) { TrickRow(it, null, open) }
             }
         }
@@ -98,7 +100,7 @@ fun TrickRow(trick: Trick, category: String?, open: (Trick) -> Unit) = Row(
 }
 
 @Composable
-private fun NoMatch(query: String, category: String?, elsewhere: Boolean, everywhere: () -> Unit) = Column(Modifier.padding(vertical = 16.dp)) {
-    Quiet("No match for “${query.trim().take(40)}”" + (category?.let { " in $it" } ?: ""), Modifier.padding(horizontal = EDGE))
+private fun NoMatch(query: String, category: String?, elsewhere: Boolean, everywhere: () -> Unit) = Column(Modifier.verticalScroll(rememberScrollState()).padding(vertical = 16.dp)) {
+    Quiet("No match for ${quoted(query)}" + (category?.let { " in $it" } ?: ""), Modifier.padding(horizontal = EDGE))
     if (elsewhere) WordTap("Search all categories", tap = everywhere)
 }

@@ -38,6 +38,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.foundation.text.modifiers.TextAutoSizeLayoutScope
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -72,6 +74,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
@@ -80,9 +83,13 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.sp
 import dev.dani.tricking.R
 import kotlinx.coroutines.launch
 
@@ -154,6 +161,9 @@ fun SearchField(query: String, hint: String, back: (() -> Unit)? = null, change:
     }
 }
 
+/** What was typed, as a line says it back: any name in full, and longer text with a sign that it goes on. */
+fun quoted(query: String) = query.trim().let { "“${if (it.length > 60) it.take(60).trimEnd() + "…" else it}”" }
+
 /** Touches stay here and don't go through to what lies behind. */
 fun Modifier.keepsTouches() = pointerInput(Unit) {}
 
@@ -192,12 +202,15 @@ fun StickyHeading(text: String) = Text(
 fun Quiet(text: String, modifier: Modifier = Modifier) =
     Text(text, modifier, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
 
+/** Two things with a dot between them. Where the line breaks, the dot stays on the first. */
+fun dotted(first: String, second: String) = "$first\u00A0· $second"
+
 /** A word to tap, such as Edit, with room around it for a finger. */
 @Composable
-fun WordTap(text: String, modifier: Modifier = Modifier, tap: () -> Unit) = Box(
+fun WordTap(text: String, modifier: Modifier = Modifier, align: TextAlign = TextAlign.Start, tap: () -> Unit) = Box(
     modifier.heightIn(min = 48.dp).clickable(role = Role.Button, onClick = tap).padding(horizontal = EDGE),
     Alignment.CenterStart,
-) { Text(text, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge) }
+) { Text(text, color = MaterialTheme.colorScheme.primary, textAlign = align, style = MaterialTheme.typography.labelLarge) }
 
 /** A line of text with [link] in it, coloured to show that it can be tapped. */
 @Composable
@@ -220,7 +233,7 @@ fun LinkLine(before: String, link: String, does: String, modifier: Modifier = Mo
 fun HeadingAnd(text: String, action: String, tap: () -> Unit) =
     Row(Modifier.fillMaxWidth().padding(top = 12.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
         Heading(text, Modifier.padding(start = EDGE))
-        WordTap(action, tap = tap)
+        WordTap(action, align = TextAlign.End, tap = tap)
     }
 
 /** Where the system's bars and the camera are, also while the bars are hidden. */
@@ -240,6 +253,15 @@ fun OverPage(content: @Composable () -> Unit) {
         over = content
         onDispose { over = null }
     }
+}
+
+/** The largest size at which a name fits its room in the bar with every word whole. */
+private data object WholeWords : TextAutoSize {
+    override fun TextAutoSizeLayoutScope.getFontSize(constraints: Constraints, text: AnnotatedString) =
+        (17 downTo 9).map { it.sp }.find { size ->
+            val lines = performLayout(constraints, text, size)
+            !lines.hasVisualOverflow && !lines.isLineEllipsized(lines.lineCount - 1) && (1 until lines.lineCount).all { text[lines.getLineStart(it) - 1] == ' ' }
+        } ?: 9.sp
 }
 
 /** A page over the main screens. Its title moves up into the bar once it has scrolled away, and its text runs on under the gesture bar. */
@@ -267,8 +289,9 @@ private fun UncoveredPage(title: String, back: () -> Unit, action: @Composable (
         Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(start = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             IconTap(R.drawable.ic_back, "Back", tap = back)
             Text( // a screen reader has the title below, scrolled away or not
-                title, Modifier.weight(1f).padding(horizontal = 6.dp).graphicsLayer { alpha = inBar }.clearAndSetSemantics {},
-                color = colors.onBackground, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                title, Modifier.weight(1f).heightIn(max = 56.dp).padding(horizontal = 6.dp).graphicsLayer { alpha = inBar }.semantics { hideFromAccessibility() },
+                color = colors.onBackground, style = MaterialTheme.typography.titleMedium.copy(lineHeight = 1.2.em),
+                autoSize = WholeWords, maxLines = 2, overflow = TextOverflow.Ellipsis,
             )
             action()
         }

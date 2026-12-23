@@ -64,11 +64,13 @@ class FlowTest {
     private fun tapLink(name: String) = rule.onAllNodes(hasText(name) and hasClickAction())[0].performScrollTo().performClick()
     /** With the back key, as the phone does it: the app must leave that key to the keyboard. */
     private fun closeKeyboard() {
-        val open = { WindowInsetsCompat.toWindowInsetsCompat(rule.activity.window.decorView.rootWindowInsets).isVisible(WindowInsetsCompat.Type.ime()) }
-        rule.waitUntil(5_000) { open() }
+        waitForKeyboard()
         InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
-        rule.waitUntil(5_000) { !open() }
+        waitForKeyboard(false)
         rule.onNodeWithContentDescription("Clear").assertIsDisplayed() // and the search is still there
+    }
+    private fun waitForKeyboard(open: Boolean = true) = rule.waitUntil(5_000) {
+        WindowInsetsCompat.toWindowInsetsCompat(rule.activity.window.decorView.rootWindowInsets).isVisible(WindowInsetsCompat.Type.ime()) == open
     }
     private fun openTwist() {
         type("b twist")
@@ -191,6 +193,20 @@ class FlowTest {
         rule.onNodeWithText("Pop Tornado").assertIsDisplayed()
     }
 
+    @Test fun aLongSearchWithNoMatchIsShownWholeOrVisiblyCut() {
+        val long = List(4) { "zzzqqq xxxjjj" }.joinToString(" ") // longer than any name
+        for (field in listOf("Search tricks", "Search terms")) {
+            if (field == "Search terms") rule.onNodeWithText("Glossary").performClick()
+            val search = rule.onNodeWithContentDescription(field)
+            search.performTextReplacement(long)
+            rule.onNodeWithText("No match for “$long”").assertIsDisplayed()
+            search.performTextReplacement("$long $long")
+            rule.onNodeWithText("No match for “$long", substring = true).assertTextContains("…”", substring = true)
+            search.performTextClearance()
+            search.performImeAction() // the keyboard covers the tabs
+        }
+    }
+
     @Test fun resultsStartAtTheTopAfterScrolling() {
         type("cork")
         rule.onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.ScrollToIndex)).performTouchInput { down(center); repeat(8) { moveBy(androidx.compose.ui.geometry.Offset(0f, -150f)) }; up() }
@@ -241,6 +257,17 @@ class FlowTest {
         editTwist()
         field(0).performTextReplacement("Chest lower than low")
         rule.waitUntil(3_000) { stored["butterfly-twist"]?.first() == "Chest lower than low" }
+    }
+
+    @Test fun aLongGreenlightStaysAboveTheKeyboardWhileTyping() {
+        editTwist()
+        repeat(10) { rule.onNodeWithText("Add").performScrollTo().performClick() }
+        waitForKeyboard()
+        val last = field(fields().size - 1)
+        for (word in "Snap the hips open and look back over the shoulder until both of the feet are down".split(' ')) {
+            last.performTextInput("$word ")
+            last.assertInSight()
+        }
     }
 
     @Test fun greenlightsCanBeRemovedAndResetAndTheResetUndone() {
@@ -391,10 +418,6 @@ class FlowTest {
         rule.onNode(hasText("From ", substring = true)).assertInSight()
     }
 
-    /** How much of the height is cut off by the screen's edge, a bar or the keyboard. */
-    private fun SemanticsNode.hidden() = size.height - boundsInRoot.height.roundToInt()
-    private fun SemanticsNodeInteraction.assertInSight() = assertEquals("pixels out of sight", 0, fetchSemanticsNode().hidden())
-
     /** The link a tap on [row] opens. */
     private fun linkOf(row: String): String {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
@@ -416,3 +439,7 @@ class FlowTest {
     private fun waitForClip(label: String, state: String) =
         rule.waitUntil(10_000) { rule.onAllNodes(hasContentDescription(label) and hasStateDescription(state)).fetchSemanticsNodes().size == 1 }
 }
+
+/** How much of the height is cut off by the screen's edge, a bar or the keyboard. */
+private fun SemanticsNode.hidden() = size.height - boundsInRoot.height.roundToInt()
+internal fun SemanticsNodeInteraction.assertInSight() = assertEquals("pixels out of sight", 0, fetchSemanticsNode().hidden())

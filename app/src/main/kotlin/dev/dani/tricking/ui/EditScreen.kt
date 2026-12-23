@@ -10,8 +10,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -55,7 +55,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 
 private class Line(val key: Int, text: String) {
-    var text by mutableStateOf(text)
+    val field = TextFieldState(text)
+    val text get() = field.text.toString()
     val focus = FocusRequester()
     var height = 0
 }
@@ -188,13 +189,13 @@ private fun LineRow(line: Line, lines: Lines) {
                 },
                 Alignment.Center,
             ) { Icon(painterResource(R.drawable.ic_drag), null, tint = colors.onSurfaceVariant) }
-            BasicTextField(
-                line.text, { line.text = it },
+            BasicTextField( // with a state of its own, because then the cursor stays above the keyboard
+                line.field,
                 Modifier.weight(1f).focusRequester(line.focus).padding(vertical = 14.dp).semantics { contentDescription = "Greenlight" },
                 textStyle = MaterialTheme.typography.bodyLarge.copy(color = colors.onBackground, lineBreak = LineBreak.Simple), // words stay put while typing
                 cursorBrush = SolidColor(colors.primary),
                 keyboardOptions = KeyboardOptions(KeyboardCapitalization.Sentences, imeAction = ImeAction.Next),
-                keyboardActions = KeyboardActions { lines.next(line) },
+                onKeyboardAction = { lines.next(line) },
             )
             IconTap(R.drawable.ic_close, "Remove “${line.text}”", Modifier.padding(end = 6.dp)) { lines.remove(line) }
         }
