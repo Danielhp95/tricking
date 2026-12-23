@@ -13,6 +13,7 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
@@ -29,6 +30,7 @@ import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -219,6 +221,11 @@ class FlowTest {
         }
     }
 
+    @Test fun resultsAreNamesAlone() {
+        type("cork")
+        rule.onAllNodesWithText("Backward").assertCountEquals(1) // the category to choose
+    }
+
     @Test fun resultsStartAtTheTopAfterScrolling() {
         type("cork")
         rule.onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.ScrollToIndex)).performTouchInput { down(center); repeat(8) { moveBy(androidx.compose.ui.geometry.Offset(0f, -150f)) }; up() }
@@ -295,7 +302,8 @@ class FlowTest {
         editTwist()
         val draft = twist.greenlights
         rule.onNodeWithText("Reset").assertDoesNotExist()
-        rule.onNodeWithContentDescription("Remove “${draft[0]}”").performClick()
+        rule.onNodeWithContentDescription("Move “${draft[0]}”").assertHeightIsAtLeast(48.dp)
+        rule.onNodeWithContentDescription("Remove “${draft[0]}”").assertTouchHeightIsEqualTo(48.dp).performClick()
         assertEquals(draft.drop(1), fields())
         rule.onNodeWithText("Reset").performClick()
         assertEquals(draft, fields())

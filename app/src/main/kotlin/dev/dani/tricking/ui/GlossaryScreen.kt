@@ -74,7 +74,7 @@ private fun TermRow(term: Term, trick: Trick?, watched: Boolean, open: (Trick) -
         shown = watched
     }
     Column(Modifier.fillMaxWidth().then(if (term.clip != null) Modifier.clickable(onClickLabel = if (watched) "Hide clip" else "Show clip", onClick = tap) else Modifier)) {
-        Row(Modifier.padding(horizontal = EDGE, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.padding(horizontal = EDGE, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(term.term, color = MaterialTheme.colorScheme.onBackground, style = MaterialTheme.typography.titleMedium)
                 Quiet(term.text)

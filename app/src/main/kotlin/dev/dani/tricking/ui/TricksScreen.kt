@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -29,7 +28,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -66,10 +64,10 @@ fun TricksScreen(catalogue: Catalogue, search: Search<Trick>, list: LazyListStat
         if (found.isEmpty()) {
             NoMatch(query, category, elsewhere = category != null && search.find(query).isNotEmpty()) { show(query, null) }
         } else LazyColumn(Modifier.fillMaxSize(), list, PaddingValues(bottom = 24.dp)) {
-            if (searching) items(found, { it.id }) { TrickRow(it, it.category.takeIf { category == null }, open) }
+            if (searching) items(found, { it.id }) { TrickRow(it, open) }
             else for ((group, tricks) in found.groupBy { it.category to it.group }) {
                 stickyHeader(group.toString()) { StickyHeading(if (category == null) dotted(group.first, group.second) else group.second) }
-                items(tricks, { it.id }) { TrickRow(it, null, open) }
+                items(tricks, { it.id }) { TrickRow(it, open) }
             }
         }
     }
@@ -97,13 +95,11 @@ private fun Categories(all: List<Category>, chosen: String?, choose: (String?) -
 }
 
 @Composable
-fun TrickRow(trick: Trick, category: String?, open: (Trick) -> Unit) = Row(
-    Modifier.fillMaxWidth().clickable { open(trick) }.heightIn(min = 48.dp).padding(horizontal = EDGE, vertical = 10.dp),
-    verticalAlignment = Alignment.CenterVertically,
-) {
-    Text(trick.name, Modifier.weight(1f), color = MaterialTheme.colorScheme.onBackground, style = MaterialTheme.typography.bodyLarge)
-    if (category != null) Quiet(short(category), Modifier.padding(start = 12.dp))
-}
+fun TrickRow(trick: Trick, open: (Trick) -> Unit) = Text(
+    trick.name,
+    Modifier.fillMaxWidth().clickable { open(trick) }.heightIn(min = 48.dp).wrapContentHeight().padding(horizontal = EDGE, vertical = 10.dp),
+    color = MaterialTheme.colorScheme.onBackground, style = MaterialTheme.typography.bodyLarge,
+)
 
 @Composable
 private fun NoMatch(query: String, category: String?, elsewhere: Boolean, everywhere: () -> Unit) = Column(Modifier.verticalScroll(rememberScrollState()).padding(vertical = 16.dp)) {

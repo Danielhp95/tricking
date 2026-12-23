@@ -196,7 +196,7 @@ fun Heading(text: String, modifier: Modifier = Modifier) = Text(
 @Composable
 fun StickyHeading(text: String) = Text(
     text,
-    Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background).padding(start = EDGE, end = EDGE, top = 14.dp, bottom = 6.dp).semantics { heading() },
+    Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background).padding(start = EDGE, end = EDGE, top = 12.dp, bottom = 4.dp).semantics { heading() },
     color = MaterialTheme.colorScheme.tertiary, style = MaterialTheme.typography.labelLarge,
 )
 
