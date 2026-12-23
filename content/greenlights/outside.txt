@@ -10,7 +10,7 @@ gumbi
 
 reversao
 - Turn in like a compasso, eyes down
-- Plant one strong hand beside your foot
+- Plant one hand by your foot, then the other
 - Kick the heel over the top, leg straight
 - Let the second leg follow, hips arched
 - Land on the first leg, press the floor
@@ -26,7 +26,7 @@ raiz
 
 sailor-moon
 - Step short, wound up like a hook kick
-- Plant the first hand, in line with foot
+- Plant the inside hand, in line with foot
 - Kick the heel back first, then turn hips
 - Push off hand and foot together
 - Hips forward, arched; find the floor
@@ -76,6 +76,7 @@ sailor-moon-wackknife < sailor-moon
 - Stop the spin, hips square to target
 - Swing the inside leg across first
 - Switch from the hips, outside leg kicks out
+- Land on the inside leg
 
 sailor-moon-reversao < sailor-moon
 - Send the swing leg over and leave it
@@ -298,8 +299,8 @@ cali-roll < cheat-720-twist
 - Open late, land on the outside leg
 
 snapu-twist < snapu
-- Swipe as early and small as possible
 - Set higher: two twists to fit
+- Swipe as early and small as possible
 - Wrap hard, ankles crossed, squeeze
 - Stay wrapped past the first floor spot
 
@@ -325,7 +326,7 @@ doubleleg
 - Past the target, open your hips and stand
 
 pop-tai-fighter
-- Punch off both feet, jump up first
+- Pop off both feet, jump up first
 - Lean back, sweep the outside leg across
 - Catch the inside foot as you turn
 - Hold it until you face the target
@@ -359,7 +360,7 @@ doubleleg-x-out-hyperhook < doubleleg-x-out
 - Hook through, land on the inside leg
 
 pop-swipeknife < swipeknife
-- Punch off both feet, up not across
+- Pop off both feet, up not across
 - Lean back as the chest turns
 - Swipe early, while still rising
 - Turn harder: a pop gives less spin
@@ -379,7 +380,7 @@ doubleleg-twist-round < doubleleg-twist
 - Round kick through, land on the outside leg
 
 pop-snapu < snapu
-- Punch off both feet, up not across
+- Pop off both feet, up not across
 - Lean back as the chest turns
 - Swipe early and small
 - Snap in at once: a pop gives less spin
@@ -412,7 +413,7 @@ machine
 - Come up into backside stance
 
 spyder
-- Feet shoulder width, fold forward
+- Step in like a raiz, fold forward
 - Drive the swing leg back and up diagonally
 - Swing the chest the opposite way, jump
 - Stay flat, like a tabletop

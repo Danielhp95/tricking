@@ -87,9 +87,9 @@ rocketboi-round < rocketboi
 
 arabian-axe < arabian
 - Open early, one leg straight
-- Chop that heel down ahead of you
-- Keep the other knee tucked
-- Land on the kicking foot, step out
+- Reach the other foot down to land first
+- Chop the straight leg down as you land
+- Step out, chest up
 
 arabian-scissor < arabian
 - Set higher: the legs need time
@@ -123,7 +123,7 @@ dragonfly-hyperhook < flash-knife
 - Then let the hook go
 
 terada-grab
-- Set and kick like a flash kick
+- Set like an arabian, inside leg leading
 - Turn the trailing leg in like a hook kick
 - Crunch over your side, reach for that leg
 - Grab it with both hands near the peak

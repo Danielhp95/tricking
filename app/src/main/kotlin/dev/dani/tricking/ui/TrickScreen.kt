@@ -25,51 +25,53 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import dev.dani.tricking.Catalogue
-import dev.dani.tricking.Need
 import dev.dani.tricking.Trick
 import dev.dani.tricking.Tutorial
 
 @Composable
-fun TrickScreen(trick: Trick, catalogue: Catalogue, greenlights: List<String>, open: (String) -> Unit, edit: () -> Unit, back: () -> Unit) = Page(trick.name, back) {
+fun TrickScreen(trick: Trick, catalogue: Catalogue, greenlights: List<String>, open: (String) -> Unit, inGraph: () -> Unit, edit: () -> Unit, back: () -> Unit) = Page(
+    trick.name, back, action = { WordTap("See in graph", tap = inGraph) },
+) {
     Quiet("${trick.category} · ${trick.group}", Modifier.padding(horizontal = EDGE, vertical = 2.dp))
     if (trick.aka.isNotEmpty()) Quiet("Also: " + trick.aka.joinToString(", "), Modifier.padding(horizontal = EDGE))
 
     if (trick.clip != null) ClipWithRow(trick.clip, "${trick.name} clip", Modifier.padding(top = 14.dp))
     else Quiet("Loopkicks has no working clip for this trick.", Modifier.padding(start = EDGE, end = EDGE, top = 20.dp))
+    if (trick.about.isNotEmpty()) Quiet(trick.about, Modifier.padding(start = EDGE, end = EDGE, top = 14.dp))
+    val context = LocalContext.current
+    LinkLine("From ", "Loopkicks", "Open the site") { context.openLink("https://www.loopkickstricking.com/tricks/${trick.id}") }
 
-    if (trick.needs.isNotEmpty()) {
-        Heading("Prerequisites", Modifier.padding(start = EDGE, end = EDGE, top = 22.dp, bottom = 8.dp))
-        Prerequisites(trick.needs, open)
-    }
+    TrickLinks("Prerequisites", trick.needs.map { it.name to it.id }, open)
     HeadingAnd("Greenlights", "Edit", edit)
     Greenlights(greenlights, catalogue.byId[trick.base], open)
-    val context = LocalContext.current
     HeadingAnd("Tutorials", "Search YouTube") {
         context.openLink("https://www.youtube.com/results?search_query=" + Uri.encode("${trick.name} tricking tutorial"))
     }
-    Tutorials(trick, catalogue.taught(trick)) { context.openLink("https://www.youtube.com/watch?v=${it.id}") }
+    Tutorials(trick, catalogue.taught(trick), open) { context.openLink("https://www.youtube.com/watch?v=${it.id}") }
+    TrickLinks("Follow-ups", catalogue.followUps(trick).map { it.name to it.id }, open)
 }
 
+/** A button to each of [tricks], given by name and id. Without any, the heading is not there either. */
 @Composable
-private fun Prerequisites(needs: List<Need>, open: (String) -> Unit) = FlowRow(
-    Modifier.padding(horizontal = EDGE), Arrangement.spacedBy(8.dp), Arrangement.spacedBy(8.dp),
-) {
-    for (need in needs) {
-        val pill = Modifier.heightIn(min = 48.dp)
-        if (need.id == null) Quiet(need.name, pill.wrapContentHeight().padding(horizontal = 4.dp)) // the site has no page for it
-        else Text(
-            need.name,
-            pill.clip(CORNERS).background(MaterialTheme.colorScheme.surface).border(1.dp, MaterialTheme.colorScheme.outline, CORNERS)
-                .clickable(role = Role.Button) { open(need.id) }.wrapContentHeight().padding(horizontal = 16.dp, vertical = 8.dp),
-            color = MaterialTheme.colorScheme.onBackground, style = MaterialTheme.typography.titleMedium,
-        )
+private fun TrickLinks(heading: String, tricks: List<Pair<String, String?>>, open: (String) -> Unit) {
+    if (tricks.isEmpty()) return
+    Heading(heading, Modifier.padding(start = EDGE, end = EDGE, top = 22.dp, bottom = 8.dp))
+    FlowRow(Modifier.padding(horizontal = EDGE), Arrangement.spacedBy(8.dp), Arrangement.spacedBy(8.dp)) {
+        for ((name, id) in tricks) {
+            val pill = Modifier.heightIn(min = 48.dp)
+            if (id == null) Quiet(name, pill.wrapContentHeight().padding(horizontal = 4.dp)) // the site has no page for it
+            else Text(
+                name,
+                pill.clip(CORNERS).background(MaterialTheme.colorScheme.surface).border(1.dp, MaterialTheme.colorScheme.outline, CORNERS)
+                    .clickable(role = Role.Button) { open(id) }.wrapContentHeight().padding(horizontal = 16.dp, vertical = 8.dp),
+                color = MaterialTheme.colorScheme.onBackground, style = MaterialTheme.typography.titleMedium.copy(lineBreak = LineBreak.Heading),
+            )
+        }
     }
 }
 
@@ -77,11 +79,7 @@ private fun Prerequisites(needs: List<Need>, open: (String) -> Unit) = FlowRow(
 private fun Greenlights(lines: List<String>, base: Trick?, open: (String) -> Unit) {
     val colors = MaterialTheme.colorScheme
     if (base != null) Text(
-        buildAnnotatedString {
-            append("Like ")
-            withStyle(SpanStyle(color = colors.primary, fontWeight = FontWeight.Medium)) { append(base.name) }
-            append(", but:")
-        },
+        linkIn("Like ", base.name, ", but:"),
         Modifier.fillMaxWidth().clickable(role = Role.Button) { open(base.id) }.heightIn(min = 48.dp).wrapContentHeight(Alignment.Top).padding(horizontal = EDGE, vertical = 6.dp),
         color = colors.onSurfaceVariant, style = MaterialTheme.typography.bodyLarge,
     )
@@ -98,9 +96,9 @@ private fun Greenlights(lines: List<String>, base: Trick?, open: (String) -> Uni
 }
 
 @Composable
-private fun Tutorials(trick: Trick, taught: Trick?, watch: (Tutorial) -> Unit) {
+private fun Tutorials(trick: Trick, taught: Trick?, open: (String) -> Unit, watch: (Tutorial) -> Unit) {
     if (taught == null) return Quiet("None found.", Modifier.padding(horizontal = EDGE, vertical = 6.dp))
-    if (taught != trick) Quiet("For ${taught.name}", Modifier.padding(horizontal = EDGE, vertical = 2.dp))
+    if (taught != trick) LinkLine("For ", taught.name, "Open the trick") { open(taught.id) }
     for (video in taught.tutorials) Row(
         Modifier.fillMaxWidth().clickable(onClickLabel = "Watch on YouTube", role = Role.Button) { watch(video) }.heightIn(min = 48.dp).padding(horizontal = EDGE, vertical = 8.dp),
         Arrangement.spacedBy(16.dp), Alignment.CenterVertically,

@@ -74,7 +74,7 @@ terms = [
   { term = "Crowd awakener, x-out", text = "Split kick at the crowd.", clip = "corkscrew-crowd-awakener" },
   { term = "Dragonfly", text = "Side kick in the air, before the twist.", clip = "dragonfly-corkscrew" },
   { term = "Rodeo, squirrel", text = "Arched back holding one ankle. Squirrel holds both.", clip = "rodeo-corkscrew" },
-  { term = "Rocketboi", text = "Pike with one hand on the opposite ankle, the other reaching out.", clip = "rocketboi" },
+  { term = "Rocketboi", text = "Pike with one hand on the opposite ankle, the other reaching behind.", clip = "rocketboi" },
   { term = "Tai fighter", text = "Feilong that grabs the round foot before kicking.", clip = "pop-tai-fighter" },
   { term = "Terada grab", text = "Grab the hook leg with both hands, then chop it down.", clip = "terada-grab" },
   { term = "Cobra", text = "Arched back before landing.", clip = "full-cobra" },

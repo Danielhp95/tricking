@@ -54,17 +54,22 @@ def check_greenlights(names, greenlights):
     return problems
 
 
-def build():
-    """The index, and a list of what is wrong with it."""
+def build(graph=None):
+    """The index, and a list of what is wrong with it. [graph] stands in for content/map.json."""
     read = lambda name: json.loads((ROOT / 'content' / name).read_text())
     site, sizes, videos, about = read('site.json'), read('clips.json'), read('tutorials.json'), read('about.json')
+    graph = graph or read('map.json')
     glossary = tomllib.loads((ROOT / 'content/glossary.toml').read_text())['section']
+    stances = {id: s['trick'] for id, s in tomllib.loads((ROOT / 'content/fixes.toml').read_text())['stance_clips'].items()}
     text = '\n'.join(f.read_text() for f in sorted((ROOT / 'content/greenlights').glob('*.txt')))
     greenlights, names = parse_greenlights(text), {t['id']: t['name'] for t in site}
     problems = check_greenlights(names, greenlights)
 
     def clip(id):
         return {'id': id, 'w': sizes[id]['w'], 'h': sizes[id]['h']} if id in sizes else None
+
+    def borrowed(id):  # for a trick without a clip of its own
+        return next((clip(stance) for stance, trick in stances.items() if trick == id), None)
 
     # A prerequisite is a trick's name, or failing that one of its other names.
     known = {' '.join(words(a)): t['id'] for t in site for a in t['aka']}
@@ -76,11 +81,14 @@ def build():
         for n in needs:
             if n['id']:
                 n['name'] = names[n['id']]
+        if t['id'] not in graph['places']:
+            problems.append(f"{t['id']}: no place on the graph: run tools/graph.py")
+        x, y = graph['places'].get(t['id'], (0, 0))
         if t['id'] in [n['id'] for n in needs]:
             problems.append(f"{t['id']}: needs itself")
         tricks[t['id']] = {'id': t['id'], 'name': t['name'], 'category': t['category'], 'group': t['group'], 'aka': t['aka'], 'about': about[t['id']],
-                           'needs': needs, 'base': base, 'greenlights': cues, 'clip': clip(t['id']),
-                           'tutorials': videos.get(t['id'], []), 'builtOn': 0}
+                           'needs': needs, 'base': base, 'greenlights': cues, 'clip': clip(t['id']) or borrowed(t['id']),
+                           'tutorials': videos.get(t['id'], []), 'builtOn': 0, 'x': x, 'y': y}
 
     for t in tricks.values():  # how many tricks lead back to each one: the plain trick outranks its variations
         for id in {n['id'] for n in t['needs']} | {t['base']}:
@@ -97,11 +105,13 @@ def build():
     sections = []
     for s in glossary:
         for term in s['terms']:
-            if term.get('clip') and term['clip'] not in sizes:
-                problems.append(f"glossary: {term['term']}: no clip {term['clip']}")
-        sections.append({'name': s['name'], 'terms': [{'term': e['term'], 'text': e['text'], 'clip': clip(e.get('clip'))} for e in s['terms']]})
+            shown = term.get('clip')
+            term['clip'], term['trick'] = clip(shown), shown and stances.get(shown, shown)
+            if shown and not (term['clip'] and term['trick'] in tricks):
+                problems.append(f"glossary: {term['term']}: no clip {shown}")
+        sections.append({'name': s['name'], 'terms': s['terms']})
     return {'categories': [{'name': c, 'groups': list(g.values())} for c, (_, _, g) in CATEGORIES.items()],
-            'tricks': [tricks[t['id']] for t in in_order], 'nicknames': nicknames(), 'glossary': sections}, problems
+            'tricks': [tricks[t['id']] for t in in_order], 'nicknames': nicknames(), 'glossary': sections, 'regions': graph['groups']}, problems
 
 
 def main():

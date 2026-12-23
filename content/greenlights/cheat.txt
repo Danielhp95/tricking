@@ -171,7 +171,7 @@ jackknife-shuriken < jackknife
 - Tuck inside leg, land on the kicking foot
 
 cheat-900
-- Step across, wait until hips face target
+- Step across, finish the pivot, then jump
 - Drive knee, elbows and shoulders up together
 - Wrap arms tight, keep lead knee up
 - Spot the target again before switching legs
@@ -358,4 +358,4 @@ cheat-1620 < cheat-1260
 - Turn all your speed into height
 - Wrap the instant you leave the floor
 - Stay rigid: any bend kills the spin
-- Kick on the last spot, not before
+- One more full spin, kick on the last spot
