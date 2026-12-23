@@ -35,6 +35,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.foundation.text.modifiers.TextAutoSizeLayoutScope
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -64,6 +66,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
@@ -74,7 +77,10 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.sp
 import dev.dani.tricking.R
 import kotlinx.coroutines.launch
 
@@ -215,6 +221,15 @@ fun HeadingAnd(text: String, action: String, tap: () -> Unit) =
         WordTap(action, tap = tap)
     }
 
+/** The largest size at which a name fits its room in the bar with every word whole. */
+private data object WholeWords : TextAutoSize {
+    override fun TextAutoSizeLayoutScope.getFontSize(constraints: Constraints, text: AnnotatedString) =
+        (17 downTo 9).map { it.sp }.find { size ->
+            val lines = performLayout(constraints, text, size)
+            !lines.hasVisualOverflow && !lines.isLineEllipsized(lines.lineCount - 1) && (1 until lines.lineCount).all { text[lines.getLineStart(it) - 1] == ' ' }
+        } ?: 9.sp
+}
+
 /** A page over the main screens. Its title moves up into the bar once it has scrolled away, and its text runs on under the gesture bar. */
 @Composable
 fun Page(title: String, back: () -> Unit, action: @Composable () -> Unit = {}, content: @Composable ColumnScope.() -> Unit) {
@@ -227,8 +242,9 @@ fun Page(title: String, back: () -> Unit, action: @Composable () -> Unit = {}, c
         Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(start = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             IconTap(R.drawable.ic_back, "Back", tap = back)
             Text( // a screen reader has the title below, scrolled away or not
-                title, Modifier.weight(1f).padding(horizontal = 6.dp).graphicsLayer { alpha = inBar }.clearAndSetSemantics {},
-                color = colors.onBackground, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                title, Modifier.weight(1f).heightIn(max = 56.dp).padding(horizontal = 6.dp).graphicsLayer { alpha = inBar }.semantics { hideFromAccessibility() },
+                color = colors.onBackground, style = MaterialTheme.typography.titleMedium.copy(lineHeight = 1.2.em),
+                autoSize = WholeWords, maxLines = 2, overflow = TextOverflow.Ellipsis,
             )
             action()
         }
