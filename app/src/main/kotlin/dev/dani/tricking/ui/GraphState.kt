@@ -7,7 +7,10 @@ import androidx.compose.animation.core.animateDecay
 import androidx.compose.animation.core.exponentialDecay
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.MutatorMutex
+import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -18,6 +21,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import dev.dani.tricking.Catalogue
 import dev.dani.tricking.Trick
 import kotlin.math.abs
@@ -26,8 +31,10 @@ import kotlin.math.hypot
 import kotlin.math.ln
 import kotlin.math.max
 import kotlin.math.pow
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withContext
 
 /** From one trick to one that needs it, both by their place in [GraphData.tricks]. */
 class Link(val from: Int, val to: Int)
@@ -55,7 +62,28 @@ class GraphData(private val catalogue: Catalogue, val wide: Boolean = false) {
     val right = x.max()
     val top = y.min()
     val bottom = y.max()
+
+    private var art: GraphArt? = null
+
+    /** What the graph is drawn with. Finding room for all the names takes a moment, so the last one is kept. */
+    @Synchronized internal fun art(density: Density, colors: ColorScheme) =
+        art?.takeIf { it.density == density && it.colors == colors } ?: GraphArt(this, density, colors).also { art = it }
 }
+
+/** Gets the graph ready while something else is on the screen, so that it opens at once. */
+@Composable
+fun PrepareGraph(graph: () -> GraphData) {
+    val density = LocalDensity.current
+    val colors = MaterialTheme.colorScheme
+    val wide = isWide()
+    LaunchedEffect(density, colors, wide) {
+        delay(400) // the list comes first
+        withContext(Dispatchers.Default) { graph().let { if (wide) it.turned else it }.art(density, colors) }
+    }
+}
+
+@Composable
+private fun isWide() = LocalConfiguration.current.run { screenWidthDp > screenHeightDp }
 
 /** What stands out on the graph. The rest steps back, the more the further it is. */
 class Lit(
@@ -288,6 +316,6 @@ class GraphState(
 
 @Composable
 fun rememberGraph(catalogue: Catalogue, graph: GraphData, id: String? = null): GraphState {
-    val wide = LocalConfiguration.current.run { screenWidthDp > screenHeightDp }
+    val wide = isWide()
     return rememberSaveable(saver = GraphState.saver(catalogue, graph)) { GraphState(catalogue, graph, id, wide = wide) }.also { it.turn(wide) }
 }

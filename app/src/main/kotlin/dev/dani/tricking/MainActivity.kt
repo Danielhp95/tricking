@@ -34,6 +34,7 @@ import dev.dani.tricking.ui.EditScreen
 import dev.dani.tricking.ui.GlossaryScreen
 import dev.dani.tricking.ui.GraphData
 import dev.dani.tricking.ui.GraphScreen
+import dev.dani.tricking.ui.PrepareGraph
 import dev.dani.tricking.ui.Tabs
 import dev.dani.tricking.ui.TrickScreen
 import dev.dani.tricking.ui.TrickingTheme
@@ -60,6 +61,7 @@ class MainActivity : ComponentActivity() {
     private fun Pages(app: App) {
         val nav = rememberNavController()
         val edits by app.greenlights.edits.collectAsStateWithLifecycle()
+        PrepareGraph { app.graph }
         val quick = tween<Float>(140)
         val glide = tween<IntOffset>(220)
         fun NavBackStackEntry.isTab() = destination.route in setOf("tricks", "graph", "glossary")

@@ -62,7 +62,7 @@ fun TrickGraph(state: GraphState, modifier: Modifier = Modifier, tap: (String?) 
     val density = LocalDensity.current
     val colors = MaterialTheme.colorScheme
     val data = state.data
-    val art = remember(density, colors) { GraphArt(data, density, colors) }
+    val art = remember(density, colors, data) { data.art(density, colors) }
     val lit = remember(state.chosen, state.to, state.measuring, data) { state.lit() }
     val shown = remember(art, lit, state.free) { lit?.let { art.show(it, state.free) } }
     SideEffect {
@@ -143,7 +143,7 @@ private suspend fun PointerInputScope.gestures(state: GraphState, scope: Corouti
 }
 
 /** What is lit, ready to draw: the linked tricks in rows around the picked one, or the names along a way. */
-private class Shown(
+internal class Shown(
     val lit: Lit,
     /** The tricks that gather, what the picked one needs first, and the pixels from its dot to where theirs go. */
     val tricks: IntArray,
@@ -162,12 +162,12 @@ private class Shown(
 )
 
 /** Strokes in [PIECES] pieces, an array for each, so that a few calls draw them all and each line gets thinner on its way. */
-private class Strokes(val pieces: List<FloatArray>, val leaves: Boolean, val steps: Int)
+internal class Strokes(val pieces: List<FloatArray>, val leaves: Boolean, val steps: Int)
 
 private const val PIECES = 6
 
 /** What the graph is drawn with, worked out once for a theme and a text size. */
-private class GraphArt(private val data: GraphData, density: Density, private val colors: ColorScheme) {
+internal class GraphArt(private val data: GraphData, val density: Density, val colors: ColorScheme) {
     private val dp = density.density
     private val n = data.tricks.size
     private val sp = dp * min(density.fontScale, 1.3f) // with larger ones hardly a name would have room
@@ -345,7 +345,7 @@ private class GraphArt(private val data: GraphData, density: Density, private va
             val y = camera.screenY(data.y[i])
             val r = base[i] * by
             if (x < -r || y < -r || x > camera.width + r || y > camera.height + r) continue
-            fill.color = mix(plain(i), colors.background, aside * if (i in gathered) .8f * near else dim(lit?.steps?.get(i) ?: 0))
+            fill.color = mix(plain(i), colors.background, aside * if (i in gathered) .6f + .2f * near else dim(lit?.steps?.get(i) ?: 0))
             canvas.drawCircle(x, y, r, fill)
         }
 
@@ -402,10 +402,10 @@ private class GraphArt(private val data: GraphData, density: Density, private va
         }
         fill.color = mix(plain(i), colors.primary, aside)
         canvas.drawCircle(cx, cy, r, fill)
-        for (k in shown.tricks.indices) if (near > .3f) {
+        for (k in shown.tricks.indices) if (near > .7f) { // on the way they would run over each other
             val out = if (shown.x[k] < 0) -1 else 1
             val dot = (base[shown.tricks[k]] * by).coerceAtMost(7 * dp)
-            words(canvas, shown.labels[k], x(camera, shown, k, near) + out * (dot + 6 * dp), y(camera, shown, k, near), 17 * sp, out, rowPen, colors.onBackground, (near - .3f) / .7f * aside, camera)
+            words(canvas, shown.labels[k], x(camera, shown, k, near) + out * (dot + 6 * dp), y(camera, shown, k, near), 17 * sp, out, rowPen, colors.onBackground, (near - .7f) / .3f * aside, camera)
         }
         // Its own name stands to the right, unless the trick is too close to that edge of the screen.
         val gap = r + (if (shown.name.size > 1) 12 else 7) * dp
