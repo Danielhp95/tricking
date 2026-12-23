@@ -43,17 +43,17 @@ fun TrickScreen(trick: Trick, catalogue: Catalogue, greenlights: List<String>, o
     if (trick.clip != null) Clip(trick.clip, "${trick.name} clip", Modifier.padding(top = 14.dp))
     else Quiet("Loopkicks has no working clip for this trick.", Modifier.padding(start = EDGE, end = EDGE, top = 20.dp))
     if (trick.about.isNotEmpty()) Quiet(trick.about, Modifier.padding(start = EDGE, end = EDGE, top = 14.dp))
+    val context = LocalContext.current
+    LinkLine("From ", "Loopkicks", "Open the site") { context.openLink("https://www.loopkickstricking.com/tricks/${trick.id}") }
 
     TrickLinks("Prerequisites", trick.needs.map { it.name to it.id }, open)
     HeadingAnd("Greenlights", "Edit", edit)
     Greenlights(greenlights, catalogue.byId[trick.base], open)
-    val context = LocalContext.current
     HeadingAnd("Tutorials", "Search YouTube") {
         context.openLink("https://www.youtube.com/results?search_query=" + Uri.encode("${trick.name} tricking tutorial"))
     }
     Tutorials(trick, catalogue.taught(trick)) { context.openLink("https://www.youtube.com/watch?v=${it.id}") }
     TrickLinks("Follow-ups", catalogue.followUps(trick).map { it.name to it.id }, open)
-    LinkLine("From ", "Loopkicks’ Tricktionary", "Open the site", Modifier.padding(top = 12.dp)) { context.openLink("https://www.loopkickstricking.com/tricks/${trick.id}") }
 }
 
 /** A button to each of [tricks], given by name and id. Without any, the heading is not there either. */

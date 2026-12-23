@@ -11,6 +11,7 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
@@ -260,9 +261,29 @@ class FlowTest {
 
     @Test fun thePageSaysWhatTheSiteSaysAndLeadsThere() {
         openTwist()
-        rule.onNodeWithText(twist.about).assertIsDisplayed()
-        rule.onNodeWithText("From Loopkicks’ Tricktionary").assertHeightIsAtLeast(48.dp)
-        assertEquals("https://www.loopkickstricking.com/tricks/butterfly-twist", linkOf("From Loopkicks’ Tricktionary"))
+        val words = rule.onNodeWithText(twist.about).assertIsDisplayed().getUnclippedBoundsInRoot()
+        val link = rule.onNodeWithText("From Loopkicks").assertHeightIsAtLeast(48.dp).getUnclippedBoundsInRoot()
+        val next = rule.onNode(isHeading() and hasText("Prerequisites")).getUnclippedBoundsInRoot()
+        assertTrue("$words, $link, $next", words.bottom <= link.top && link.bottom <= next.top) // right below the words it is about
+        assertEquals("https://www.loopkickstricking.com/tricks/butterfly-twist", linkOf("From Loopkicks"))
+    }
+
+    @Test fun everyPageShowsItsLinkToTheSiteAtOnce() {
+        val tricks = app.catalogue.tricks
+        val kinds = listOf(
+            tricks.maxBy { it.about.length },
+            tricks.first { it.about.isEmpty() && it.clip != null },
+            tricks.first { it.about.isNotEmpty() && it.clip == null },
+            tricks.first { it.about.isEmpty() && it.clip == null },
+        )
+        for (trick in kinds) {
+            type(trick.name)
+            tapResult(trick.name)
+            onPage(trick.name)
+            rule.onNodeWithText("From Loopkicks").assertIsDisplayed() // without scrolling
+            assertEquals("https://www.loopkickstricking.com/tricks/${trick.id}", linkOf("From Loopkicks"))
+            back()
+        }
     }
 
     @Test fun theGlossaryExplainsATermAndShowsIt() {
