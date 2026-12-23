@@ -32,11 +32,11 @@ def cross(p, q, r, s):
     return side(p, q, r) * side(p, q, s) < 0 and side(r, s, p) * side(r, s, q) < 0
 
 
-def crossings(places, links, of=None):
-    """How many pairs of lines cross. With [of], only pairs with a line that leads to it."""
+def crossings(places, links):
+    """How many pairs of lines cross."""
     lines = [(link, places[link[0]], places[link[1]]) for link in links]
     return sum(cross(p, q, r, s) for i, (one, p, q) in enumerate(lines) for other, r, s in lines[:i]
-               if not set(one) & set(other) and (of is None or of in one or of in other))
+               if not set(one) & set(other))
 
 
 def beside(p, a, b):
@@ -52,25 +52,25 @@ def covered(places, links):
 
 
 def place(id, places, links):
-    """A free place for a new trick, close to those it is linked to, where its lines cross the fewest others."""
-    mine = [link for link in links if id in link and all(end in places or end == id for end in link)]
-    rest = [link for link in links if id not in link and all(end in places for end in link)]
-    ends = [places[a if b == id else b] for a, b in mine]
+    """A free place for a new trick, close to those it is linked to, where its lines run over no dot if they can and cross the fewest others."""
+    ends = [places[a if b == id else b] for a, b in links if id in (a, b) and (a if b == id else b) in places]
+    rest = [(places[a], places[b]) for a, b in links if a in places and b in places]
     corner = [min(p[0] for p in places.values()), max(p[1] for p in places.values())]  # where the tricks without links are
     middle = [statistics.mean(p[k] for p in ends or [corner]) for k in (0, 1)]
     best = None
-    for far in range(APART + 16, 1600, 40):
-        for turn in range(0, 360, 15):
-            spot = [round(middle[0] + far * math.cos(math.radians(turn)), 1), round(middle[1] + far * math.sin(math.radians(turn)), 1)]
-            if any(away(spot, p) < APART for p in places.values()) or any(beside(spot, places[a], places[b]) < CLEAR for a, b in rest):
-                continue
-            if any(beside(p, spot, end) < CLEAR for end in ends for p in places.values() if p is not end):
-                continue
-            cost = 150 * crossings({**places, id: spot}, mine + rest, of=id) + sum(away(spot, end) for end in ends) + far * .1
-            if best is None or cost < best[0]:
-                best = cost, spot
+    for far in range(APART + 16, 3000, 40):
         if best and best[0] < far:  # further out it only gets longer
             break
+        for turn in range(0, 360, 15):
+            spot = [round(middle[0] + far * math.cos(math.radians(turn)), 1), round(middle[1] + far * math.sin(math.radians(turn)), 1)]
+            if any(away(spot, p) < APART for p in places.values()):
+                continue
+            over = (sum(beside(spot, p, q) < CLEAR for p, q in rest)
+                    + sum(beside(p, spot, end) < CLEAR for end in ends for p in places.values() if p is not end))
+            meet = sum(cross(spot, end, p, q) for end in ends for p, q in rest if p is not end and q is not end)
+            cost = 900 * over + 150 * meet + sum(away(spot, end) for end in ends) + far * .1
+            if best is None or cost < best[0]:
+                best = cost, spot
     return best[1]
 
 

@@ -1,4 +1,5 @@
 """Tests for the content tools: python3 -m unittest discover -s tools"""
+import math
 import unittest
 
 import build_index
@@ -183,6 +184,13 @@ class Graph(unittest.TestCase):
         self.assertLess(graph.away(spot, self.CROSS['a']), 200)
         for other in self.CROSS.values():
             self.assertGreaterEqual(graph.away(spot, other), graph.APART)
+
+    def test_a_new_trick_gets_a_place_even_where_its_line_must_run_over_a_dot(self):
+        ring = {str(n): [round(70 * math.cos(n / 10 * math.pi), 1), round(70 * math.sin(n / 10 * math.pi), 1)] for n in range(20)}
+        places = {'a': [0, 0], **ring}
+        spot = graph.place('new', places, [('a', 'new')])
+        self.assertTrue(all(graph.away(spot, p) >= graph.APART for p in places.values()))
+        self.assertLess(graph.away(spot, places['a']), 200)
 
     def test_a_new_trick_without_links_gets_a_place_too(self):
         spot = graph.place('new', self.CROSS, [('a', 'b')])
