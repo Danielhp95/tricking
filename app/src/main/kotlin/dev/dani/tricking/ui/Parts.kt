@@ -152,6 +152,9 @@ fun SearchField(query: String, hint: String, back: (() -> Unit)? = null, change:
     }
 }
 
+/** What was typed, as a line says it back: any name in full, and longer text with a sign that it goes on. */
+fun quoted(query: String) = query.trim().let { "“${if (it.length > 60) it.take(60).trimEnd() + "…" else it}”" }
+
 /** Touches stay here and don't go through to what lies behind. */
 fun Modifier.keepsTouches() = pointerInput(Unit) {}
 

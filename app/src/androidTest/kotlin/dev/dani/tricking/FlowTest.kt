@@ -190,6 +190,20 @@ class FlowTest {
         rule.onNodeWithText("Pop Tornado").assertIsDisplayed()
     }
 
+    @Test fun aLongSearchWithNoMatchIsShownWholeOrVisiblyCut() {
+        val long = List(4) { "zzzqqq xxxjjj" }.joinToString(" ") // longer than any name
+        for (field in listOf("Search tricks", "Search terms")) {
+            if (field == "Search terms") rule.onNodeWithText("Glossary").performClick()
+            val search = rule.onNodeWithContentDescription(field)
+            search.performTextReplacement(long)
+            rule.onNodeWithText("No match for “$long”").assertIsDisplayed()
+            search.performTextReplacement("$long $long")
+            rule.onNodeWithText("No match for “$long", substring = true).assertTextContains("…”", substring = true)
+            search.performTextClearance()
+            search.performImeAction() // the keyboard covers the tabs
+        }
+    }
+
     @Test fun resultsStartAtTheTopAfterScrolling() {
         type("cork")
         rule.onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.ScrollToIndex)).performTouchInput { down(center); repeat(8) { moveBy(androidx.compose.ui.geometry.Offset(0f, -150f)) }; up() }

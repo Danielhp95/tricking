@@ -99,6 +99,6 @@ fun TrickRow(trick: Trick, category: String?, open: (Trick) -> Unit) = Row(
 
 @Composable
 private fun NoMatch(query: String, category: String?, elsewhere: Boolean, everywhere: () -> Unit) = Column(Modifier.padding(vertical = 16.dp)) {
-    Quiet("No match for “${query.trim().take(40)}”" + (category?.let { " in $it" } ?: ""), Modifier.padding(horizontal = EDGE))
+    Quiet("No match for ${quoted(query)}" + (category?.let { " in $it" } ?: ""), Modifier.padding(horizontal = EDGE))
     if (elsewhere) WordTap("Search all categories", tap = everywhere)
 }
