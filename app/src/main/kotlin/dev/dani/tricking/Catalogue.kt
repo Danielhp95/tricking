@@ -32,6 +32,9 @@ data class Trick(
     val tutorials: List<Tutorial> = emptyList(),
     /** How many tricks lead back to this one. */
     val builtOn: Int = 0,
+    /** Its place on the map. */
+    val x: Float = 0f,
+    val y: Float = 0f,
 )
 
 @Serializable
@@ -43,6 +46,10 @@ data class Term(val term: String, val text: String, val clip: ClipInfo? = null)
 @Serializable
 data class Section(val name: String, val terms: List<Term>)
 
+/** A group's name on the map. */
+@Serializable
+data class Region(val name: String, val x: Float, val y: Float)
+
 /** Everything the app shows, made by tools/build_index.py. */
 @Serializable
 data class Catalogue(
@@ -51,6 +58,7 @@ data class Catalogue(
     /** Short forms people type, and what they stand for: "gms" -> "grand master swipe". */
     val nicknames: Map<String, String>,
     val glossary: List<Section>,
+    val regions: List<Region> = emptyList(),
 ) {
     val byId: Map<String, Trick> by lazy { tricks.associateBy { it.id } }
 
@@ -60,6 +68,8 @@ data class Catalogue(
 
     /** The tricks [trick] is a prerequisite of, in the site's order. */
     fun followUps(trick: Trick): List<Trick> = after[trick.id].orEmpty()
+
+    val links by lazy { Links(tricks) }
 
     fun trickSearch() = Search(tricks, nicknames, { it.builtOn }) { listOf(it.name) + it.aka }
 

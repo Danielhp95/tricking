@@ -1,6 +1,7 @@
 package dev.dani.tricking
 
 import dev.dani.tricking.ui.Camera
+import dev.dani.tricking.ui.nearest
 import dev.dani.tricking.ui.roomFor
 import kotlin.math.abs
 import kotlin.random.Random
@@ -47,12 +48,13 @@ class MapMathTest {
         val x = FloatArray(n) { random.nextFloat() * 100 }
         val y = FloatArray(n) { random.nextFloat() * 100 }
         val w = FloatArray(n) { 60 + random.nextFloat() * 160 }
-        val from = roomFor(x, y, w, 30f)
+        val down = FloatArray(n) { if (it < 10) 0f else 12f + random.nextFloat() * 10 } // some names stand on their place, the rest under a dot
+        val from = roomFor(x, y, w, down, 30f)
         assertEquals("the first always has room", 0f, from[0], 0f)
         for (scale in listOf(1f, 3f, 8f, 20f, 60f)) {
             val shown = (0 until n).filter { from[it] <= scale }
             for (i in shown) for (j in shown) if (i < j) {
-                assertTrue("$i and $j at $scale", abs(x[i] - x[j]) * scale >= (w[i] + w[j]) / 2 - .01f || abs(y[i] - y[j]) * scale >= 30f - .01f)
+                assertTrue("$i and $j at $scale", abs(x[i] - x[j]) * scale >= (w[i] + w[j]) / 2 - .01f || abs((y[i] - y[j]) * scale + down[i] - down[j]) >= 30f - .01f)
             }
         }
         val counts = listOf(1f, 3f, 8f, 20f, 60f).map { s -> from.count { it <= s } }
@@ -60,8 +62,20 @@ class MapMathTest {
         assertTrue("$counts", counts.first() in 1..20 && counts.last() > 250)
     }
 
+    @Test fun `a tap picks the dot under it, or the nearest within reach`() {
+        val x = floatArrayOf(0f, 10f, 30f)
+        val y = floatArrayOf(0f, 0f, 0f)
+        val r = floatArrayOf(4f, 12f, 4f)
+        val c = Camera(x = 0f, y = 0f, scale = 2f, width = 400f, height = 800f) // on the screen: 200, 220 and 260 across
+        fun tap(at: Float) = nearest(c, x, y, r, atX = at, atY = 400f, reach = 20f)
+        assertEquals(0, tap(196f))
+        assertEquals("the edge of the big dot is nearer than the middle of the small one", 1, tap(209f))
+        assertEquals(2, tap(275f))
+        assertEquals(-1, tap(290f))
+    }
+
     @Test fun `two tricks in the same place don't stop the rest`() {
-        val from = roomFor(floatArrayOf(5f, 5f, 80f), floatArrayOf(5f, 5f, 80f), floatArrayOf(50f, 50f, 50f), 20f)
+        val from = roomFor(floatArrayOf(5f, 5f, 80f), floatArrayOf(5f, 5f, 80f), floatArrayOf(50f, 50f, 50f), FloatArray(3), 20f)
         assertEquals(Float.POSITIVE_INFINITY, from[1], 0f)
         assertTrue(from[2] < 1f)
     }

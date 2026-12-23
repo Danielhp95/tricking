@@ -58,6 +58,7 @@ def build():
     """The index, and a list of what is wrong with it."""
     read = lambda name: json.loads((ROOT / 'content' / name).read_text())
     site, sizes, videos, about = read('site.json'), read('clips.json'), read('tutorials.json'), read('about.json')
+    places = read('map.json')
     glossary = tomllib.loads((ROOT / 'content/glossary.toml').read_text())['section']
     text = '\n'.join(f.read_text() for f in sorted((ROOT / 'content/greenlights').glob('*.txt')))
     greenlights, names = parse_greenlights(text), {t['id']: t['name'] for t in site}
@@ -80,7 +81,7 @@ def build():
             problems.append(f"{t['id']}: needs itself")
         tricks[t['id']] = {'id': t['id'], 'name': t['name'], 'category': t['category'], 'group': t['group'], 'aka': t['aka'], 'about': about[t['id']],
                            'needs': needs, 'base': base, 'greenlights': cues, 'clip': clip(t['id']),
-                           'tutorials': videos.get(t['id'], []), 'builtOn': 0}
+                           'tutorials': videos.get(t['id'], []), 'builtOn': 0, 'x': places['places'][t['id']][0], 'y': places['places'][t['id']][1]}
 
     for t in tricks.values():  # how many tricks lead back to each one: the plain trick outranks its variations
         for id in {n['id'] for n in t['needs']} | {t['base']}:
@@ -101,7 +102,7 @@ def build():
                 problems.append(f"glossary: {term['term']}: no clip {term['clip']}")
         sections.append({'name': s['name'], 'terms': [{'term': e['term'], 'text': e['text'], 'clip': clip(e.get('clip'))} for e in s['terms']]})
     return {'categories': [{'name': c, 'groups': list(g.values())} for c, (_, _, g) in CATEGORIES.items()],
-            'tricks': [tricks[t['id']] for t in in_order], 'nicknames': nicknames(), 'glossary': sections}, problems
+            'tricks': [tricks[t['id']] for t in in_order], 'nicknames': nicknames(), 'glossary': sections, 'regions': places['groups']}, problems
 
 
 def main():
