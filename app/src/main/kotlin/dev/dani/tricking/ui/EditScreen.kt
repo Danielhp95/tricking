@@ -72,6 +72,10 @@ private class Lines(texts: List<String>) {
         private set
     var toFocus by mutableStateOf<Line?>(null)
 
+    /** What was removed last, and where it was. */
+    var removed by mutableStateOf<IndexedValue<Line>?>(null)
+        private set
+
     init {
         replace(texts)
     }
@@ -79,6 +83,18 @@ private class Lines(texts: List<String>) {
     fun replace(texts: List<String>) {
         all.clear()
         all += texts.map { Line(keys++, it) }
+        removed = null
+    }
+
+    fun remove(line: Line) {
+        removed = if (line.text.isBlank()) null else IndexedValue(all.indexOf(line), line)
+        all.remove(line)
+    }
+
+    fun putBack() {
+        val (at, line) = removed ?: return
+        all.add(at.coerceAtMost(all.size), line)
+        removed = null
     }
 
     /** Go to the line after [line], or a new one at the end. */
@@ -122,11 +138,15 @@ fun EditScreen(trick: Trick, base: Trick?, now: List<String>, save: (List<String
     BackHandler(onBack = leave)
     LifecycleStartEffect(Unit) { onStopOrDispose { if (lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.CREATED)) save(lines.texts) } }
     LaunchedEffect(Unit) { snapshotFlow { lines.texts }.collectLatest { delay(400); save(it) } }
-    LaunchedEffect(lines.toFocus) { lines.toFocus?.focus?.requestFocus() }
+    LaunchedEffect(lines.toFocus) {
+        lines.toFocus?.focus?.requestFocus()
+        lines.toFocus = null
+    }
 
     Page(trick.name, leave, action = {
         val undo = beforeReset
-        if (undo != null && lines.texts == trick.greenlights) WordTap("Undo reset") {
+        if (lines.removed != null) WordTap("Undo") { lines.putBack() }
+        if (undo != null) WordTap("Undo reset") {
             lines.replace(undo)
             beforeReset = null
         } else if (lines.texts != trick.greenlights) WordTap("Reset") {
@@ -176,7 +196,7 @@ private fun LineRow(line: Line, lines: Lines) {
                 keyboardOptions = KeyboardOptions(KeyboardCapitalization.Sentences, imeAction = ImeAction.Next),
                 keyboardActions = KeyboardActions { lines.next(line) },
             )
-            IconTap(R.drawable.ic_close, "Remove “${line.text}”", Modifier.padding(end = 6.dp)) { lines.all.remove(line) }
+            IconTap(R.drawable.ic_close, "Remove “${line.text}”", Modifier.padding(end = 6.dp)) { lines.remove(line) }
         }
         HorizontalDivider(Modifier.padding(horizontal = EDGE), color = colors.outlineVariant)
     }

@@ -1,6 +1,7 @@
 package dev.dani.tricking
 
 import java.io.File
+import java.io.FileOutputStream
 import java.io.IOException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -26,7 +27,10 @@ class GreenlightStore(private val file: File) {
         if (edits == written) return true
         return try {
             val fresh = File(file.path + ".new")
-            fresh.writeText(Json.encodeToString(edits))
+            FileOutputStream(fresh).use {
+                it.write(Json.encodeToString(edits).toByteArray())
+                it.fd.sync() // before it takes the old file's place: a power cut could leave zeros there otherwise
+            }
             fresh.renameTo(file).also { if (it) written = edits }
         } catch (e: IOException) {
             false
