@@ -386,10 +386,6 @@ class FlowTest {
         rule.onNode(hasText("From ", substring = true)).assertInSight()
     }
 
-    /** How much of the height is cut off by the screen's edge, a bar or the keyboard. */
-    private fun SemanticsNode.hidden() = size.height - boundsInRoot.height.roundToInt()
-    private fun SemanticsNodeInteraction.assertInSight() = assertEquals("pixels out of sight", 0, fetchSemanticsNode().hidden())
-
     /** The link a tap on [row] opens. */
     private fun linkOf(row: String): String {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
@@ -411,3 +407,7 @@ class FlowTest {
     private fun waitForClip(label: String, state: String) =
         rule.waitUntil(10_000) { rule.onAllNodes(hasContentDescription(label) and hasStateDescription(state)).fetchSemanticsNodes().size == 1 }
 }
+
+/** How much of the height is cut off by the screen's edge, a bar or the keyboard. */
+private fun SemanticsNode.hidden() = size.height - boundsInRoot.height.roundToInt()
+internal fun SemanticsNodeInteraction.assertInSight() = assertEquals("pixels out of sight", 0, fetchSemanticsNode().hidden())
