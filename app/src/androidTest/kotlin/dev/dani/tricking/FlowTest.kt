@@ -8,6 +8,7 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.hasClickAction
@@ -28,6 +29,7 @@ import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.Lifecycle
 import androidx.test.platform.app.InstrumentationRegistry
@@ -88,6 +90,30 @@ class FlowTest {
         onPage("Butterfly Twist")
         back()
         rule.onNodeWithContentDescription("Search tricks").assertTextContains("b twist")
+    }
+
+    @Test fun followUpsLeadOnAndBackReturnsToThem() {
+        openTwist()
+        rule.onNode(isHeading() and hasText("Follow-ups")).assertExists()
+        for (next in app.catalogue.followUps(twist)) rule.onNode(hasText(next.name) and hasClickAction()).assertExists()
+        tapLink("Butterfly Twist Round")
+        onPage("Butterfly Twist Round")
+        rule.onNode(isHeading() and hasText("Prerequisites")).assertIsDisplayed()
+        rule.onNode(hasText("Butterfly Twist") and hasClickAction()).assertIsDisplayed()
+        back()
+        rule.onNode(isHeading() and hasText("Butterfly Twist")).assertExists()
+        rule.onNode(hasText("Butterfly Twist Round") and hasClickAction()).assertIsDisplayed() // where you were, far down the page
+    }
+
+    @Test fun aPageLeavesOutWhatTheTrickLacks() {
+        openTwist()
+        rule.onNodeWithText("Follow-ups").assertExists()
+        back()
+        type("front full")
+        tapResult("Front Full")
+        onPage("Front Full")
+        rule.onNodeWithText("Follow-ups").assertDoesNotExist()
+        rule.onNode(hasText("")).assertDoesNotExist() // nor a gap where the description would be
     }
 
     @Test fun aLongChainOfPrerequisitesComesBackPageByPage() {
@@ -227,21 +253,16 @@ class FlowTest {
     @Test fun tutorialsOpenOutsideTheApp() {
         openTwist()
         for ((row, link) in listOf(twist.tutorials[0].title to "watch?v=${twist.tutorials[0].id}", "Search YouTube" to "Butterfly%20Twist%20tricking%20tutorial")) {
-            val instrumentation = InstrumentationRegistry.getInstrumentation()
-            var opened: String? = null
-            val monitor = object : android.app.Instrumentation.ActivityMonitor() {
-                override fun onStartActivity(intent: Intent): ActivityResult? {
-                    if (intent.action != Intent.ACTION_VIEW) return null
-                    opened = intent.dataString
-                    return ActivityResult(Activity.RESULT_OK, null) // and do not really leave
-                }
-            }
-            instrumentation.addMonitor(monitor)
-            rule.onNodeWithText(row).performScrollTo().performClick()
-            rule.waitForIdle()
-            instrumentation.removeMonitor(monitor)
-            assertTrue("$row opened $opened", opened.orEmpty().startsWith("https://www.youtube.com/") && link in opened.orEmpty())
+            val opened = linkOf(row)
+            assertTrue("$row opened $opened", opened.startsWith("https://www.youtube.com/") && link in opened)
         }
+    }
+
+    @Test fun thePageSaysWhatTheSiteSaysAndLeadsThere() {
+        openTwist()
+        rule.onNodeWithText(twist.about).assertIsDisplayed()
+        rule.onNodeWithText("From Loopkicks’ Tricktionary").assertHeightIsAtLeast(48.dp)
+        assertEquals("https://www.loopkickstricking.com/tricks/butterfly-twist", linkOf("From Loopkicks’ Tricktionary"))
     }
 
     @Test fun theGlossaryExplainsATermAndShowsIt() {
@@ -256,6 +277,24 @@ class FlowTest {
         rule.onNodeWithContentDescription("Search terms").performImeAction() // the keyboard covers the tabs
         rule.onNodeWithText("Tricks").performClick()
         rule.onNodeWithText("Pop Tornado").assertIsDisplayed()
+    }
+
+    /** The link a tap on [row] opens. */
+    private fun linkOf(row: String): String {
+        val instrumentation = InstrumentationRegistry.getInstrumentation()
+        var opened = ""
+        val monitor = object : android.app.Instrumentation.ActivityMonitor() {
+            override fun onStartActivity(intent: Intent): ActivityResult? {
+                if (intent.action != Intent.ACTION_VIEW) return null
+                opened = intent.dataString.orEmpty()
+                return ActivityResult(Activity.RESULT_OK, null) // and do not really leave
+            }
+        }
+        instrumentation.addMonitor(monitor)
+        rule.onNodeWithText(row).performScrollTo().performClick()
+        rule.waitForIdle()
+        instrumentation.removeMonitor(monitor)
+        return opened
     }
 
     private fun waitForClip(label: String, state: String) =
