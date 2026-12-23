@@ -89,8 +89,8 @@ def make(id, url):
 
 def main(only):
     clips = {t['id']: t['clip_url'] for t in json.loads((ROOT / 'content/site.json').read_text())}
-    extra = tomllib.loads((ROOT / 'content/fixes.toml').read_text())['glossary_clips']
-    clips |= {id: TRICKTIONARY + path for id, path in extra.items()}
+    extra = tomllib.loads((ROOT / 'content/fixes.toml').read_text())['stance_clips']
+    clips |= {id: TRICKTIONARY + stance['file'] for id, stance in extra.items()}
     if only:
         clips = {id: clips[id] for id in only}
     OUT.mkdir(parents=True, exist_ok=True)

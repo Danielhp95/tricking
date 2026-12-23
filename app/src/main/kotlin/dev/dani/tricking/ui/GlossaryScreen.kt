@@ -24,13 +24,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import dev.dani.tricking.Catalogue
 import dev.dani.tricking.R
 import dev.dani.tricking.Search
-import dev.dani.tricking.Section
 import dev.dani.tricking.Term
+import dev.dani.tricking.Trick
 
 @Composable
-fun GlossaryScreen(sections: List<Section>, search: Search<Term>, list: LazyListState) {
+fun GlossaryScreen(catalogue: Catalogue, search: Search<Term>, list: LazyListState, open: (Trick) -> Unit) {
     var query by rememberSaveable { mutableStateOf("") }
     var watched by rememberSaveable { mutableStateOf<String?>(null) }
     val searching = query.any(Char::isLetterOrDigit)
@@ -41,14 +42,16 @@ fun GlossaryScreen(sections: List<Section>, search: Search<Term>, list: LazyList
     }
     HideKeyboardOnScroll(list)
     BackUndoes(query.isNotEmpty()) { show("") }
-    val row = @Composable { term: Term -> TermRow(term, watched == term.term) { watched = term.term.takeUnless { watched == it } } }
+    val row = @Composable { term: Term ->
+        TermRow(term, catalogue.byId[term.trick], watched == term.term, open) { watched = term.term.takeUnless { watched == it } }
+    }
 
     Column(Modifier.fillMaxSize()) {
         SearchField(query, "Search terms", ::show)
         if (searching && found.isEmpty()) Quiet("No match for “${query.trim().take(40)}”", Modifier.padding(EDGE))
         LazyColumn(Modifier.fillMaxSize(), list, PaddingValues(bottom = 24.dp)) {
             if (searching) items(found, { it.term }) { row(it) }
-            else for (section in sections) {
+            else for (section in catalogue.glossary) {
                 stickyHeader(section.name) { StickyHeading(section.name) }
                 items(section.terms, { "${section.name} ${it.term}" }) { row(it) }
             }
@@ -57,7 +60,7 @@ fun GlossaryScreen(sections: List<Section>, search: Search<Term>, list: LazyList
 }
 
 @Composable
-private fun TermRow(term: Term, watched: Boolean, tap: () -> Unit) {
+private fun TermRow(term: Term, trick: Trick?, watched: Boolean, open: (Trick) -> Unit, tap: () -> Unit) {
     Column(Modifier.fillMaxWidth().then(if (term.clip != null) Modifier.clickable(onClickLabel = if (watched) "Hide clip" else "Show clip", onClick = tap) else Modifier)) {
         Row(Modifier.padding(horizontal = EDGE, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
@@ -69,6 +72,9 @@ private fun TermRow(term: Term, watched: Boolean, tap: () -> Unit) {
                 Modifier.padding(start = 12.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        if (watched && term.clip != null) Clip(term.clip, "${term.term} clip", Modifier.padding(start = EDGE, end = EDGE, bottom = 12.dp).clip(CORNERS))
+        if (watched && term.clip != null) {
+            Clip(term.clip, "${term.term} clip", Modifier.padding(horizontal = EDGE).clip(CORNERS))
+            if (trick != null) LinkLine("From ", trick.name, "Open the trick") { open(trick) }
+        }
     }
 }

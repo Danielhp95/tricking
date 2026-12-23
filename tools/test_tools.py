@@ -142,5 +142,22 @@ butterfly-twist-hyper < butterfly-twist
         self.assertTrue(build_index.check_greenlights(ids, {'a': (None, three)}))  # b and c missing
 
 
+
+class Glossary(unittest.TestCase):
+    def test_each_clip_names_the_trick_it_shows(self):
+        index, problems = build_index.build()
+        tricks = {t['id']: t for t in index['tricks']}
+        shown = {t['term']: t for s in index['glossary'] for t in s['terms'] if t['clip']}
+        self.assertEqual([], [name for name, t in shown.items() if t['trick'] not in tricks])
+        self.assertEqual('cheat-900', shown['Vertical kick']['trick'])
+        self.assertEqual('corkscrew', shown['Mega']['trick'], 'a stance is shown with a trick too')
+        self.assertEqual([], problems)
+
+    def test_a_trick_without_a_clip_borrows_one_of_the_stances(self):
+        tricks = {t['id']: t for t in build_index.build()[0]['tricks']}
+        self.assertEqual('stance-hyper', tricks['corkscrew-hyper']['clip']['id'])
+        self.assertEqual('corkscrew', tricks['corkscrew']['clip']['id'], 'its own comes first')
+
+
 if __name__ == '__main__':
     unittest.main()

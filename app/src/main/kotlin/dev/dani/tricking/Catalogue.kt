@@ -41,7 +41,7 @@ data class Trick(
 data class Category(val name: String, val groups: List<String>)
 
 @Serializable
-data class Term(val term: String, val text: String, val clip: ClipInfo? = null)
+data class Term(val term: String, val text: String, val clip: ClipInfo? = null, /** The trick in the clip. */ val trick: String? = null)
 
 @Serializable
 data class Section(val name: String, val terms: List<Term>)

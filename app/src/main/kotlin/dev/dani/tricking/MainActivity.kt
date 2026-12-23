@@ -69,9 +69,11 @@ class MainActivity : ComponentActivity() {
                     TricksScreen(app.catalogue, app.tricks, list, open = { nav.go(here, "trick/${it.id}") })
                 }
             }
-            composable("glossary") {
+            composable("glossary") { here ->
                 val list = rememberLazyListState()
-                Tabs("Glossary", list, { nav.tab("tricks") }) { GlossaryScreen(app.catalogue.glossary, app.terms, list) }
+                Tabs("Glossary", list, { nav.tab("tricks") }) {
+                    GlossaryScreen(app.catalogue, app.terms, list, open = { nav.go(here, "trick/${it.id}") })
+                }
             }
             composable("trick/{id}") { here ->
                 val trick = app.trick(here) ?: return@composable
