@@ -2,6 +2,7 @@
 import unittest
 
 import build_index
+import graph
 import loopkicks
 import names
 import tutorials
@@ -157,6 +158,53 @@ class Glossary(unittest.TestCase):
         tricks = {t['id']: t for t in build_index.build()[0]['tricks']}
         self.assertEqual('stance-hyper', tricks['corkscrew-hyper']['clip']['id'])
         self.assertEqual('corkscrew', tricks['corkscrew']['clip']['id'], 'its own comes first')
+
+
+class Graph(unittest.TestCase):
+    CROSS = {'a': [0, 0], 'b': [400, 400], 'c': [0, 400], 'd': [400, 0], 'e': [800, 200]}
+
+    def test_counts_the_lines_that_cross(self):
+        count = lambda *links: graph.crossings(self.CROSS, links)
+        self.assertEqual(count(('a', 'b'), ('c', 'd')), 1)
+        self.assertEqual(count(('a', 'b'), ('b', 'c'), ('b', 'd')), 0, 'lines that meet at a dot')
+        self.assertEqual(count(('a', 'd'), ('c', 'b')), 0, 'side by side')
+        self.assertEqual(count(('a', 'b'), ('c', 'd'), ('c', 'e')), 2)
+
+    def test_finds_lines_over_a_dot(self):
+        places = {**self.CROSS, 'middle': [205, 200]}
+        self.assertEqual(graph.covered(places, [('a', 'b'), ('b', 'c')]), [('a', 'b', 'middle')])
+
+    def test_a_new_trick_gets_a_free_place_near_its_prerequisite(self):
+        links = [('a', 'b'), ('a', 'd'), ('a', 'new')]
+        spot = graph.place('new', self.CROSS, links)
+        places = {**self.CROSS, 'new': spot}
+        self.assertEqual(graph.crossings(places, links), 0)
+        self.assertEqual(graph.covered(places, links), [])
+        self.assertLess(graph.away(spot, self.CROSS['a']), 200)
+        for other in self.CROSS.values():
+            self.assertGreaterEqual(graph.away(spot, other), graph.APART)
+
+    def test_a_new_trick_without_links_gets_a_place_too(self):
+        spot = graph.place('new', self.CROSS, [('a', 'b')])
+        self.assertTrue(all(graph.away(spot, p) >= graph.APART for p in self.CROSS.values()))
+
+    def test_a_groups_name_stands_near_its_tricks_and_covers_none(self):
+        places = {f'{x}-{y}': [x * 150, y * 150] for x in range(12) for y in range(12) if not (4 <= x <= 7 and y in (5, 6))}
+        tricks = [{'id': i, 'group': 'Pop'} for i in places]
+        name, = graph.group_names(tricks, places, [])
+        self.assertEqual(name['name'], 'Pop')
+        self.assertTrue(4 * 150 < name['x'] < 7 * 150 and 700 < name['y'] < 950, name)  # in the gap
+
+    def test_the_graph_in_the_app_is_clear(self):
+        index, problems = build_index.build()
+        self.assertEqual(problems, [])
+        places, links = graph.read(index)
+        self.assertEqual(graph.covered(places, links), [])
+        self.assertLess(graph.crossings(places, links), 400)
+
+    def test_a_trick_without_a_place_is_a_problem_and_no_crash(self):
+        _, problems = build_index.build({'places': {}, 'groups': []})
+        self.assertIn('butterfly-twist: no place on the graph: run tools/graph.py', problems)
 
 
 if __name__ == '__main__':
