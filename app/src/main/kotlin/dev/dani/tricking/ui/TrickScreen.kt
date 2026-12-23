@@ -51,7 +51,7 @@ fun TrickScreen(trick: Trick, catalogue: Catalogue, greenlights: List<String>, o
     HeadingAnd("Tutorials", "Search YouTube") {
         context.openLink("https://www.youtube.com/results?search_query=" + Uri.encode("${trick.name} tricking tutorial"))
     }
-    Tutorials(trick, catalogue.taught(trick)) { context.openLink("https://www.youtube.com/watch?v=${it.id}") }
+    Tutorials(trick, catalogue.taught(trick), open) { context.openLink("https://www.youtube.com/watch?v=${it.id}") }
     TrickLinks("Follow-ups", catalogue.followUps(trick).map { it.name to it.id }, open)
     LinkLine("From ", "Loopkicks’ Tricktionary", "Open the site", Modifier.padding(top = 12.dp)) { context.openLink("https://www.loopkickstricking.com/tricks/${trick.id}") }
 }
@@ -96,9 +96,9 @@ private fun Greenlights(lines: List<String>, base: Trick?, open: (String) -> Uni
 }
 
 @Composable
-private fun Tutorials(trick: Trick, taught: Trick?, watch: (Tutorial) -> Unit) {
+private fun Tutorials(trick: Trick, taught: Trick?, open: (String) -> Unit, watch: (Tutorial) -> Unit) {
     if (taught == null) return Quiet("None found.", Modifier.padding(horizontal = EDGE, vertical = 6.dp))
-    if (taught != trick) Quiet("For ${taught.name}", Modifier.padding(horizontal = EDGE, vertical = 2.dp))
+    if (taught != trick) LinkLine("For ", taught.name, "Open the trick") { open(taught.id) }
     for (video in taught.tutorials) Row(
         Modifier.fillMaxWidth().clickable(onClickLabel = "Watch on YouTube", role = Role.Button) { watch(video) }.heightIn(min = 48.dp).padding(horizontal = EDGE, vertical = 8.dp),
         Arrangement.spacedBy(16.dp), Alignment.CenterVertically,

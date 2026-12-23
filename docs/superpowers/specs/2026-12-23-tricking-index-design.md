@@ -113,10 +113,14 @@ low in the dip; chest low before weight goes on the jumping leg; arms pull in.
 **Tutorials.** Up to three links per trick, each with its title and channel, that
 open in YouTube. Only videos that teach that trick, not samplers, and only in
 English, Spanish, French or Chinese. A trick without any shows those of the trick
-it varies, and says so. Every trick
+it varies, and links to it. Every trick
 also has a YouTube search link, which is all a rare variation gets when nobody
 has made a tutorial for it. The links need a connection; the app itself still
 asks for no internet permission, because YouTube opens them.
+
+**Links in a line.** Where a line of text leads to another trick ("Like X, but:",
+"For X"), the name is in the accent colour and underlined. The colour alone is as
+light as the words beside it.
 
 **Graph.** The second tab. Every trick is a dot, bigger the more tricks build on
 it, and a line runs from each trick to those that need it, thick where it starts
