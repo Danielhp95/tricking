@@ -21,17 +21,21 @@ Thanks also to the teachers on YouTube whose tutorials the app links to. Each li
 [![568 tricks as dots, with a line from each prerequisite to the tricks it leads to](docs/tricking-map-4k.png)](docs/tricking-map-4k.png)
 
 A line runs from a trick to one it leads to, thick where it starts and thin where it ends. The bigger the dot, the more
-tricks build on it. Names and prerequisites are from Loopkicks' Tricktionary.
+tricks build on it. The app has the same graph, to zoom into and to tap. Names and prerequisites are from Loopkicks'
+Tricktionary.
 
 ## What it does
 
 - Finds a trick by its name, a nickname or a misspelling: "b twist", "gms" and "touchdwon raiz" all work.
-- Shows, for each of the 568 tricks: the clip, the description, the prerequisites and the follow-ups as links, and
-  tutorials on YouTube.
+- Shows, for each of the 568 tricks: the clip, the description, the prerequisites and the follow-ups as links, its page
+  on Loopkicks' site, and tutorials on YouTube, in English, Spanish, French or Chinese.
+- Draws the tricks as a graph: what each one needs, what it leads to, and the shortest way between two. "See in graph"
+  on a trick's page shows where it is.
 - Lists greenlights for each trick: three to six short cues to check yourself against. You can edit them. They are
   drafts, put together from tutorials and from what the clips show. They are not Loopkicks' and don't replace a coach.
-- Has the site's five categories, and a glossary of terms such as hyper, snapu and complete.
-- Works offline, and asks for no permissions. Only the tutorials open outside it.
+- Has the site's five categories, and a glossary of terms such as hyper, snapu and complete, with clips that lead to
+  their tricks.
+- Works offline, and asks for no permissions. Only links to YouTube and to Loopkicks open outside it.
 
 ## Build it
 
@@ -56,6 +60,7 @@ The first two commands read from Loopkicks' site and keep what they made, so run
 | `content/glossary.toml` | the terms |
 | `content/tutorials.toml` | corrections to the tutorials that the search finds |
 | `content/nicknames.toml` | short forms people type |
+| `content/map.json` | each trick's place on the graph; `python3 tools/graph.py` finds one for new tricks |
 | `tools/` | Python scripts that read the site and make the app's index |
 | `app/` | the app, in Kotlin with Jetpack Compose |
 
