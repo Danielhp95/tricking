@@ -368,6 +368,7 @@ class PlayerTest {
      * -f lavfi -i color=black:s=320x180:r=30 -frames:v 150 -vf format=yuv420p,geq=lum='if(eq(mod(floor(N/pow(2,floor(X*8/W))),2),lt(Y,H/2)),235,16)':cb=128:cr=128
      */
     private fun Bitmap.number(left: Int = 0, top: Int = 0, w: Int = width, h: Int = height): Int? {
+        if (left + w > width || top + .55f * h >= height) return null // as while the screen turns
         fun bits(y: Float) = (0..7).sumOf { if (Color.luminance(getPixel(left + ((it + .5f) / 8 * w).toInt(), top + (y * h).toInt())) > .5f) 1 shl it else 0 }
         return bits(.25f).takeIf { it + bits(.55f) == 255 }
     }
