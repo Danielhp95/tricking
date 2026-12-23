@@ -68,6 +68,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
@@ -182,11 +183,11 @@ fun WordTap(text: String, modifier: Modifier = Modifier, tap: () -> Unit) = Box(
     Alignment.CenterStart,
 ) { Text(text, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge) }
 
-/** A line of text with [link] in it, coloured to show that it can be tapped. */
+/** A line of text with [link] in it, coloured to show that it can be tapped, and underlined because the words around it are as light. */
 @Composable
 fun linkIn(before: String, link: String, after: String = "") = buildAnnotatedString {
     append(before)
-    withStyle(SpanStyle(color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Medium)) { append(link) }
+    withStyle(SpanStyle(color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Medium, textDecoration = TextDecoration.Underline)) { append(link) }
     append(after)
 }
 

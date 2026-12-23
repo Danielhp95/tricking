@@ -8,6 +8,7 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextContains
@@ -26,10 +27,13 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToIndex
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.Lifecycle
@@ -37,6 +41,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import java.io.File
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -105,6 +110,34 @@ class FlowTest {
         rule.onNode(isHeading() and hasText("Butterfly Twist")).assertExists()
         rule.onNode(hasText("Butterfly Twist Round") and hasClickAction()).assertIsDisplayed() // where you were, far down the page
     }
+
+    @Test fun aVariationsGreenlightsLinkToTheTrickItVaries() = assertLinks("Like ", app.catalogue.byId.getValue(borrower.base!!), ", but:")
+
+    @Test fun borrowedTutorialsLinkToTheTrickTheyAreFor() = assertLinks("For ", app.catalogue.taught(borrower)!!)
+
+    /** A trick that varies one and shows the tutorials of another. */
+    private val borrower get() = app.catalogue.run { tricks.first { it.base != null && taught(it) !in listOf(null, it, byId[it.base]) } }
+
+    /** The page of [borrower] has a line with the name of the trick [to]. The name alone looks like a link, and a tap leads there. */
+    private fun assertLinks(before: String, to: Trick, after: String = "") {
+        type(borrower.name)
+        tapResult(borrower.name)
+        val line = rule.onNodeWithText(before + to.name + after).performScrollTo().assertHeightIsAtLeast(48.dp)
+        val text = look(line)
+        val link = look(rule.onNodeWithText("Edit")).style.color // as all words that can be tapped
+        assertEquals(
+            listOf(Triple(to.name, link, TextDecoration.Underline)),
+            text.text.spanStyles.map { Triple(text.text.substring(it.start, it.end), it.item.color, it.item.textDecoration) },
+        )
+        assertNotEquals("the words around it", link, text.style.color)
+        line.performClick()
+        onPage(to.name)
+        back()
+        line.assertIsDisplayed()
+    }
+
+    private fun look(text: SemanticsNodeInteraction) =
+        mutableListOf<TextLayoutResult>().also { found -> text.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(found) } }.single().layoutInput
 
     @Test fun aPageLeavesOutWhatTheTrickLacks() {
         openTwist()
