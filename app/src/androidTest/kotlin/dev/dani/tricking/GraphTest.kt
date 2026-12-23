@@ -75,13 +75,13 @@ class GraphTest {
 
     @Test fun seeInGraphShowsWhereATrickIsAndBackReturns() {
         find("b twist", "Butterfly Twist", "Search tricks")
-        rule.onNodeWithText("See in graph").performClick()
+        rule.onNodeWithContentDescription("See in graph").performClick()
         assertPicked("Butterfly Twist")
         find("cork", "Corkscrew") // looking on from there
         assertPicked("Corkscrew")
         back()
         onPage("Butterfly Twist")
-        rule.onNodeWithText("See in graph").performClick()
+        rule.onNodeWithContentDescription("See in graph").performClick()
         rule.onNodeWithContentDescription("Back").performClick()
         onPage("Butterfly Twist")
     }

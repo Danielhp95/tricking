@@ -124,6 +124,19 @@ class PlayerTest {
         assertEquals(0, still())
     }
 
+    /** This clip has a second keyframe at 80, and the frames just before that one come after it in the file. */
+    @Test fun theFramesBeforeAKeyframeComeToo() {
+        rate = "30-keyframe"
+        openTwist()
+        pause()
+        goTo(82)
+        var n = 82
+        repeat(8) {
+            tap("Frame back")
+            n = moves(n, -1)
+        }
+    }
+
     @Test fun aStepWhilePlayingPausesFirst() {
         openTwist()
         val before = number()!!

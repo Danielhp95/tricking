@@ -37,10 +37,11 @@ private val dark = darkColorScheme(
 
 // Titles and cues break into even lines, so that no word is left alone on the last one.
 private val type = Typography(
-    headlineMedium = TextStyle(fontSize = 28.sp, lineHeight = 34.sp, fontWeight = FontWeight.SemiBold, lineBreak = LineBreak.Heading),
+    headlineMedium = TextStyle(fontSize = 21.sp, lineHeight = 1.2.em, fontWeight = FontWeight.SemiBold, lineBreak = LineBreak.Heading),
     titleMedium = TextStyle(fontSize = 17.sp, lineHeight = 24.sp, fontWeight = FontWeight.Medium),
-    bodyLarge = TextStyle(fontSize = 17.sp, lineHeight = 24.sp, lineBreak = LineBreak.Heading),
+    bodyLarge = TextStyle(fontSize = 16.sp, lineHeight = 22.sp, lineBreak = LineBreak.Heading),
     bodyMedium = TextStyle(fontSize = 15.sp, lineHeight = 21.sp, lineBreak = LineBreak.Heading),
+    bodySmall = TextStyle(fontSize = 13.sp, lineHeight = 18.sp, lineBreak = LineBreak.Heading),
     labelLarge = TextStyle(fontSize = 14.sp, lineHeight = 20.sp, fontWeight = FontWeight.SemiBold),
     labelSmall = TextStyle(fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight.Bold, letterSpacing = .07.em),
 )

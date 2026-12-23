@@ -28,12 +28,12 @@ import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowInsetsCompat
 import androidx.test.platform.app.InstrumentationRegistry
 import dev.dani.tricking.ui.HeadingAnd
+import dev.dani.tricking.ui.IconTap
 import dev.dani.tricking.ui.Page
 import dev.dani.tricking.ui.Tabs
 import dev.dani.tricking.ui.TrickScreen
 import dev.dani.tricking.ui.TrickingTheme
 import dev.dani.tricking.ui.TricksScreen
-import dev.dani.tricking.ui.WordTap
 import kotlin.math.roundToInt
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -58,13 +58,13 @@ class SizesTest {
 
     private val names = catalogue.tricks.map { it.name }.sortedByDescending { it.length }
 
-    /** Once a page's title has scrolled away, its bar shows all of the name, and no word broken. */
+    /** A page's bar shows all of the name, and no word broken. */
     private fun assertFitTheBar(names: List<String>, text: Float) {
         var name by mutableStateOf("")
-        show(text) { Page(name, {}, { WordTap("See in graph") {} }) {} }
+        show(text) { Page(name, "Backward Tricks · Corkscrew", {}, { IconTap(R.drawable.ic_graph, "See in graph") {} }) {} }
         assertEquals(emptyList<String>(), names.take(25).filter {
             name = it
-            val lines = layout(rule.onNode(hasText(it) and !isHeading()))
+            val lines = layout(rule.onNode(hasText(it) and isHeading()))
             lines.isCut() || lines.breaksAWord()
         })
     }
