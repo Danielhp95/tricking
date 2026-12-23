@@ -33,12 +33,12 @@ JDK 17, Gradle 8 and the Android SDK 36.
 ```sh
 nix develop
 python3 tools/loopkicks.py      # the tricks and their descriptions, from the site
-python3 tools/clips.py          # the clips, shrunk for the phone: about 215 MB
+python3 tools/clips.py          # the clips: a 3.9 GB download, shrunk to about 215 MB
 python3 tools/build_index.py    # everything the app shows, checked, in one file
 gradle :app:assembleDebug       # the app, in app/build/outputs/apk/debug
 ```
 
-The first two commands read from Loopkicks' site and keep what they fetched, so run them once.
+The first two commands read from Loopkicks' site and keep what they made, so run them once.
 
 ## What is where
 
