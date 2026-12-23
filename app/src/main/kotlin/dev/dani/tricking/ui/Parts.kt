@@ -75,6 +75,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Constraints
@@ -195,10 +196,10 @@ fun Quiet(text: String, modifier: Modifier = Modifier) =
 
 /** A word to tap, such as Edit, with room around it for a finger. */
 @Composable
-fun WordTap(text: String, modifier: Modifier = Modifier, tap: () -> Unit) = Box(
+fun WordTap(text: String, modifier: Modifier = Modifier, align: TextAlign = TextAlign.Start, tap: () -> Unit) = Box(
     modifier.heightIn(min = 48.dp).clickable(role = Role.Button, onClick = tap).padding(horizontal = EDGE),
     Alignment.CenterStart,
-) { Text(text, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge) }
+) { Text(text, color = MaterialTheme.colorScheme.primary, textAlign = align, style = MaterialTheme.typography.labelLarge) }
 
 /** A line of text with [link] in it, coloured to show that it can be tapped. */
 @Composable
@@ -221,7 +222,7 @@ fun LinkLine(before: String, link: String, does: String, modifier: Modifier = Mo
 fun HeadingAnd(text: String, action: String, tap: () -> Unit) =
     Row(Modifier.fillMaxWidth().padding(top = 12.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
         Heading(text, Modifier.padding(start = EDGE))
-        WordTap(action, tap = tap)
+        WordTap(action, align = TextAlign.End, tap = tap)
     }
 
 /** The largest size at which a name fits its room in the bar with every word whole. */

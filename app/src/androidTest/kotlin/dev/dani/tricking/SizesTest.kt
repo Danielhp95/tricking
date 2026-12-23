@@ -13,16 +13,19 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.then
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.test.platform.app.InstrumentationRegistry
+import dev.dani.tricking.ui.HeadingAnd
 import dev.dani.tricking.ui.Page
 import dev.dani.tricking.ui.TrickScreen
 import dev.dani.tricking.ui.TrickingTheme
 import dev.dani.tricking.ui.WordTap
+import kotlin.math.roundToInt
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Rule
@@ -33,6 +36,7 @@ class SizesTest {
     @get:Rule val rule = createComposeRule()
     private val catalogue = (InstrumentationRegistry.getInstrumentation().targetContext.applicationContext as App).catalogue
     private val phone = DpSize(417.dp, 975.dp)
+    private val smallPhone = DpSize(360.dp, 640.dp)
 
     private fun show(text: Float, size: DpSize = phone, screen: @Composable () -> Unit) = rule.setContent {
         DeviceConfigurationOverride(DeviceConfigurationOverride.ForcedSize(size) then DeviceConfigurationOverride.FontScale(text)) { TrickingTheme(screen) }
@@ -59,6 +63,12 @@ class SizesTest {
         val trick = catalogue.tricks.maxBy { t -> t.tutorials.maxOfOrNull { it.channel.length } ?: 0 }
         show(2f) { TrickScreen(trick, catalogue, emptyList(), {}, {}, {}, {}) }
         for (video in trick.tutorials) assertFalse(video.channel, layout(rule.onAllNodesWithText(video.channel, substring = true, useUnmergedTree = true)[0]).isCut())
+    }
+
+    @Test fun anActionThatWrapsBesideItsHeadingEndsAtTheEdge() {
+        show(2f, smallPhone) { HeadingAnd("Tutorials", "Search YouTube") {} }
+        val lines = layout(rule.onNodeWithText("Search YouTube", useUnmergedTree = true))
+        assertEquals(List(2) { lines.size.width }, List(lines.lineCount) { lines.getLineRight(it).roundToInt() })
     }
 
     private fun layout(text: SemanticsNodeInteraction) =
