@@ -128,7 +128,7 @@ full-up
 - Hold your first look longer before turning
 - Open your chest, squeeze your glutes
 - Press arms down by your sides, slightly away
-- At the top, look over your shoulder and twist
+- Twist through by the top, then tuck
 - Spot the floor, land on both feet
 
 full-up-crowd-awakener < full-up
@@ -178,7 +178,7 @@ full-feilong < full-twist
 full-rocketboi < full-twist
 - Twist early, finish it near the top
 - Fold into a pike, legs straight
-- One hand to the opposite ankle, other reaches out
+- One hand to the opposite ankle, other arm behind
 - Let go early, find the floor
 
 full-pike < full-twist
@@ -194,8 +194,8 @@ full-pike-round < full-pike
 - Round kick through, land on the outside leg
 
 pop-donut-boy
-- Punch up tall, chest stays up
-- Lift both legs into a tight pike
+- Punch up tall, don't lean back
+- Fold your chest down to straight legs
 - Hold behind the knees or ankles
 - Turn from the hips while you're folded
 - Open late, both feet under you
@@ -317,9 +317,9 @@ arabian-scissor-hyperhook < arabian-scissor
 
 full-tai-fighter-hyperhook < full-hyperhook
 - Twist early: the grab needs room
-- Catch the hooking foot as you turn
+- Catch the inside foot as you turn
 - Hold it until you see the target
-- Let go, whip the hook through
+- Let go, hook through, land on the inside leg
 
 full-tai-fighter-knife < full-tai-fighter
 - Let go early, round kick at the top
@@ -359,9 +359,9 @@ full-feilong-double < full-feilong
 
 rocketboi-full-doubleleg-rocketboi < full-twist
 - Set tall, snap into a pike going up
-- One hand to the opposite ankle, other reaches out
-- Twist folded, legs squeezed together
-- Hit the same pose coming down
+- One hand to the opposite ankle, other arm behind
+- Open long, arms in, legs squeezed to twist
+- Fold again, hit the same pose coming down
 - Let go early, find your feet
 
 filipino < arabian
@@ -377,8 +377,8 @@ full-scissor < full-twist
 - Land on the outside leg, facing your DOM
 
 arabian-scissor-round < arabian-scissor
-- Scissor early, at the top
-- Keep turning, fold the inside knee back in
+- Scissor early, grab the inside leg
+- Let go, keep turning, fold the inside knee
 - Lift the outside knee, turn that hip out
 - Round kick through, land on the outside leg
 
@@ -474,8 +474,8 @@ rodeo-full-snapu < rodeo-full
 - Land on the outside leg, in complete
 
 full-up-twist < full-up
-- Hold the stall to the very top
-- Coming over, snap the arms in
+- Stall early, twist through near the top
+- On the way down, snap the arms in again
 - Legs together, look over your shoulder
 - Open late, land on the outside leg
 
