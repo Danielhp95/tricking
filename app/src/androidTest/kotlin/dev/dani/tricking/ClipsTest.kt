@@ -20,11 +20,12 @@ class ClipsTest {
         val app = instrumentation.targetContext.applicationContext as App
         val clips = (app.catalogue.tricks.mapNotNull { it.clip } + app.catalogue.glossary.flatMap { it.terms }.mapNotNull { it.clip }).map { it.id }.distinct()
         val bad = mutableListOf<String>()
-        clips.chunked(clips.size / 4 + 1).map { some -> Thread { some.filterNot(::plays).let { synchronized(bad) { bad += it } } }.apply { start() } }.forEach { it.join() }
+        clips.chunked(clips.size / 4 + 1).map { some -> Thread { some.mapNotNull(::fault).let { synchronized(bad) { bad += it } } }.apply { start() } }.forEach { it.join() }
         assertEquals("of ${clips.size}", emptyList<String>(), bad)
     }
 
-    private fun plays(id: String): Boolean {
+    /** What keeps a clip from showing a picture; null if nothing does. */
+    private fun fault(id: String): String? {
         val shown = CountDownLatch(1)
         var error: PlaybackException? = null
         lateinit var player: ExoPlayer
@@ -41,10 +42,10 @@ class ClipsTest {
                 prepare()
             }
         }
-        val ok = shown.await(15, TimeUnit.SECONDS) && error == null
+        val inTime = shown.await(15, TimeUnit.SECONDS)
         instrumentation.runOnMainSync { player.release() }
         surface.release()
         texture.release()
-        return ok
+        return error?.let { "$id: ${it.errorCodeName}" } ?: if (inTime) null else "$id: no picture in 15 s"
     }
 }
