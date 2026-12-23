@@ -4,12 +4,15 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyColumn
@@ -30,6 +33,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -40,6 +44,7 @@ import dev.dani.tricking.Category
 import dev.dani.tricking.Search
 import dev.dani.tricking.Trick
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun TricksScreen(catalogue: Catalogue, search: Search<Trick>, list: LazyListState, open: (Trick) -> Unit) {
     var query by rememberSaveable { mutableStateOf("") }
@@ -56,7 +61,8 @@ fun TricksScreen(catalogue: Catalogue, search: Search<Trick>, list: LazyListStat
 
     Column(Modifier.fillMaxSize()) {
         SearchField(query, "Search tricks") { show(it, category) }
-        Categories(catalogue.categories, category) { show(query, it) }
+        // On its side, the keyboard leaves room for only one of them: the categories or the results.
+        if (!WindowInsets.isImeVisible || LocalWindowInfo.current.containerDpSize.height > 480.dp) Categories(catalogue.categories, category) { show(query, it) }
         if (found.isEmpty()) {
             NoMatch(query, category, elsewhere = category != null && search.find(query).isNotEmpty()) { show(query, null) }
         } else LazyColumn(Modifier.fillMaxSize(), list, PaddingValues(bottom = 24.dp)) {

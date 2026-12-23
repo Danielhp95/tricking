@@ -3,6 +3,7 @@ package dev.dani.tricking
 import android.app.Activity
 import android.app.Instrumentation.ActivityResult
 import android.content.Intent
+import android.content.pm.ActivityInfo
 import android.view.KeyEvent
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.SemanticsActions
@@ -21,8 +22,10 @@ import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasStateDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
+import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -55,6 +58,7 @@ class FlowTest {
     private val stored get() = GreenlightStore(File(app.filesDir, "greenlights.json")).edits.value
 
     @Before @After fun forgetEdits() = app.greenlights.edits.value.keys.forEach { app.greenlights.reset(it) }
+    @After fun standUpAgain() = rule.runOnUiThread { rule.activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED }
 
     private fun type(text: String) = rule.onNodeWithContentDescription("Search tricks").performTextReplacement(text)
     private fun onPage(name: String) = rule.onNode(isHeading() and hasText(name)).assertIsDisplayed()
@@ -67,6 +71,10 @@ class FlowTest {
         InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
         waitForKeyboard(false)
         rule.onNodeWithContentDescription("Clear").assertIsDisplayed() // and the search is still there
+    }
+    private fun turn() {
+        rule.runOnUiThread { rule.activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE }
+        rule.waitUntil(8_000) { rule.onAllNodes(isRoot()).onFirst().fetchSemanticsNode().size.run { width > height } }
     }
     private fun waitForKeyboard(open: Boolean = true) = rule.waitUntil(5_000) {
         WindowInsetsCompat.toWindowInsetsCompat(rule.activity.window.decorView.rootWindowInsets).isVisible(WindowInsetsCompat.Type.ime()) == open
@@ -211,6 +219,15 @@ class FlowTest {
         rule.onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.ScrollToIndex)).performTouchInput { down(center); repeat(8) { moveBy(androidx.compose.ui.geometry.Offset(0f, -150f)) }; up() }
         type("b twist")
         rule.onAllNodes(hasText("Butterfly Twist") and hasClickAction())[0].assertIsDisplayed()
+    }
+
+    @Test fun resultsShowAboveTheKeyboardOnItsSide() {
+        turn()
+        type("cork")
+        waitForKeyboard()
+        rule.onAllNodes(hasText("Corkscrew") and hasClickAction() and !hasSetTextAction())[0].assertInSight()
+        closeKeyboard()
+        rule.onNodeWithContentDescription("Inside Tricks").assertIsDisplayed()
     }
 
     @Test fun backClearsTheSearchAndTheCategoryBeforeItLeaves() {
