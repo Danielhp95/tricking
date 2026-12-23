@@ -6,6 +6,7 @@ import android.content.Intent
 import android.view.KeyEvent
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
@@ -39,6 +40,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.Lifecycle
 import androidx.test.platform.app.InstrumentationRegistry
 import java.io.File
+import kotlin.math.roundToInt
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -345,6 +347,21 @@ class FlowTest {
         waitForClip("Vertical kick clip", "Playing")
         rule.onNodeWithText("From Cheat 900").assertIsDisplayed()
     }
+
+    @Test fun aGlossaryClipOpensInSightFromTheBottomOfTheList() {
+        rule.onNodeWithText("Glossary").performClick()
+        val rows = rule.onAllNodes(SemanticsMatcher("shows a clip") { it.config.getOrNull(SemanticsActions.OnClick)?.label == "Show clip" })
+        val lowest = rows.fetchSemanticsNodes().indexOfLast { it.hidden() == 0 }
+        val term = rows[lowest].fetchSemanticsNode().config[SemanticsProperties.Text].first().text
+        rows[lowest].performClick()
+        waitForClip("$term clip", "Playing")
+        rule.onNodeWithContentDescription("$term clip").assertInSight()
+        rule.onNode(hasText("From ", substring = true)).assertInSight()
+    }
+
+    /** How much of the height is cut off by the screen's edge, a bar or the keyboard. */
+    private fun SemanticsNode.hidden() = size.height - boundsInRoot.height.roundToInt()
+    private fun SemanticsNodeInteraction.assertInSight() = assertEquals("pixels out of sight", 0, fetchSemanticsNode().hidden())
 
     /** The link a tap on [row] opens. */
     private fun linkOf(row: String): String {
