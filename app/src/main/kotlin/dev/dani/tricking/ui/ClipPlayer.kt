@@ -8,13 +8,13 @@ import android.view.Surface
 import androidx.annotation.OptIn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.Stable
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.media3.common.Format
@@ -22,10 +22,16 @@ import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
+import androidx.media3.datasource.DefaultDataSource
 import androidx.media3.exoplayer.ExoPlayer
-import androidx.media3.exoplayer.Renderer
 import androidx.media3.exoplayer.mediacodec.MediaCodecAdapter
+import androidx.media3.exoplayer.Renderer
+import androidx.media3.exoplayer.source.ProgressiveMediaSource
 import androidx.media3.exoplayer.video.MediaCodecVideoRenderer
+import androidx.media3.extractor.Extractor
+import androidx.media3.extractor.ExtractorsFactory
+import androidx.media3.extractor.mp4.Mp4Extractor
+import androidx.media3.extractor.text.SubtitleParser
 import dev.dani.tricking.ClipInfo
 import java.nio.ByteBuffer
 import kotlin.math.abs
@@ -66,7 +72,7 @@ class ClipPlayer(context: Context, val clip: ClipInfo, private val start: Long =
     private val main = Handler(Looper.getMainLooper())
     private val player = ExoPlayer.Builder(context) { handler, listener, _, _, _ ->
         arrayOf(FrameRenderer(MediaCodecVideoRenderer.Builder(context).setEventHandler(handler).setEventListener(listener)) { main.post { came(it) } })
-    }.build().apply {
+    }.setMediaSourceFactory(ProgressiveMediaSource.Factory(DefaultDataSource.Factory(context), ExtractorsFactory { arrayOf(ClipExtractor()) })).build().apply {
         setVideoSurface(surface)
         setMediaItem(MediaItem.fromUri("asset:///clips/${clip.id}.mp4"), start)
         repeatMode = Player.REPEAT_MODE_ONE
@@ -219,4 +225,13 @@ private class FrameRenderer(builder: Builder, private val came: (Long) -> Unit) 
     companion object {
         const val GO_ON = Renderer.MSG_CUSTOM_BASE
     }
+}
+
+/**
+ * The last frames before a keyframe come after it in the file, and Media3 1.8.0 may then start from that keyframe, which is too late
+ * to show them. So it looks for the keyframe from a little earlier.
+ */
+@OptIn(UnstableApi::class)
+private class ClipExtractor(private val mp4: Extractor = Mp4Extractor(SubtitleParser.Factory.UNSUPPORTED)) : Extractor by mp4 {
+    override fun seek(position: Long, timeUs: Long) = mp4.seek(position, (timeUs - 300_000).coerceAtLeast(0))
 }
