@@ -30,7 +30,7 @@ Tricktionary.
 - Shows, for each of the 568 tricks: the clip, the description, the prerequisites and the follow-ups as links, its page
   on Loopkicks' site, and tutorials on YouTube, in English, Spanish, French or Chinese.
 - Plays the clip in full screen, and goes through it frame by frame.
-- Draws the tricks as a graph: what each one needs, what it leads to, and the shortest way between two. "See in graph"
+- Draws the tricks as a graph: what each one needs, what it leads to, and the shortest way between two. The graph icon
   on a trick's page shows where it is.
 - Lists greenlights for each trick: three to six short cues to check yourself against. You can edit them. They are
   drafts, put together from tutorials and from what the clips show. They are not Loopkicks' and don't replace a coach.

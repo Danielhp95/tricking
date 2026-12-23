@@ -92,10 +92,12 @@ Typing narrows the list. Search accepts:
 
 The plain trick ranks above its variations.
 
-**Trick page.** Name, category and sub-group, clip (looping, silent), the site's
-description, prerequisites as links, greenlights with an edit button, tutorials,
-and last the follow-ups: the tricks that need this one. A line right below the
-description credits Loopkicks and opens the trick's page there.
+**Trick page.** Tight, so that all but the follow-ups fits on one screen. The name
+stays in the bar, with category and sub-group under it. Then the clip (looping,
+silent), the site's description, "Needs" with the prerequisites as links,
+greenlights with an edit button, tutorials, and "Leads to" with the follow-ups:
+the tricks that need this one. The last line credits Loopkicks and opens the
+trick's page there; holding it copies that link.
 
 **Clip.** A tap on the picture pauses it. A slim row under it has play, a line to
 drag along, one frame back, one frame forward, and full screen, which keeps the
@@ -119,8 +121,8 @@ also has a YouTube search link, which is all a rare variation gets when nobody
 has made a tutorial for it. The links need a connection; the app itself still
 asks for no internet permission, because YouTube opens them.
 
-**Links in a line.** Where a line of text leads to another trick ("Like X, but:",
-"For X"), the name is set apart by its colour alone: an orange more vivid than that of
+**Links in a line.** Where a line of text leads to another trick ("Needs X",
+"Like X, but:", "For X"), the name is set apart by its colour alone: an orange more vivid than that of
 the buttons, because grey words stand right beside it.
 
 **Graph.** The second tab. Every trick is a dot, bigger the more tricks build on
@@ -134,7 +136,7 @@ zoom in: hubs first, and a small trick's only once it covers no other dot.
   The rest steps back, the more the further it is.
 - A card shows how many it has of each and opens the trick's page. "Way to another
   trick" lights the shortest way between two and counts its steps.
-- "See in graph" on a trick's page opens the graph there, and back returns. It
+- The graph icon on a trick's page opens the graph there, and back returns. It
   shows for a moment where the trick is on the whole graph, then moves in.
 - On its side, the phone shows the graph on its side.
 - One finger moves and two zoom. Everything the graph tells is also on the tricks'
