@@ -12,6 +12,7 @@ import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.then
 import androidx.compose.ui.text.TextLayoutResult
@@ -19,9 +20,11 @@ import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.test.platform.app.InstrumentationRegistry
 import dev.dani.tricking.ui.Page
+import dev.dani.tricking.ui.TrickScreen
 import dev.dani.tricking.ui.TrickingTheme
 import dev.dani.tricking.ui.WordTap
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Rule
 import org.junit.Test
 
@@ -48,12 +51,19 @@ class SizesTest {
         assertEquals(emptyList<String>(), names.take(25).filter {
             name = it
             val lines = layout(rule.onNode(hasText(it) and !isHeading()))
-            lines.isLineEllipsized(lines.lineCount - 1) || lines.breaksAWord()
+            lines.isCut() || lines.breaksAWord()
         })
+    }
+
+    @Test fun aTutorialSaysWhoseItIsInTheLargestText() {
+        val trick = catalogue.tricks.maxBy { t -> t.tutorials.maxOfOrNull { it.channel.length } ?: 0 }
+        show(2f) { TrickScreen(trick, catalogue, emptyList(), {}, {}, {}, {}) }
+        for (video in trick.tutorials) assertFalse(video.channel, layout(rule.onAllNodesWithText(video.channel, substring = true, useUnmergedTree = true)[0]).isCut())
     }
 
     private fun layout(text: SemanticsNodeInteraction) =
         mutableListOf<TextLayoutResult>().also { found -> text.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(found) } }.single()
 
+    private fun TextLayoutResult.isCut() = isLineEllipsized(lineCount - 1)
     private fun TextLayoutResult.breaksAWord() = (1 until lineCount).any { layoutInput.text[getLineStart(it) - 1] != ' ' }
 }

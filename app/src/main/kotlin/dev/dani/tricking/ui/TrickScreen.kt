@@ -24,6 +24,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineBreak
@@ -32,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import dev.dani.tricking.Catalogue
 import dev.dani.tricking.Trick
 import dev.dani.tricking.Tutorial
+import kotlin.math.roundToInt
 
 @Composable
 fun TrickScreen(trick: Trick, catalogue: Catalogue, greenlights: List<String>, open: (String) -> Unit, inGraph: () -> Unit, edit: () -> Unit, back: () -> Unit) = Page(
@@ -99,6 +101,7 @@ private fun Greenlights(lines: List<String>, base: Trick?, open: (String) -> Uni
 private fun Tutorials(trick: Trick, taught: Trick?, open: (String) -> Unit, watch: (Tutorial) -> Unit) {
     if (taught == null) return Quiet("None found.", Modifier.padding(horizontal = EDGE, vertical = 6.dp))
     if (taught != trick) LinkLine("For ", taught.name, "Open the trick") { open(taught.id) }
+    val lines = LocalDensity.current.fontScale.roundToInt().coerceAtLeast(1) // large text takes two for what others read on one
     for (video in taught.tutorials) Row(
         Modifier.fillMaxWidth().clickable(onClickLabel = "Watch on YouTube", role = Role.Button) { watch(video) }.heightIn(min = 48.dp).padding(horizontal = EDGE, vertical = 8.dp),
         Arrangement.spacedBy(16.dp), Alignment.CenterVertically,
@@ -106,11 +109,11 @@ private fun Tutorials(trick: Trick, taught: Trick?, open: (String) -> Unit, watc
         Column(Modifier.weight(1f)) {
             Text(
                 video.channel + video.language?.let { " · $it" }.orEmpty(),
-                color = MaterialTheme.colorScheme.onBackground, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                color = MaterialTheme.colorScheme.onBackground, style = MaterialTheme.typography.bodyLarge, maxLines = lines, overflow = TextOverflow.Ellipsis,
             )
             Text(
                 video.title,
-                color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium, maxLines = lines, overflow = TextOverflow.Ellipsis,
             )
         }
         Quiet("${video.seconds / 60}:%02d".format(video.seconds % 60))
