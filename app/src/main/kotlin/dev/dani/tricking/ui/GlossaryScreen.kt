@@ -10,10 +10,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -61,6 +64,12 @@ fun GlossaryScreen(catalogue: Catalogue, search: Search<Term>, list: LazyListSta
 
 @Composable
 private fun TermRow(term: Term, trick: Trick?, watched: Boolean, open: (Trick) -> Unit, tap: () -> Unit) {
+    val clip = remember { BringIntoViewRequester() }
+    var shown by remember { mutableStateOf(watched) } // a clip that is open when its row scrolls into sight moves nothing
+    LaunchedEffect(watched) {
+        if (watched && !shown) clip.bringIntoView()
+        shown = watched
+    }
     Column(Modifier.fillMaxWidth().then(if (term.clip != null) Modifier.clickable(onClickLabel = if (watched) "Hide clip" else "Show clip", onClick = tap) else Modifier)) {
         Row(Modifier.padding(horizontal = EDGE, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
@@ -72,7 +81,7 @@ private fun TermRow(term: Term, trick: Trick?, watched: Boolean, open: (Trick) -
                 Modifier.padding(start = 12.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        if (watched && term.clip != null) {
+        if (watched && term.clip != null) Column(Modifier.bringIntoViewRequester(clip)) {
             Clip(term.clip, "${term.term} clip", Modifier.padding(horizontal = EDGE).clip(CORNERS))
             if (trick != null) LinkLine("From ", trick.name, "Open the trick") { open(trick) }
         }
