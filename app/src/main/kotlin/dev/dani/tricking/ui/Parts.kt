@@ -198,6 +198,9 @@ val BARS: WindowInsets @Composable get() = WindowInsets.systemBarsIgnoringVisibi
 
 private val LocalOver = staticCompositionLocalOf { mutableStateOf<(@Composable () -> Unit)?>(null) }
 
+/** Whether something covers the page. */
+val covered @Composable get() = LocalOver.current.value != null
+
 /** Covers the page it is on with [content], for as long as it is called. */
 @Composable
 fun OverPage(content: @Composable () -> Unit) {

@@ -1,6 +1,7 @@
 package dev.dani.tricking
 
 import android.app.UiAutomation
+import android.content.res.AssetFileDescriptor
 import android.content.res.Configuration
 import android.content.res.loader.AssetsProvider
 import android.content.res.loader.ResourcesLoader
@@ -53,10 +54,14 @@ class PlayerTest {
 
     // The app finds the test's clip where the twist's would be.
     private var rate = "30"
+    private var broken = false
     private val swap = ResourcesLoader().apply {
         addProvider(ResourcesProvider.empty(object : AssetsProvider {
-            override fun loadAssetFd(path: String, mode: Int) =
-                if (path.endsWith("clips/butterfly-twist.mp4")) device.context.assets.openFd("numbers-$rate.mp4") else null
+            override fun loadAssetFd(path: String, mode: Int): AssetFileDescriptor? {
+                if (!path.endsWith("clips/butterfly-twist.mp4")) return null
+                val whole = device.context.assets.openFd("numbers-$rate.mp4")
+                return if (broken) AssetFileDescriptor(whole.parcelFileDescriptor, whole.startOffset + 99, 99) else whole
+            }
         }))
     }
 
@@ -246,8 +251,11 @@ class PlayerTest {
         line().assertIsDisplayed()
         tap("Play")
         rule.mainClock.advanceTimeBy(1_500)
-        line().assertIsDisplayed()
-        rule.mainClock.advanceTimeBy(1_500)
+        line().performTouchInput { click(center) }
+        plays()
+        rule.mainClock.advanceTimeBy(1_200)
+        line().assertIsDisplayed() // for 2 more seconds since the touch
+        rule.mainClock.advanceTimeBy(3_000)
         line().assertDoesNotExist()
     }
 
@@ -287,6 +295,17 @@ class PlayerTest {
         plays()
     }
 
+    @Test fun aClipThatFailedIsTriedAgainOnReturning() {
+        broken = true
+        open("Butterfly Twist", "Failed")
+        line().assertDoesNotExist()
+        broken = false
+        leaveAndReturn()
+        waitFor("Playing")
+        plays()
+        line().assertIsDisplayed()
+    }
+
     @Test fun theFrameIsKeptWhenAndroidHasEndedTheAppMeanwhile() {
         openTwist()
         pause()
@@ -310,10 +329,10 @@ class PlayerTest {
         waitFor("Paused", "Hyper clip")
     }
 
-    private fun open(trick: String) {
+    private fun open(trick: String, state: String = "Playing") {
         rule.onNodeWithContentDescription("Search tricks").performTextReplacement(trick)
         rule.onAllNodes(hasText(trick) and hasClickAction() and !hasSetTextAction())[0].performClick()
-        waitFor("Playing", "$trick clip")
+        waitFor(state, "$trick clip")
     }
 
     private fun openTwist() = open("Butterfly Twist")
@@ -356,17 +375,17 @@ class PlayerTest {
     /** The frame the clip shows now. */
     private fun number() = rule.runOnUiThread { picture()?.bitmap?.number() }
 
-    /** The frame the clip shows once it no longer moves. */
+    /** The frame the clip shows once it no longer moves, which is also the one the line says. */
     private fun still(): Int {
         var last = number()
-        repeat(40) {
-            rule.mainClock.advanceTimeBy(250)
-            Thread.sleep(250)
+        repeat(80) {
+            rule.mainClock.advanceTimeBy(100)
+            Thread.sleep(100)
             val now = number()
-            if (now != null && now == last) return now
+            if (now != null && now == last && says() == "${now + 1} of 150") return now
             last = now
         }
-        throw AssertionError("the clip does not stand still")
+        throw AssertionError("the clip does not stand still: it shows $last, and the line says ${says()}")
     }
 
     private fun plays() {

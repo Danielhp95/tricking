@@ -51,14 +51,12 @@ class ClipPlayer(context: Context, val clip: ClipInfo, private val start: Long =
     var frames by mutableIntStateOf(0)
         private set
 
-    /** Whether a finger on the line holds the clip still. */
-    var held by mutableStateOf(false)
-        private set
-    private val still get() = held || !playing
+    /** Whether it stands still: paused, or held by a finger on the line. */
+    val still get() = held || !playing
+    private var held by mutableStateOf(false)
 
     private var ahead = false // the picture has gone on without the player's clock
     private var fps = 0f
-    private var asked = 0L
     private var visible = false
 
     // The player's own surface, whichever view shows it: a paused clip that moves to another view or is resized keeps its
@@ -83,7 +81,6 @@ class ClipPlayer(context: Context, val clip: ClipInfo, private val start: Long =
         fps = player.videoFormat?.frameRate ?: return
         frames = (player.duration * fps / 1000).roundToInt()
         val n = (us * fps / 1_000_000).roundToInt()
-        if (!arrived && n == frame) android.util.Log.i("STEP", "$n ${(System.nanoTime() - asked) / 1_000_000f}")
         if (arrived || n == frame || ahead && n > frame) {
             frame = n
             arrived = true
@@ -107,8 +104,7 @@ class ClipPlayer(context: Context, val clip: ClipInfo, private val start: Long =
         val by = n.mod(frames) - frame
         if (by == 0) return
         frame += by
-        asked = System.nanoTime()
-        if (still && by in 1..30 && (arrived || ahead)) {
+        if (still && by in 1..30 && (arrived || ahead)) { // a short way forward takes no seek
             ahead = true
             arrived = false
             player.createMessage(player.getRenderer(0)).setType(FrameRenderer.GO_ON).setPayload(by).send()
@@ -132,6 +128,11 @@ class ClipPlayer(context: Context, val clip: ClipInfo, private val start: Long =
 
     fun onScreen(yes: Boolean) {
         visible = yes
+        if (yes && player.playerError != null) { // another app may have taken the decoder meanwhile, so try again
+            state = "Loading"
+            if (frames > 0) seek()
+            player.prepare()
+        }
         settle()
     }
 

@@ -100,9 +100,9 @@ fun Clip(clip: ClipInfo, label: String, modifier: Modifier = Modifier) = key(cli
 fun ClipWithRow(clip: ClipInfo, label: String, modifier: Modifier = Modifier) = key(clip.id) {
     val player = ClipPlayer.of(clip)
     if (player.full) OverPage { FullScreen(player, label) }
-    Column(modifier.asWideAsFits(clip)) { // which keeps its place on the page under the full screen
-        Box(Modifier.aspectRatio(clip.shape)) { if (!player.full) Picture(player, Modifier.fillMaxSize().tapToPause(player, label)) }
-        Box(Modifier.height(48.dp)) { if (!player.full && player.state != "Failed") PlayerRow(player) { player.full = true } }
+    if (!covered) Column(modifier.asWideAsFits(clip)) { // the picture can only be in one place, and changes it within one frame
+        Picture(player, Modifier.aspectRatio(clip.shape).tapToPause(player, label))
+        if (player.state != "Failed") PlayerRow(player, "Full screen", R.drawable.ic_full) { player.full = true }
     }
 }
 
@@ -171,33 +171,37 @@ private fun FullScreen(player: ClipPlayer, label: String) {
     }
 
     var row by remember { mutableStateOf(true) }
-    LaunchedEffect(player.playing, player.held) {
+    LaunchedEffect(player.still, player.arrived) {
         row = true
-        if (player.playing && !player.held) {
+        if (!player.still) {
             delay(2_000)
             row = false
         }
     }
-    Box(Modifier.fillMaxSize().background(Color.Black)) {
-        Box(Modifier.fillMaxSize().tapToPause(player, label), Alignment.Center) { Picture(player, Modifier.aspectRatio(player.clip.shape)) }
-        AnimatedVisibility(row, Modifier.align(Alignment.BottomCenter), fadeIn(), fadeOut()) {
-            WhiteOnBlack {
+    WhiteOnBlack {
+        Box(Modifier.fillMaxSize().background(Color.Black)) {
+            Box(Modifier.fillMaxSize().tapToPause(player, label), Alignment.Center) { Picture(player, Modifier.aspectRatio(player.clip.shape)) }
+            AnimatedVisibility(row, Modifier.align(Alignment.BottomCenter), fadeIn(), fadeOut()) {
                 Box(Modifier.background(Brush.verticalGradient(listOf(Color.Transparent, Color(0xB3000000)))).windowInsetsPadding(BARS)) {
-                    PlayerRow(player) { leaving = true }
+                    PlayerRow(player, "Leave full screen", R.drawable.ic_full_leave) { leaving = true }
                 }
             }
         }
     }
 }
 
+/** What the clip can do, with [turn] to go into full screen or out of it. */
 @Composable
-private fun PlayerRow(player: ClipPlayer, turn: () -> Unit) =
-    Row(Modifier.fillMaxWidth().padding(horizontal = EDGE - 12.dp), verticalAlignment = Alignment.CenterVertically) {
+private fun PlayerRow(player: ClipPlayer, turnLabel: String, @DrawableRes turnIcon: Int, turn: () -> Unit) =
+    Row(Modifier.fillMaxWidth().padding(start = EDGE - 18.dp, end = EDGE - 12.dp), verticalAlignment = Alignment.CenterVertically) {
         IconTap(if (player.playing) R.drawable.ic_pause else R.drawable.ic_play, if (player.playing) "Pause" else "Play", tap = player::toggle)
         Line(player, Modifier.weight(1f))
         StepTap(R.drawable.ic_frame_back, "Frame back", player, -1)
         StepTap(R.drawable.ic_frame_forward, "Frame forward", player, 1)
-        IconTap(if (player.full) R.drawable.ic_full_leave else R.drawable.ic_full, if (player.full) "Leave full screen" else "Full screen", tap = turn)
+        // Without a ripple, which would go on drawing the old place of the picture after it has left.
+        Box(Modifier.size(48.dp).clickable(null, null, role = Role.Button, onClick = turn), Alignment.Center) {
+            Icon(painterResource(turnIcon), turnLabel, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
     }
 
 /** How far the clip is. A finger on it goes to any other frame, and the clip is held still for as long as it drags. */
@@ -206,6 +210,10 @@ private fun Line(player: ClipPlayer, modifier: Modifier) {
     val played = MaterialTheme.colorScheme.primary
     val rest = MaterialTheme.colorScheme.outline
     val dot = with(LocalDensity.current) { 5.dp.toPx() }
+    fun go(x: Float, width: Int) {
+        val last = (player.frames - 1).coerceAtLeast(0)
+        player.goTo(((x - dot) / (width - 2 * dot) * last).roundToInt().coerceIn(0, last))
+    }
     DisposableEffect(player) { onDispose { player.hold(false) } } // a finger may still be on it when it goes
     Spacer(
         modifier.height(48.dp)
@@ -213,24 +221,15 @@ private fun Line(player: ClipPlayer, modifier: Modifier) {
                 contentDescription = "Frame"
                 if (player.frames == 0) return@semantics
                 // A screen reader is not told of every frame while the clip plays.
-                val frame = if (player.playing) Snapshot.withoutReadObservation { player.frame } else player.frame
+                val frame = if (player.still) player.frame else Snapshot.withoutReadObservation { player.frame }
                 stateDescription = "${frame + 1} of ${player.frames}"
                 progressBarRangeInfo = ProgressBarRangeInfo(frame.toFloat(), 0f..player.frames - 1f)
                 setProgress { player.goTo(it.roundToInt()); true }
             }
             .pointerInput(player) {
-                fun go(x: Float) {
-                    val last = (player.frames - 1).coerceAtLeast(0)
-                    player.goTo(((x - dot) / (size.width - 2 * dot) * last).roundToInt().coerceIn(0, last))
-                }
-                detectHorizontalDragGestures({ player.hold(true) }, { player.hold(false) }, { player.hold(false) }) { finger, _ -> go(finger.position.x) }
+                detectHorizontalDragGestures({ player.hold(true) }, { player.hold(false) }, { player.hold(false) }) { finger, _ -> go(finger.position.x, size.width) }
             }
-            .pointerInput(player) {
-                detectTapGestures { finger ->
-                    val last = (player.frames - 1).coerceAtLeast(0)
-                    player.goTo(((finger.x - dot) / (size.width - 2 * dot) * last).roundToInt().coerceIn(0, last))
-                }
-            }
+            .pointerInput(player) { detectTapGestures { go(it.x, size.width) } }
             .drawBehind {
                 val here = Offset(dot + (size.width - 2 * dot) * player.frame / (player.frames - 1).coerceAtLeast(1), center.y)
                 drawLine(rest, Offset(dot, center.y), Offset(size.width - dot, center.y), 2.dp.toPx(), StrokeCap.Round)
