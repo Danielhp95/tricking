@@ -104,8 +104,8 @@ straddle-corkscrew < corkscrew
 - Close the legs to land on the outside leg
 
 handcuff-corkscrew < corkscrew
-- Swing the arms up for the set as usual
-- Hands behind your back as you turn
+- Hands behind your back before you swing
+- Swing harder: no arms to lift you
 - Twist from the shoulders and hips
 - Wrap the legs tighter to make up for it
 
@@ -115,6 +115,7 @@ corkscrew-wackknife < corkscrew
 - Keep the hips square to the target
 - Swing the inside leg across, outside to in
 - Switch from the hips, outside leg kicks out
+- Land on both feet, one right after the other
 
 gainer-arabian-grab-crowd-awakener < gainer-arabian
 - Swing higher: a grab and a split
@@ -125,8 +126,7 @@ gainer-arabian-grab-crowd-awakener < gainer-arabian
 gainer-sidewinder < gainer-flash
 - Swing over the top before you twist
 - Arch, chest open, arms wide
-- Leave the outside leg long behind you
-- Hold it still, turn around it
+- Reach the outside leg wide to pull the twist
 - Turn the foot out to land in complete
 
 donut-boy
@@ -135,7 +135,7 @@ donut-boy
 - Lift both legs into a tight pike
 - Hold behind the legs, turn from the hips
 - Stay folded until you see the floor
-- Open, land on the outside leg
+- Open, land on both feet
 
 corkscrew-swipe
 - Swing hip-high or higher, eyes on your target
@@ -276,7 +276,7 @@ gainer-scissor-late-round < gainer-scissor
 shuriken-cutter-scissor < shuriken-cutter
 - Crescent and hook early and small
 - Bring the inside knee up as the hook drops
-- Round kick it, hips flipping away
+- Kick it back the way it came, flipping away
 - Land on the outside leg, facing your DOM
 
 corkscrew-swipe-late-swipe < corkscrew-swipe-late-round
@@ -388,7 +388,7 @@ dragonfly-double-corkscrew-round < dragonfly-double-corkscrew
 
 peter-pan-double-corkscrew < double-corkscrew
 - Swing the arms up for the set as usual
-- Snap both hands to your hips, elbows in
+- Snap both hands to your hips, elbows out
 - Twist from the shoulders and hips
 - Wrap the legs tighter to make up for it
 
@@ -435,7 +435,7 @@ triple-corkscrew
 - Push through your takeoff toes, squeeze that glute
 - Wait for hips at head height, then rip
 - Cross your ankles, brace your core
-- Spot the floor each twist, land on forefeet
+- Spot the floor each twist, land on the forefoot
 
 dragonfly-triple-corkscrew < dragonfly-double-corkscrew
 - Set higher: height buys the third twist
@@ -483,6 +483,6 @@ quad-corkscrew < triple-corkscrew
 
 peter-pan-corkscrew < corkscrew
 - Swing the arms up for the set as usual
-- Snap both hands to your hips, elbows in
+- Snap both hands to your hips, elbows out
 - Twist from the shoulders and hips
 - Wrap the legs tighter to make up for it

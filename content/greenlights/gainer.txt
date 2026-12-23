@@ -40,7 +40,7 @@ gainer-figure-4 < gainer-flash
 - Let the swing knee bend at the top
 - Cross that ankle over the other knee
 - Hold the 4 as you go over
-- Uncross early, reach the swing leg down
+- Uncross early, reach the takeoff leg down
 
 gainer-rocketboi < gainer-flash
 - Swing higher: the pose needs time
@@ -49,10 +49,10 @@ gainer-rocketboi < gainer-flash
 - Let go early, reach for the floor
 
 rodeo-gainer-switch < gainer-switch
-- Swing higher: the grab needs time
-- Fold one heel up behind you, arch
+- Fold the swing heel up behind you, arch
 - Catch the ankle, chest open
-- Let go in time to reach the landing leg
+- Jump higher: that leg can't swing
+- Let go, land on the takeoff leg
 
 gainer-switch-hawkeye < gainer-switch
 - Switch early, as you go over the top
@@ -121,8 +121,8 @@ gainer-figure-4-sidekick < gainer-figure-4
 
 gainer-scissor
 - Control the setup, reach both arms overhead
-- Swing a straight, tight leg high, turn slightly
-- Keep that leg up beside your head
+- Swing a straight leg high, turning halfway over
+- Grab that leg, hold it beside your head
 - Push the other leg down into a split
 - Keep your eyes up on your target
 - Land under yourself, knee bent, pivot out

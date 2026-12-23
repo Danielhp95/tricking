@@ -8,7 +8,7 @@ butterfly-kick
 - Kick the swing leg straight up behind you
 - Jump off the other, lifting chest and arms
 - Stay flat: chest to the floor, eyes forward
-- Switch legs, land on the swing leg
+- Let the swing leg fall first, land on it
 
 butter-knife < butterfly-kick
 - Keep turning as the first leg passes
@@ -29,13 +29,13 @@ butterfly-kick-switch-hyperhook < butterfly-kick-switch
 - Hook through, land on the inside leg
 
 butterfly-kick-terada-grab < butter-knife
-- Fold the hooking heel up behind you early
+- Fold the hooking leg up to your hands early
 - Catch that foot with both hands
 - Hold it until you see the target
 - Let go and hook, land on the inside leg
 
 illusion-twist < butterfly-kick
-- Get airborne first, then start the twist
+- Get airborne first, then turn to the target
 - Pull arms to your shoulder, legs together
 - Open up the moment you see the target
 - Sweep a big crescent, inside to outside
@@ -48,7 +48,7 @@ butterfly-kick-scissor < butterfly-kick
 - Land on the outside leg, facing your DOM
 
 butterfly-kick-late-hook < butterfly-kick
-- Stay flat and turn a little further
+- Tuck and keep turning past the usual landing
 - Reach the swing leg down, knee soft
 - Keep the other knee folded as you touch
 - Hook it through late and low
@@ -130,7 +130,7 @@ sidewinder
 - Set up like a butterfly kick, chest sideways
 - Drive the swing leg high before leaving the floor
 - Keep driving that heel, hips and back open
-- Hold the other leg still, turn around it
+- Reach the outside leg wide to pull the twist
 - Find the floor, ride the kick down
 - Turn the foot out to land in complete
 
@@ -140,6 +140,7 @@ butterfly-twist-wackknife < butterfly-twist
 - Keep the hips square to the target
 - Swing the inside leg across, outside to in
 - Switch from the hips, outside leg kicks out
+- Land on both feet, inside leg first
 
 butterfly-twist-hyper < butterfly-twist
 - Stay wrapped past the usual landing
@@ -194,14 +195,14 @@ double-butterfly-twist
 - Hold the wrap, then open and reach down
 
 touchup-double-butterfly-twist < double-butterfly-twist
-- Dip until the inside hand reaches the floor
+- Dip until the lower hand reaches the floor
 - Touch and push, don't lean on it
 - Let the legs rise before the hand leaves
 - Pull that hand in to start the twist
 
 double-peter-pan-butterfly-twist < double-butterfly-twist
 - Swing the arms up for the set as usual
-- Snap both hands to your hips, elbows in
+- Snap both hands to your hips, elbows out
 - Twist from the shoulders and hips
 - Wrap the legs tighter to make up for it
 
@@ -276,11 +277,11 @@ kaydem < blasterscoot
 - Pivot a full turn on the standing foot
 
 cartwheel
-- Start turned about 45° off your target
+- Start side-on to your DOM
 - Dip the chest fast as the swing leg kicks
 - Plant the hands wide, keep travelling
 - Push the floor away through your shoulders
-- Pull the legs together, stand up fast
+- Land one foot at a time, stand up side-on
 
 cartwheel-late-swipe < cartwheel
 - Push off the hands, keep the chest low
@@ -316,11 +317,12 @@ helicoptero
 - Pull the first leg back as the other falls
 - Sweep both legs in one big circle
 - Keep pushing tall through your second arm
-- Land on the opposite leg first
+- Land on the outside leg, facing your DOM
 
 helicoptero-e-kick < helicoptero
 - Keep one hand down, arm loaded, after the circle
 - Keep your eyes on the target
+- Switch legs before you hook
 - Fold the hooking knee, hips over the hand
 - Hook sharply, push the floor away to stand
 
@@ -329,7 +331,7 @@ aerial
 - Swing the arms down, then up behind you
 - Drive the swing leg up, hard and straight
 - Jump hard off the front foot
-- Switch legs at the top, force the kick down
+- From the top, force the swing leg down
 - Watch the floor, finish chest up
 
 aerial-hook < aerial
@@ -432,8 +434,7 @@ aerial-twist-doubleleg < aerial-twist
 aerial-sidewinder < aerial
 - Kick over the top before you twist
 - Arch, chest open, arms wide
-- Leave the outside leg long behind you
-- Hold it still, turn around it
+- Reach the outside leg wide to pull the twist
 - Turn the foot out to land in complete
 
 double-aerial-twist < aerial-twist
@@ -749,6 +750,7 @@ tak-full-wackknife < tak-full
 - Keep the hips square to the target
 - Swing the inside leg across, outside to in
 - Switch from the hips, outside leg kicks out
+- Land on both feet, inside leg first
 
 tak-full-swipe < tak-full-round
 - Kick earlier, hips still high
