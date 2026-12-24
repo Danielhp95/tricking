@@ -150,6 +150,14 @@ Transitions, Stances) plus general terms. One line per term, with a clip where
 Loopkicks has one. Covers the roughly 40 terms Loopkicks defines plus common ones it skips,
 such as snapu.
 
+**Collections.** The fourth tab. A collection is a list of bookmarked tricks with
+a name and one of eight colours. It is made, renamed, recoloured and deleted
+there, and a deleted one can be brought back until the list is left. Its page
+lists its tricks, then the follow-ups one step further and which of its tricks
+each comes from, and opens the graph. The bookmark on a trick's page puts the
+trick in collections, and is filled with the colour of the first one it is in. A
+trick that an app update drops is passed over but stays in the file.
+
 ## Left to the builder
 
 Visual details, clip quality within the size budget, how edits are stored, and

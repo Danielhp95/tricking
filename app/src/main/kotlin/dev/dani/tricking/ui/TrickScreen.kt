@@ -37,8 +37,11 @@ import dev.dani.tricking.Tutorial
 import kotlin.math.roundToInt
 
 @Composable
-fun TrickScreen(trick: Trick, catalogue: Catalogue, greenlights: List<String>, open: (String) -> Unit, inGraph: () -> Unit, edit: () -> Unit, back: () -> Unit) = Page(
-    trick.name, dotted(trick.category, trick.group), back, action = { IconTap(R.drawable.ic_graph, "See in graph", Modifier.padding(end = 6.dp), inGraph) },
+fun TrickScreen(trick: Trick, catalogue: Catalogue, greenlights: List<String>, open: (String) -> Unit, inGraph: () -> Unit, edit: () -> Unit, back: () -> Unit, bookmark: @Composable () -> Unit = {}) = Page(
+    trick.name, dotted(trick.category, trick.group), back, action = {
+        bookmark()
+        IconTap(R.drawable.ic_graph, "See in graph", Modifier.padding(end = 6.dp), tap = inGraph)
+    },
 ) {
     val context = LocalContext.current
     val text = Modifier.padding(horizontal = EDGE)

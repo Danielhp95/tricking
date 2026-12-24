@@ -34,6 +34,7 @@ Tricktionary.
   on a trick's page shows where it is.
 - Lists greenlights for each trick: three to six short cues to check yourself against. You can edit them. They are
   drafts, put together from tutorials and from what the clips show. They are not Loopkicks' and don't replace a coach.
+- Keeps collections: tricks you bookmark together, in a colour of your choice, with what they lead to.
 - Has the site's five categories, and a glossary of terms such as hyper, snapu and complete, with clips that lead to
   their tricks.
 - Works offline, and asks for no permissions. Only links to YouTube and to Loopkicks open outside it.
