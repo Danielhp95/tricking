@@ -1,10 +1,12 @@
 package dev.dani.tricking
 
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.DeviceConfigurationOverride
 import androidx.compose.ui.test.FontScale
@@ -23,10 +25,16 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.then
 import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowInsetsCompat
 import androidx.test.platform.app.InstrumentationRegistry
+import dev.dani.tricking.ui.Choice
+import dev.dani.tricking.ui.CollectionFields
+import dev.dani.tricking.ui.CollectionScreen
+import dev.dani.tricking.ui.CollectionsScreen
+import dev.dani.tricking.ui.Deleted
 import dev.dani.tricking.ui.HeadingAnd
 import dev.dani.tricking.ui.IconTap
 import dev.dani.tricking.ui.Page
@@ -34,9 +42,11 @@ import dev.dani.tricking.ui.Tabs
 import dev.dani.tricking.ui.TrickScreen
 import dev.dani.tricking.ui.TrickingTheme
 import dev.dani.tricking.ui.TricksScreen
+import dev.dani.tricking.ui.collectionColorNames
 import kotlin.math.roundToInt
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
@@ -61,7 +71,10 @@ class SizesTest {
     /** A page's bar shows all of the name, and no word broken. */
     private fun assertFitTheBar(names: List<String>, text: Float) {
         var name by mutableStateOf("")
-        show(text) { Page(name, "Backward Tricks · Corkscrew", {}, { IconTap(R.drawable.ic_graph, "See in graph") {} }) {} }
+        show(text) { Page(name, "Backward Tricks · Corkscrew", {}, {
+            IconTap(R.drawable.ic_bookmark, "Add to a collection") {}
+            IconTap(R.drawable.ic_graph, "See in graph", Modifier.padding(end = 6.dp)) {}
+        }) {} }
         assertEquals(emptyList<String>(), names.take(25).filter {
             name = it
             val lines = layout(rule.onNode(hasText(it) and isHeading()))
@@ -76,8 +89,8 @@ class SizesTest {
     }
 
     @Test fun anActionThatWrapsBesideItsHeadingEndsAtTheEdge() {
-        show(2f, smallPhone) { HeadingAnd("Tutorials", "Search YouTube") {} }
-        val lines = layout(rule.onNodeWithText("Search YouTube", useUnmergedTree = true))
+        show(2f, smallPhone) { HeadingAnd("Tutorials", "A longer action") {} }
+        val lines = layout(rule.onNodeWithText("A longer action", useUnmergedTree = true))
         assertEquals(List(2) { lines.size.width }, List(lines.lineCount) { lines.getLineRight(it).roundToInt() })
     }
 
@@ -96,6 +109,54 @@ class SizesTest {
         rule.onNodeWithContentDescription("Search tricks").performTextInput("cork")
         rule.onNodeWithText("Search all categories").performScrollTo().assertInSight()
     }
+
+    @Test fun theTabsFitOneLineInLargeTextOnASmallPhone() = assertTabsFit(1.3f)
+    @Test fun theTabsFitOneLineInTheLargestText() = assertTabsFit(2f)
+
+    private fun assertTabsFit(text: Float) {
+        show(text, smallPhone) { Tabs("Collections", {}, {}) {} }
+        for (tab in listOf("Tricks", "Graph", "Collections", "Glossary")) {
+            val lines = layout(rule.onNodeWithText(tab, useUnmergedTree = true))
+            assertEquals(tab, 1, lines.lineCount)
+            assertTrue("$tab is cut", lines.multiParagraph.maxIntrinsicWidth <= lines.multiParagraph.width)
+        }
+    }
+
+    @Test fun aCollectionIsChangedInTheLargestTextOnASmallPhone() {
+        var saved = false
+        show(2f, smallPhone) { CollectionFields(TextFieldValue(long), {}, 3, {}, {}, {}) { saved = true } }
+        for (color in collectionColorNames) rule.onNodeWithContentDescription(color).performScrollTo().assertInSight()
+        for (word in listOf("Delete", "Cancel", "Save")) {
+            val text = rule.onNodeWithText(word, useUnmergedTree = true)
+            text.performScrollTo().assertInSight()
+            assertEquals(word, 1, layout(text).lineCount)
+        }
+        rule.onNodeWithText("Save").performClick()
+        assertEquals(true, saved)
+    }
+
+    @Test fun aCollectionIsChosenInTheLargestTextOnASmallPhone() {
+        val many = List(12) { TrickCollection("$it", if (it == 0) long else "Winter $it", it % 8, listOf("raiz")) }
+        show(2f, smallPhone) { Choice("raiz", many, {}) {} }
+        rule.onNodeWithText("Winter 11").performScrollTo().assertInSight()
+        rule.onNodeWithText("New collection").performScrollTo().assertInSight()
+    }
+
+    @Test fun theListAndAPageOfACollectionFitInTheLargestTextOnASmallPhone() {
+        val winter = TrickCollection("a", "Winter", 2, listOf("butterfly-twist", "corkscrew"))
+        var page by mutableStateOf(false)
+        show(2f, smallPhone) {
+            if (page) CollectionScreen(winter, catalogue, {}, {}, { _, _ -> }, {}, {})
+            else CollectionsScreen(listOf(winter, winter.copy("b", long)), catalogue, rememberLazyListState(), Deleted(winter.copy("c"), 1), {}, { _, _ -> }, {}, {})
+        }
+        for (text in listOf("Winter", "Deleted Winter", "Undo", "New collection")) rule.onNodeWithText(text, useUnmergedTree = true).assertInSight()
+        assertFalse(layout(rule.onNodeWithText("Winter", useUnmergedTree = true)).breaksAWord())
+        page = true
+        assertFalse(layout(rule.onNode(hasText("Winter") and isHeading())).isCut())
+        rule.onNodeWithText("Follow-ups").performScrollTo().assertInSight()
+    }
+
+    private val long = "Everything I would like to land before the end of next winter ".repeat(5).trim()
 
     private fun layout(text: SemanticsNodeInteraction) =
         mutableListOf<TextLayoutResult>().also { found -> text.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(found) } }.single()

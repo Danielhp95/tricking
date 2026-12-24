@@ -29,11 +29,13 @@ Tricktionary.
 - Finds a trick by its name, a nickname or a misspelling: "b twist", "gms" and "touchdwon raiz" all work.
 - Shows, for each of the 568 tricks: the clip, the description, the prerequisites and the follow-ups as links, its page
   on Loopkicks' site, and tutorials on YouTube, in English, Spanish, French or Chinese.
-- Plays the clip in full screen, and goes through it frame by frame.
+- Plays the clip in full screen, and goes through it frame by frame: tap its left or right side for one frame.
 - Draws the tricks as a graph: what each one needs, what it leads to, and the shortest way between two. The graph icon
   on a trick's page shows where it is.
 - Lists greenlights for each trick: three to six short cues to check yourself against. You can edit them. They are
   drafts, put together from tutorials and from what the clips show. They are not Loopkicks' and don't replace a coach.
+- Keeps collections: tricks you bookmark together, in a colour of your choice. The graph highlights them, and what
+  they lead to.
 - Has the site's five categories, and a glossary of terms such as hyper, snapu and complete, with clips that lead to
   their tricks.
 - Works offline, and asks for no permissions. Only links to YouTube and to Loopkicks open outside it.

@@ -25,16 +25,20 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import dev.dani.tricking.Catalogue
 import dev.dani.tricking.Trick
+import dev.dani.tricking.TrickCollection
 import kotlin.math.abs
 import kotlin.math.exp
 import kotlin.math.hypot
 import kotlin.math.ln
 import kotlin.math.max
+import kotlin.math.min
 import kotlin.math.pow
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 
 /** From one trick to one that needs it, both by their place in [GraphData.tricks]. */
 class Link(val from: Int, val to: Int)
@@ -70,6 +74,10 @@ class GraphData(private val catalogue: Catalogue, val wide: Boolean = false) {
         art?.takeIf { it.density == density && it.colors == colors } ?: GraphArt(this, density, colors).also { art = it }
 }
 
+/** How close the graph can be seen, in dp for each of its units, and how much of that it goes to on its own. */
+internal const val CLOSEST = 1.7f
+internal const val GOING = .6f
+
 /** Gets the graph ready while something else is on the screen, so that it opens at once. */
 @Composable
 fun PrepareGraph(graph: () -> GraphData) {
@@ -101,11 +109,14 @@ class Lit(
     companion object { const val FAR = 99 }
 }
 
+/** What is highlighted: by trick, the colours of the collections it is in, or that it is one step ahead of. */
+class Marks(val inside: Map<Int, List<Int>>, val ahead: Map<Int, List<Int>>, /** Between the tricks of a collection, and on to those ahead. */ val links: List<Pair<Link, Int>>)
+
 /** Where the graph is, and what is picked on it. */
 @Stable
 class GraphState(
     private val catalogue: Catalogue, private val upright: GraphData, chosen: String? = null, to: String? = null, measuring: Boolean = false,
-    kept: Camera? = null, wide: Boolean = false,
+    kept: Camera? = null, wide: Boolean = false, marked: List<String> = emptyList(), ahead: Boolean = false,
 ) {
     var data by mutableStateOf(if (wide) upright.turned else upright)
         private set
@@ -144,6 +155,30 @@ class GraphState(
     private var opening = chosen != null
     private val moves = MutatorMutex()
 
+    /** The highlighted collections, by id, and whether the tricks one step ahead of them are too. */
+    var marked by mutableStateOf(marked)
+        private set
+    var ahead by mutableStateOf(ahead)
+
+    fun mark(id: String) { marked = if (id in marked) marked - id else marked + id }
+
+    fun marks(collections: List<TrickCollection>): Marks? {
+        val inside = mutableMapOf<Int, List<Int>>()
+        val next = mutableMapOf<Int, List<Int>>()
+        val links = mutableListOf<Pair<Link, Int>>()
+        for (collection in collections) if (collection.id in marked) {
+            val tricks = collection.tricks.mapNotNull(data.index::get).toSet()
+            for (i in tricks) {
+                inside[i] = inside[i].orEmpty() + collection.color
+                for (link in data.next[i]) if (link.to in tricks || ahead) {
+                    links += link to collection.color
+                    if (link.to !in tricks && collection.color !in next[link.to].orEmpty()) next[link.to] = next[link.to].orEmpty() + collection.color
+                }
+            }
+        }
+        return if (inside.isEmpty()) null else Marks(inside, next - inside.keys, links)
+    }
+
     val picked: Trick? get() = catalogue.byId[chosen]
     val way: List<String>? get() = chosen?.let { from -> to?.let { catalogue.links.way(from, it) } }
 
@@ -160,7 +195,8 @@ class GraphState(
     /** A tap on the graph, or a trick found by name. Null is a tap beside everything. */
     fun pick(id: String?) {
         if (measuring) {
-            if (id == null || id == chosen) return
+            if (id == null && to != null) return undo()
+            if (id == null || id == chosen) return // a tap that missed
             to = id
         } else chosen = id
         if (id != null) picks++
@@ -193,22 +229,27 @@ class GraphState(
     /** Lays the graph on its side with the phone, or stands it up again. */
     fun turn(wide: Boolean) {
         if (wide == data.wide) return
+        // The same place stays in the middle, unless the whole graph or a pick is shown anew.
+        moved = if (chosen == null && closer) moved?.run { if (wide) copy(x = y, y = -x) else copy(x = -y, y = x) } else null
         data = if (wide) upright.turned else upright
-        moved = null
         if (chosen != null) picks++
     }
 
     /** The scale at which the graph as good as fills the screen. */
     fun whole(on: Camera) = on.fit(data.left, data.top, data.right, data.bottom, edge, closest).scale
 
-    /** Whether it is closer than the whole graph. */
-    val closer get() = moved != null && camera?.let { it.scale > all(it).scale * 1.1f } ?: false
+    /** Whether it is closer than the whole graph, or has much of it off the screen. */
+    val closer: Boolean get() {
+        val on = camera.takeIf { moved != null } ?: return false
+        val all = all(on)
+        return on.scale > all.scale * 1.1f || hypot(on.x - all.x, on.y - all.y) * on.scale > min(on.width, on.height) / 4
+    }
 
     private fun all(on: Camera) = fitted(on, data.left, data.top, data.right, data.bottom, edge)
 
     /** A part of the graph, where the search field and the card leave it free. */
     private fun fitted(on: Camera, left: Float, top: Float, right: Float, bottom: Float, edge: Float): Camera {
-        val free = on.copy(width = on.width - coveredRight, height = on.height - coveredTop - coveredBottom).fit(left, top, right, bottom, edge, closest * .6f)
+        val free = on.copy(width = on.width - coveredRight, height = on.height - coveredTop - coveredBottom).fit(left, top, right, bottom, edge, closest * GOING)
         return on.copy(x = free.x + coveredRight / 2 / free.scale, y = free.y + (coveredBottom - coveredTop) / 2 / free.scale, scale = free.scale)
     }
 
@@ -220,7 +261,7 @@ class GraphState(
             val y = lit.way.map { data.y[it] }
             return fitted(on, x.min(), y.min(), x.max(), y.max(), edge * 2)
         }
-        val scale = on.scale.coerceIn(whole(on) * GATHERED, max(whole(on) * GATHERED, closest * .6f))
+        val scale = on.scale.coerceIn(whole(on) * GATHERED, max(whole(on) * GATHERED, closest * GOING))
         val free = on.height - coveredTop - coveredBottom - rowsUp - rowsDown
         val y = if (free > 0) coveredTop + free / 2 + rowsUp else on.height - coveredBottom - rowsDown
         val i = lit.way[0]
@@ -283,6 +324,20 @@ class GraphState(
         moved = null
     }
 
+    /** Moves to these tricks, all of them in sight. */
+    suspend fun show(tricks: Collection<Int>, wait: Long = 300) = moves.mutate {
+        if (tricks.isEmpty()) return@mutate
+        snapshotFlow { camera }.first { it != null }
+        delay(wait) // the whole graph first
+        glide(700) { on -> fitted(on, tricks.minOf { data.x[it] }, tricks.minOf { data.y[it] }, tricks.maxOf { data.x[it] }, tricks.maxOf { data.y[it] }, edge * 2) }
+    }
+
+    /** Moves only if some of these tricks are out of sight. */
+    suspend fun reveal(tricks: Collection<Int>) {
+        val hidden = camera?.run { tricks.any { screenX(data.x[it]) !in 0f..width - coveredRight || screenY(data.y[it]) !in coveredTop..height - coveredBottom } }
+        if (hidden == true) show(tricks, 0)
+    }
+
     /** Moves to what is picked now. A page that opens on a trick shows for a moment where it is on the whole graph. */
     suspend fun showPicked() = moves.mutate {
         val first = opening
@@ -290,6 +345,11 @@ class GraphState(
         snapshotFlow { camera }.first { it != null }
         if (first) delay(500)
         glide(if (first) 800 else 420) { on -> lit()?.let { around(on, it) } ?: on }
+    }
+
+    /** Stays with what is picked while the keyboard and the card still move, if they take longer than the graph did. */
+    suspend fun settle() = moves.mutate {
+        withTimeoutOrNull(600) { snapshotFlow { listOf(width, height, coveredTop, coveredBottom, coveredRight, rowsUp, rowsDown) }.drop(1).collect { camera?.let { on -> lit()?.let { moved = around(on, it) } } } }
     }
 
     /** The goal is worked out anew on the way, because the keyboard and the card may still be moving. */
@@ -311,20 +371,23 @@ class GraphState(
         private const val GATHERED = 2.1f
 
         fun saver(catalogue: Catalogue, graph: GraphData) = listSaver<GraphState, Any?>(
-            save = { s -> listOf(s.chosen, s.to, s.measuring, s.data.wide) + s.moved?.run { listOf(x, y, scale) }.orEmpty() },
+            save = { s -> listOf(s.chosen, s.to, s.measuring, s.data.wide, s.ahead, ArrayList(s.marked)) + s.moved?.run { listOf(x, y, scale) }.orEmpty() },
             restore = { v ->
-                val camera = v.drop(4).map { it as Float }.takeIf { it.size == 3 }?.let { (x, y, scale) -> Camera(x, y, scale, 0f, 0f) }
+                val camera = v.drop(6).map { it as Float }.takeIf { it.size == 3 }?.let { (x, y, scale) -> Camera(x, y, scale, 0f, 0f) }
                 // Left open while the app was updated, it may name a trick that is gone.
                 val chosen = (v[0] as String?)?.takeIf { it in graph.index }
                 val to = (v[1] as String?)?.takeIf { it in graph.index && chosen != null }
-                GraphState(catalogue, graph, chosen, to, v[2] as Boolean && chosen != null, camera, v[3] as Boolean).apply { picks = 0 }
+                GraphState(catalogue, graph, chosen, to, v[2] as Boolean && chosen != null, camera, v[3] as Boolean, (v[5] as List<*>).map { it as String }, v[4] as Boolean).apply {
+                    picks = 0
+                    opening = false
+                }
             },
         )
     }
 }
 
 @Composable
-fun rememberGraph(catalogue: Catalogue, graph: GraphData, id: String? = null): GraphState {
+fun rememberGraph(catalogue: Catalogue, graph: GraphData, id: String? = null, marked: List<String> = emptyList()): GraphState {
     val wide = isWide()
-    return rememberSaveable(saver = GraphState.saver(catalogue, graph)) { GraphState(catalogue, graph, id, wide = wide) }.also { it.turn(wide) }
+    return rememberSaveable(saver = GraphState.saver(catalogue, graph)) { GraphState(catalogue, graph, id, wide = wide, marked = marked) }.also { it.turn(wide) }
 }

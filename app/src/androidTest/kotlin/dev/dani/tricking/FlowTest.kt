@@ -131,7 +131,13 @@ class FlowTest {
 
     @Test fun aVariationsGreenlightsLinkToTheTrickItVaries() = assertLinks("Like ", app.catalogue.byId.getValue(borrower.base!!), ", but:")
 
-    @Test fun borrowedTutorialsLinkToTheTrickTheyAreFor() = assertLinks("For ", app.catalogue.taught(borrower)!!)
+    @Test fun borrowedTutorialsLinkToTheTrickTheyAreFor(): Unit = app.catalogue.taught(borrower)!!.let { taught ->
+        type(borrower.name)
+        tapResult(borrower.name)
+        rule.onNode(isHeading() and hasText("Tutorials for ${taught.name}")).performScrollTo().assertTouchHeightIsEqualTo(48.dp).performClick()
+        onPage(taught.name)
+        rule.onNode(isHeading() and hasText("Tutorials")).assertExists()
+    }.let {}
 
     /** A trick that varies one and shows the tutorials of another. */
     private val borrower get() = app.catalogue.run { tricks.first { it.base != null && taught(it) !in listOf(null, it, byId[it.base]) } }
@@ -376,10 +382,15 @@ class FlowTest {
 
     @Test fun tutorialsOpenOutsideTheApp() {
         openTwist()
-        for ((row, link) in listOf(twist.tutorials[0].title to "watch?v=${twist.tutorials[0].id}", "Search YouTube" to "Butterfly%20Twist%20tricking%20tutorial")) {
-            val opened = linkOf(row)
-            assertTrue("$row opened $opened", opened.startsWith("https://www.youtube.com/") && link in opened)
-        }
+        assertEquals("https://www.youtube.com/watch?v=${twist.tutorials[0].id}", linkOf(twist.tutorials[0].title))
+    }
+
+    @Test fun withoutTutorialsThePageHasNoSuchPart() {
+        val none = app.catalogue.tricks.first { app.catalogue.taught(it) == null }
+        type(none.name)
+        tapResult(none.name)
+        rule.onNodeWithText("Greenlights").assertExists()
+        rule.onNode(hasText("Tutorials", substring = true)).assertDoesNotExist()
     }
 
     @Test fun thePageSaysWhatTheSiteSaysAndEndsWithTheWayThere() {
@@ -466,7 +477,9 @@ class FlowTest {
         val clip = rule.onNodeWithContentDescription("$term clip")
         clip.assertInSight()
         rule.onNode(hasText("From ", substring = true)).assertInSight()
-        assertTrue("below the heading", clip.fetchSemanticsNode().boundsInRoot.top >= rule.onAllNodes(isHeading())[0].fetchSemanticsNode().boundsInRoot.bottom)
+        val headings = rule.onAllNodes(isHeading()).fetchSemanticsNodes().map { "${it.config.getOrNull(SemanticsProperties.Text)} ${it.boundsInRoot}" }
+        val where = "clip ${clip.fetchSemanticsNode().boundsInRoot} link ${rule.onNode(hasText("From ", substring = true)).fetchSemanticsNode().boundsInRoot} headings $headings"
+        assertTrue("$term is not below the heading: $where", clip.fetchSemanticsNode().boundsInRoot.top >= rule.onAllNodes(isHeading())[0].fetchSemanticsNode().boundsInRoot.bottom)
     }
 
     /** The link a tap on [row] opens. */

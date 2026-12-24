@@ -21,11 +21,10 @@ class GraphStateTest {
 
     /** A screen whose frames come as fast as they are asked for. */
     private class Frames : MonotonicFrameClock {
-        private var now = 0L
+        var count = 0
         override suspend fun <R> withFrameNanos(onFrame: (Long) -> R): R {
             yield()
-            now += 16_000_000
-            return onFrame(now)
+            return onFrame(++count * 16_000_000L)
         }
     }
 
@@ -100,7 +99,7 @@ class GraphStateTest {
         assertEquals(lit.way.toSet(), lit.steps.withIndex().filter { it.value == 0 }.map { it.index }.toSet())
         state.pick("corkscrew")
         assertEquals("another end", "corkscrew", state.to)
-        state.undo()
+        state.pick(null)
         assertEquals("the trick is still picked", "butterfly-twist" to false, state.chosen to state.measuring)
         state.undo()
         assertNull(state.lit())
@@ -121,7 +120,7 @@ class GraphStateTest {
     @Test fun `a trick that is gone after an update is let go`() {
         val saver = GraphState.saver(shipped, graph)
         for ((chosen, to) in listOf("gone" to null, "butterfly-twist" to "gone", "gone" to "butterfly-twist")) {
-            val again = saver.restore(listOf(chosen, to, to != null, false))!!.onScreen()
+            val again = saver.restore(listOf(chosen, to, to != null, false, false, emptyList<String>()))!!.onScreen()
             assertEquals(chosen.takeIf { it != "gone" }, again.chosen)
             assertEquals(again.chosen != null, again.lit() != null)
             assertNull(again.way)
@@ -153,6 +152,56 @@ class GraphStateTest {
     private fun kept(state: GraphState): GraphState {
         val saver = GraphState.saver(shipped, graph)
         return saver.restore(with(saver) { SaverScope { true }.save(state) }!!)!!
+    }
+
+    @Test fun `once it was left and opened again, a pick is as quick as before`() {
+        fun GraphState.framesTo(id: String) = Frames().also { runBlocking(it) { pick(id); showPicked() } }.count
+        val state = state()
+        state.framesTo("butterfly-twist")
+        assertEquals(state.framesTo("corkscrew"), kept(state).onScreen().framesTo("full-twist"))
+    }
+
+    @Test fun `with nothing picked, a turn keeps the place`() {
+        val state = state()
+        state.drag(0f, 0f, by = 4f, x = 500f, y = 1000f)
+        fun fromTheMiddle() = state.camera!!.run { hypot(screenX(state.data.x[twist]) - width / 2, screenY(state.data.y[twist]) - height / 2) / scale }
+        val before = fromTheMiddle()
+        for (wide in listOf(true, false)) {
+            state.turn(wide)
+            if (wide) state.onScreen(2000f, 1000f) else state.onScreen()
+            assertTrue(state.closer)
+            assertEquals(before, fromTheMiddle(), 1f)
+        }
+    }
+
+    @Test fun `pushed mostly off the screen, the whole graph is offered`() {
+        val state = state()
+        state.drag(-60f, 40f, by = 1f, x = 500f, y = 1000f)
+        assertFalse(state.closer)
+        state.drag(-800f, -1500f, by = 1f, x = 500f, y = 1000f)
+        assertTrue(state.closer)
+    }
+
+    @Test fun `collections stand out, with what follows on them if asked for`() {
+        val mine = TrickCollection("a", "Mine", 2, listOf("butterfly-twist", "corkscrew", "gone"))
+        val other = TrickCollection("b", "Other", 4, listOf("corkscrew"))
+        val state = state()
+        assertNull(state.marks(listOf(mine, other)))
+        state.mark("a")
+        val cork = graph.index.getValue("corkscrew")
+        assertEquals(mapOf(twist to listOf(2), cork to listOf(2)), state.marks(listOf(mine, other))!!.inside)
+        assertEquals(emptyMap<Int, List<Int>>(), state.marks(listOf(mine, other))!!.ahead)
+        state.mark("b")
+        state.ahead = true
+        val again = kept(state).onScreen()
+        val marks = again.marks(listOf(mine, other))!!
+        assertEquals("both colours", listOf(2, 4), marks.inside[cork])
+        assertEquals(shipped.ahead(mine.tricks).map { graph.index.getValue(it.first.id) }.toSet(), marks.ahead.keys)
+        assertTrue(marks.links.all { (link, _) -> link.from in marks.inside })
+        again.mark("a")
+        again.mark("b")
+        assertNull(again.marks(listOf(mine, other)))
+        assertNull("an empty one marks nothing", state().apply { mark("c") }.marks(listOf(TrickCollection("c", "Empty", 0))))
     }
 
     @Test fun `lies on its side with the phone, and shows the picked trick again`() = moving {

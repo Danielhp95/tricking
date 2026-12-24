@@ -66,6 +66,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.setProgress
@@ -87,7 +88,7 @@ private val ClipInfo.shape get() = w.toFloat() / h
 @Composable
 fun Clip(clip: ClipInfo, label: String, modifier: Modifier = Modifier) = key(clip.id) {
     val player = ClipPlayer.of(clip)
-    Box(modifier.asWideAsFits(clip).aspectRatio(clip.shape).tapToPause(player, label), Alignment.Center) {
+    Box(modifier.asWideAsFits(clip).aspectRatio(clip.shape).taps(player, label), Alignment.Center) {
         Picture(player, Modifier.fillMaxSize())
         if (!player.playing) {
             Icon(
@@ -107,7 +108,7 @@ fun ClipWithRow(clip: ClipInfo, label: String, modifier: Modifier = Modifier) = 
     // The picture can only be in one place, and changes it within one frame. The page keeps its room, or it would scroll up.
     if (covered) Spacer(Modifier.height(with(LocalDensity.current) { height.toDp() }))
     else Column(Modifier.onSizeChanged { height = it.height }.then(modifier).asWideAsFits(clip)) {
-        Picture(player, Modifier.aspectRatio(clip.shape).tapToPause(player, label))
+        Picture(player, Modifier.aspectRatio(clip.shape).taps(player, label))
         if (player.state != "Failed") PlayerRow(player, "Full screen", R.drawable.ic_full) { player.full = true }
     }
 }
@@ -119,9 +120,13 @@ private fun Modifier.asWideAsFits(clip: ClipInfo): Modifier {
     return fillMaxWidth().wrapContentWidth().widthIn(max = widest)
 }
 
-private fun Modifier.tapToPause(player: ClipPlayer, label: String) =
-    clickable(onClickLabel = if (player.playing) "Pause" else "Play", onClick = player::toggle).semantics {
+/** A tap in the middle plays or pauses. On the left it goes one frame back, and on the right one further. */
+private fun Modifier.taps(player: ClipPlayer, label: String) =
+    pointerInput(player) {
+        detectTapGestures { at -> if (at.x < size.width / 3f) player.step(-1) else if (at.x > size.width * 2 / 3f) player.step(1) else player.toggle() }
+    }.semantics(mergeDescendants = true) { // one thing of its own, also in a row that can be tapped
         contentDescription = label
+        onClick(if (player.playing) "Pause" else "Play") { player.toggle(); true }
         stateDescription = if (player.state != "Ready") player.state else if (player.playing) "Playing" else "Paused"
     }
 
@@ -189,7 +194,7 @@ private fun FullScreen(player: ClipPlayer, label: String) {
     WhiteOnBlack {
         Box(Modifier.fillMaxSize().background(Color.Black)) {
             // A swipe is no tap, wherever it ends.
-            Box(Modifier.fillMaxSize().tapToPause(player, label).pointerInput(Unit) { detectDragGestures { _, _ -> } }, Alignment.Center) {
+            Box(Modifier.fillMaxSize().taps(player, label).pointerInput(Unit) { detectDragGestures { _, _ -> } }, Alignment.Center) {
                 Picture(player, Modifier.aspectRatio(player.clip.shape))
             }
             AnimatedVisibility(row, Modifier.align(Alignment.BottomCenter), fadeIn(), fadeOut()) {

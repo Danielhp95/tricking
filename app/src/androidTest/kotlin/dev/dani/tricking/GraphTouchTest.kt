@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.click
+import androidx.compose.ui.test.doubleClick
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performTouchInput
@@ -24,14 +25,43 @@ class GraphTouchTest {
     private val app = InstrumentationRegistry.getInstrumentation().targetContext.applicationContext as App
     private val state = GraphState(app.catalogue, app.graph)
     private val picks = mutableListOf<String?>()
+    private val opened = mutableListOf<String>()
     private val graph get() = rule.onNodeWithContentDescription("Graph of 568 tricks")
     private val fullTwist get() = app.graph.index.getValue("full-twist").let { Offset(state.camera!!.screenX(app.graph.x[it]), state.camera!!.screenY(app.graph.y[it])) }
 
-    @Before fun show() = rule.setContent { TrickingTheme { TrickGraph(state, Modifier.fillMaxSize()) { picks += it } } }
+    @Before fun show() = rule.setContent { TrickingTheme { TrickGraph(state, Modifier.fillMaxSize(), open = { opened += it.id }) { picks += it } } }
 
     @Test fun aTapPicksTheDotUnderIt() {
         graph.performTouchInput { click(fullTwist) }
         rule.runOnIdle { assertEquals(listOf("full-twist"), picks) }
+    }
+
+    @Test fun aSecondTapOnAPickedTrickLeavesItsPlaceAlone() {
+        val before = state.camera
+        graph.performTouchInput { doubleClick(fullTwist) }
+        rule.runOnIdle {
+            assertEquals(listOf("full-twist"), picks)
+            assertEquals(before, state.camera)
+        }
+        graph.performTouchInput { doubleClick(Offset(40f, 40f)) } // beside the graph it zooms
+        rule.runOnIdle { assertNotEquals(before!!.scale, state.camera!!.scale) }
+    }
+
+    @Test fun aTapOnThePickedNameOpensItsPage() {
+        rule.runOnIdle { state.pick("full-twist") }
+        for (right in listOf(0f, 40f)) graph.performTouchInput { advanceEventTime(1_000); click(fullTwist + Offset(right * density, 0f)) }
+        rule.runOnIdle { assertEquals(listOf("full-twist", "full-twist") to emptyList<String?>(), opened to picks) }
+        rule.runOnIdle { state.measure() } // now it is where a way starts
+        graph.performTouchInput { click(fullTwist) }
+        rule.runOnIdle { assertEquals(2, opened.size) }
+    }
+
+    @Test fun aTapOnTheRowUnderThePickedNamePicksThatTrick() {
+        val i = app.graph.index.getValue("wackknife")
+        rule.runOnIdle { state.pick("wackknife") }
+        rule.runOnIdle { state.camera!!.let { state.drag(0f, 0f, 2.2f * state.whole(it) / it.scale, it.screenX(app.graph.x[i]), it.screenY(app.graph.y[i])) } }
+        graph.performTouchInput { click(state.camera!!.run { Offset(screenX(app.graph.x[i]) + 45 * density, screenY(app.graph.y[i]) + 20 * density) }) } // its middle is 29 dp under the name's
+        rule.runOnIdle { assertEquals(listOf("tornado") to emptyList<String>(), picks to opened) }
     }
 
     @Test fun aTouchThatAndroidTakesOverPicksNothing() { // as it does when you swipe back from the edge
