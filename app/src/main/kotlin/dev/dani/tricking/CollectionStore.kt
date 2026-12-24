@@ -8,7 +8,7 @@ import kotlinx.serialization.serializer
 
 /** Tricks bookmarked together, by id, the latest last. [color] is a place in the theme's collection colours. */
 @Serializable
-data class TrickCollection(val id: String, val name: String, val color: Int, val tricks: List<String> = emptyList())
+data class TrickCollection(val id: String, val name: String, val color: Int, val tricks: List<String> = emptyList(), val showsAhead: Boolean = false)
 
 /** The collections on this phone, in the order they were made. Every change says whether the phone could write it. */
 class CollectionStore(file: File) {
@@ -22,6 +22,9 @@ class CollectionStore(file: File) {
 
     /** Puts [trick] into a collection, or takes it out. */
     fun toggle(id: String, trick: String): Boolean = update(id) { it.copy(tricks = if (trick in it.tricks) it.tricks - trick else it.tricks + trick) }
+
+    /** Whether its page shows the follow-ups too. */
+    fun showAhead(id: String, on: Boolean): Boolean = update(id) { it.copy(showsAhead = on) }
 
     fun remove(id: String): Boolean = kept.set(all.value.filter { it.id != id })
 

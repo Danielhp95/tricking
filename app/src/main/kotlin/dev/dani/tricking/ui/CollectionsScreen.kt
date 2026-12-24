@@ -13,8 +13,11 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -25,6 +28,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
@@ -79,9 +83,12 @@ private fun CollectionRow(collection: TrickCollection, about: String, open: () -
     Quiet(about)
 }
 
-/** One collection: its tricks, and the tricks one step further. */
+/** One collection: its tricks, and if wanted the tricks one step further. */
 @Composable
-fun CollectionScreen(collection: TrickCollection, catalogue: Catalogue, open: (Trick) -> Unit, add: () -> Unit, inGraph: () -> Unit, change: (String, Int) -> Unit, delete: () -> Unit, back: () -> Unit) {
+fun CollectionScreen(
+    collection: TrickCollection, catalogue: Catalogue, open: (Trick) -> Unit, add: () -> Unit, showAhead: (Boolean) -> Unit,
+    inGraph: () -> Unit, change: (String, Int) -> Unit, delete: () -> Unit, back: () -> Unit,
+) {
     var changing by rememberSaveable { mutableStateOf(false) }
     val tricks = remember(collection.tricks) { collection.known(catalogue) }
     val ahead = remember(collection.tricks) { catalogue.ahead(collection.tricks) }
@@ -92,8 +99,21 @@ fun CollectionScreen(collection: TrickCollection, catalogue: Catalogue, open: (T
         if (tricks.isEmpty()) Quiet("No tricks yet.", Modifier.padding(horizontal = EDGE, vertical = 8.dp))
         for (trick in tricks) TrickRow(trick, open)
         WordTap("+ Add trick", tap = add)
-        if (ahead.isNotEmpty()) Heading("Follow-ups", Modifier.padding(start = EDGE, end = EDGE, top = 18.dp, bottom = 6.dp))
-        for ((trick, from) in ahead) Column(
+        if (ahead.isNotEmpty()) Row(
+            Modifier.fillMaxWidth().toggleable(collection.showsAhead, role = Role.Switch, onValueChange = showAhead).heightIn(min = 48.dp).padding(horizontal = EDGE),
+            Arrangement.spacedBy(10.dp), Alignment.CenterVertically,
+        ) {
+            val colors = MaterialTheme.colorScheme
+            Text("Show follow-ups", Modifier.weight(1f), color = colors.onSurfaceVariant, style = MaterialTheme.typography.bodyLarge)
+            Switch(
+                collection.showsAhead, null, Modifier.scale(.8f),
+                colors = SwitchDefaults.colors(
+                    checkedThumbColor = colors.primary, checkedTrackColor = colors.primaryContainer, checkedBorderColor = colors.primary,
+                    uncheckedThumbColor = colors.onSurfaceVariant, uncheckedTrackColor = colors.background, uncheckedBorderColor = colors.outline,
+                ),
+            )
+        }
+        if (collection.showsAhead) for ((trick, from) in ahead) Column(
             Modifier.fillMaxWidth().clickable(role = Role.Button) { open(trick) }.heightIn(min = 48.dp).padding(horizontal = EDGE, vertical = 7.dp),
         ) {
             Text(trick.name, color = MaterialTheme.colorScheme.onBackground, style = MaterialTheme.typography.bodyLarge)

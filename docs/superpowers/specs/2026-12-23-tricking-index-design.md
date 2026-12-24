@@ -103,7 +103,8 @@ the tricks that need this one. The last line credits Loopkicks and opens the
 trick's page there; holding it copies that link.
 
 **Clip.** A tap in the middle of the picture plays or pauses, one on its left
-third goes a frame back, and one on its right third a frame further. A slim row
+third goes a frame back, and one on its right third a frame further. A finger held
+on either side goes on frame by frame, like a held frame button. A slim row
 under it has play, a line to drag along, one frame back, one frame forward, and
 full screen, which keeps the frame and turns a wide clip to landscape. A trick page has the row, the glossary
 doesn't. The clips keep their one or two keyframes, because more would make the
@@ -153,8 +154,9 @@ zoom in: hubs first, and a small trick's only once it covers no other dot.
 **Collections.** The third tab. A collection is a list of bookmarked tricks with
 a name and one of eight colours. It is made, renamed, recoloured and deleted
 there, and a deleted one can be brought back until the list is left. Its page
-lists its tricks, then the follow-ups one step further and which of its tricks
-each comes from, and opens the graph. "+ Add trick" there searches all tricks: a tap
+lists its tricks and opens the graph. A "Show follow-ups" switch, off at first and
+kept for each collection, adds the tricks one step further and which of its tricks
+each comes from. "+ Add trick" there searches all tricks: a tap
 puts one in or takes it out, and the list stays open for the next. The bookmark on a trick's page puts the
 trick in collections, and is filled with the colour of the first one it is in. A
 trick that an app update drops is passed over but stays in the file.

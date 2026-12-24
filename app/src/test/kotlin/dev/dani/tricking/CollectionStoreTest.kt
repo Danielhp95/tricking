@@ -19,6 +19,13 @@ class CollectionStoreTest {
         store.toggle(id, "raiz")
         store.change(id, "Winter", 5)
         assertEquals(listOf(TrickCollection(id, "Winter", 5, listOf("corkscrew"))), CollectionStore(file).all.value)
+        store.showAhead(id, true)
+        assertEquals(true, CollectionStore(file).all.value.single().showsAhead)
+    }
+
+    @Test fun `one kept by an older version is read as it was, without follow-ups`() {
+        file.writeText("""[{"id":"a","name":"Winter","color":5,"tricks":["raiz"]}]""")
+        assertEquals(listOf(TrickCollection("a", "Winter", 5, listOf("raiz"), showsAhead = false)), CollectionStore(file).all.value)
     }
 
     @Test fun `a removed one comes back to its place, once`() {

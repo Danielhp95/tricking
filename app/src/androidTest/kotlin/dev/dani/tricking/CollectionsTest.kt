@@ -242,7 +242,9 @@ class CollectionsTest {
         onPage("Winter")
         rule.onNodeWithText("2 tricks").assertIsDisplayed()
         for (id in ids) row(app.catalogue.byId.getValue(id).name).assertIsDisplayed()
-        rule.onNode(isHeading() and hasText("Follow-ups")).performScrollTo().assertIsDisplayed()
+        val show = rule.onNodeWithText("Show follow-ups").assertIsOff()
+        rule.onAllNodes(hasText("from ", substring = true)).assertCountEquals(0)
+        show.performClick().assertIsOn()
         val ahead = app.catalogue.ahead(ids)
         assertTrue(ahead.isNotEmpty())
         for ((trick, from) in ahead) rule.onNode(hasText(trick.name) and hasText("from " + from.joinToString(", ") { it.name }) and hasClickAction()).assertExists()
@@ -254,12 +256,28 @@ class CollectionsTest {
         assertEquals("kept for when it is back", ids + "gone-after-an-update", kept.single().tricks)
     }
 
+    @Test fun eachCollectionRemembersWhetherItShowsFollowUps() {
+        add("Winter", 0, twist.id)
+        add("Summer", 1, twist.id)
+        openList()
+        row("Winter").performClick()
+        rule.onNodeWithText("Show follow-ups").performClick()
+        rule.onNodeWithContentDescription("Back").performClick()
+        row("Summer").performClick()
+        rule.onNodeWithText("Show follow-ups").assertIsOff()
+        rule.onNodeWithContentDescription("Back").performClick()
+        row("Winter").performClick()
+        recreate()
+        rule.onNodeWithText("Show follow-ups").assertIsOn().performClick().assertIsOff()
+        rule.onAllNodes(hasText("from ", substring = true)).assertCountEquals(0)
+    }
+
     @Test fun anEmptyCollectionSaysHowToFillIt() {
         add("Winter")
         openList()
         row("Winter").performClick()
         rule.onNodeWithText("No tricks yet.").assertIsDisplayed()
-        rule.onNodeWithText("Follow-ups").assertDoesNotExist()
+        rule.onNodeWithText("Show follow-ups").assertDoesNotExist()
         rule.onNodeWithContentDescription("See in graph").assertDoesNotExist()
     }
 

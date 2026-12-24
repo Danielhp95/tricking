@@ -57,9 +57,11 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.painterResource
@@ -120,15 +122,41 @@ private fun Modifier.asWideAsFits(clip: ClipInfo): Modifier {
     return fillMaxWidth().wrapContentWidth().widthIn(max = widest)
 }
 
-/** A tap in the middle plays or pauses. On the left it goes one frame back, and on the right one further. */
-private fun Modifier.taps(player: ClipPlayer, label: String) =
-    pointerInput(player) {
-        detectTapGestures { at -> if (at.x < size.width / 3f) player.step(-1) else if (at.x > size.width * 2 / 3f) player.step(1) else player.toggle() }
+/** A tap in the middle plays or pauses. On the left it goes one frame back, and on the right one further; held there, it goes on. */
+@Composable
+private fun Modifier.taps(player: ClipPlayer, label: String): Modifier {
+    var going by remember(player) { mutableIntStateOf(0) }
+    val buzz = LocalHapticFeedback.current
+    Steps(player, going)
+    return pointerInput(player) {
+        fun side(at: Offset) = if (at.x < size.width / 3f) -1 else if (at.x > size.width * 2 / 3f) 1 else 0
+        fun tap(at: Offset) = side(at).let { if (it == 0) player.toggle() else player.step(it) }
+        detectTapGestures(
+            onPress = {
+                try { tryAwaitRelease() } finally { going = 0 }
+            },
+            onLongPress = { at ->
+                going = side(at)
+                if (going == 0) tap(at) else buzz.performHapticFeedback(HapticFeedbackType.LongPress)
+            },
+            onTap = ::tap,
+        )
     }.semantics(mergeDescendants = true) { // one thing of its own, also in a row that can be tapped
         contentDescription = label
         onClick(if (player.playing) "Pause" else "Play") { player.toggle(); true }
         stateDescription = if (player.state != "Ready") player.state else if (player.playing) "Playing" else "Paused"
     }
+}
+
+/** Goes on [by] frames at a time, each once the one before has come. With 0 it rests. */
+@Composable
+private fun Steps(player: ClipPlayer, by: Int) = LaunchedEffect(player, by) {
+    while (by != 0) {
+        player.step(by)
+        delay(80)
+        snapshotFlow { player.arrived }.first { it }
+    }
+}
 
 @Composable
 private fun Picture(player: ClipPlayer, modifier: Modifier) {
@@ -262,13 +290,7 @@ private fun StepTap(@DrawableRes icon: Int, label: String, player: ClipPlayer, b
     val pressed by touch.collectIsPressedAsState()
     var going by remember { mutableStateOf(false) }
     LaunchedEffect(pressed) { if (!pressed) going = false }
-    LaunchedEffect(going) {
-        while (going) {
-            player.step(by)
-            delay(80)
-            snapshotFlow { player.arrived }.first { it }
-        }
-    }
+    Steps(player, if (going) by else 0)
     Box(
         Modifier.minimumInteractiveComponentSize().size(40.dp).clip(CircleShape)
             .combinedClickable(role = Role.Button, onLongClick = { going = true }, interactionSource = touch) { player.step(by) },

@@ -141,6 +141,7 @@ class MainActivity : ComponentActivity() {
                     collection, app.catalogue,
                     open = { nav.go(here, "trick/${it.id}") },
                     add = { nav.go(here, "collection/${collection.id}/add") },
+                    showAhead = { written(app.collections.showAhead(collection.id, it)) },
                     inGraph = { nav.go(here, "graph/collection/${collection.id}") },
                     change = { name, color -> written(app.collections.change(collection.id, name, color)) },
                     delete = {

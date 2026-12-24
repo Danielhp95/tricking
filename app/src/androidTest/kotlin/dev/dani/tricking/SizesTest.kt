@@ -146,14 +146,14 @@ class SizesTest {
         val winter = TrickCollection("a", "Winter", 2, listOf("butterfly-twist", "corkscrew"))
         var page by mutableStateOf(false)
         show(2f, smallPhone) {
-            if (page) CollectionScreen(winter, catalogue, {}, {}, {}, { _, _ -> }, {}, {})
+            if (page) CollectionScreen(winter.copy(showsAhead = true), catalogue, {}, {}, {}, {}, { _, _ -> }, {}, {})
             else CollectionsScreen(listOf(winter, winter.copy("b", long)), catalogue, rememberLazyListState(), Deleted(winter.copy("c"), 1), {}, { _, _ -> }, {}, {})
         }
         for (text in listOf("Winter", "Deleted Winter", "Undo", "New collection")) rule.onNodeWithText(text, useUnmergedTree = true).assertInSight()
         assertFalse(layout(rule.onNodeWithText("Winter", useUnmergedTree = true)).breaksAWord())
         page = true
         assertFalse(layout(rule.onNode(hasText("Winter") and isHeading())).isCut())
-        rule.onNodeWithText("Follow-ups").performScrollTo().assertInSight()
+        rule.onNodeWithText("Show follow-ups").performScrollTo().assertInSight()
     }
 
     private val long = "Everything I would like to land before the end of next winter ".repeat(5).trim()

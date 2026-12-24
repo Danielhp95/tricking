@@ -30,6 +30,7 @@ import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextReplacement
@@ -192,6 +193,45 @@ class PlayerTest {
             assertTrue("$name stopped at $n", n in there - 2..there + 2)
             shows(n)
         }
+    }
+
+    @Test fun holdingASideOfTheClipKeepsGoing() {
+        openTwist()
+        val clip = rule.onNodeWithContentDescription(twist)
+        fun hold(share: Float, there: Int) {
+            clip.performTouchInput { down(Offset(width * share, centerY)) }
+            rule.waitUntil(20_000) { number() == there }
+            clip.performTouchInput { moveBy(Offset(0f, 60f)) } // a finger is never quite still: it goes on, and the page stays
+            rule.waitUntil(20_000) { number() == there + (if (share > .5f) 4 else -4) }
+            clip.performTouchInput { up() }
+            val end = there + (if (share > .5f) 4 else -4)
+            val n = still()
+            assertTrue("held at $share it stopped at $n", n in end - 2..end + 2)
+            shows(n) // letting go is no tap, and nothing goes on
+        }
+        pause()
+        goTo(20)
+        hold(.9f, 30)
+        hold(.1f, 26)
+        tap("Full screen")
+        isLandscape(true)
+        goTo(20)
+        hold(.85f, 26)
+        hold(.15f, 24)
+    }
+
+    @Test fun holdingASideWhilePlayingPausesAndTheMiddleOnlyPauses() {
+        openTwist()
+        val clip = rule.onNodeWithContentDescription(twist)
+        clip.performTouchInput { longClick(center) }
+        waitFor("Paused")
+        val n = still()
+        shows(n)
+        tap(twist)
+        waitFor("Playing")
+        clip.performTouchInput { longClick(Offset(width * .9f, centerY), 1_000) }
+        waitFor("Paused")
+        shows(still())
     }
 
     @Test fun theLineShowsTheFramesUnderTheFingerAndLeavesTheClipAsItWas() {
