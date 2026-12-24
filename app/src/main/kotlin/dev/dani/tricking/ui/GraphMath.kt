@@ -24,11 +24,13 @@ data class Camera(val x: Float, val y: Float, val scale: Float, val width: Float
     /** The same, with its middle kept on the graph. */
     fun within(left: Float, top: Float, right: Float, bottom: Float) = copy(x = x.coerceIn(left, right), y = y.coerceIn(top, bottom))
 
-    /** All of a part of the graph, with [edge] pixels around it. */
+    /** All of a part of the graph, with [edge] pixels around it, or fewer where they would take more than half of the room. */
     fun fit(left: Float, top: Float, right: Float, bottom: Float, edge: Float, most: Float) = copy(
         x = (left + right) / 2, y = (top + bottom) / 2,
-        scale = min((width - 2 * edge) / (right - left), (height - 2 * edge) / (bottom - top)).let { if (it.isFinite() && it > 0) min(it, most) else most },
+        scale = min(room(width, edge) / (right - left), room(height, edge) / (bottom - top)).let { if (it.isFinite()) min(it, most) else most },
     )
+
+    private fun room(size: Float, edge: Float) = maxOf(size - 2 * edge, size / 2, 1f)
 }
 
 /** Where a name stands: beside its dot, or on its place if there is no dot. */

@@ -43,7 +43,8 @@ class GraphMathTest {
         assertEquals(3.6f, all.scale, 1e-3f) // 400 wide, less an edge on both sides
         assertEquals(50f to 50f, all.x to all.y)
         assertEquals("one trick alone is not blown up", 5f, camera.fit(7f, 7f, 7f, 7f, 20f, most = 5f).scale, 0f)
-        assertEquals("nor does a screen smaller than its edges turn it over", 5f, camera.copy(width = 30f).fit(0f, 0f, 9f, 9f, 20f, most = 5f).scale, 0f)
+        val little = camera.copy(width = 30f).fit(0f, 0f, 9f, 9f, 20f, most = 5f).scale
+        assertTrue("a screen smaller than its edges doesn't turn it over, and still has all of it: $little", little > 0 && 9 * little <= 30)
     }
 
     /** The middle of a name at a scale, with dots that have grown by [grown] of the way from their least to their most. */

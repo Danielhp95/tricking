@@ -230,7 +230,8 @@ class GraphState(
     fun turn(wide: Boolean) {
         if (wide == data.wide) return
         // The same place stays in the middle, unless the whole graph or a pick is shown anew.
-        moved = if (chosen == null && closer) moved?.run { if (wide) copy(x = y, y = -x) else copy(x = -y, y = x) } else null
+        // Before the size is known, as after a turn on another page, nobody can say how close it is.
+        moved = if (chosen == null && (width == 0f || closer)) moved?.run { if (wide) copy(x = y, y = -x) else copy(x = -y, y = x) } else null
         data = if (wide) upright.turned else upright
         if (chosen != null) picks++
     }
@@ -274,11 +275,14 @@ class GraphState(
         return t * t * (3 - 2 * t)
     }
 
-    private fun Camera.held() = within(data.left, data.top, data.right, data.bottom)
+    /** With its middle kept on the graph, or as far beside it as the card needs. If it was further out [before], it is not pulled back. */
+    private fun Camera.held(before: Camera) = within(
+        min(data.left, before.x), min(data.top, before.y), max(data.right + coveredRight / 2 / scale, before.x), max(data.bottom, before.y),
+    )
     private fun Camera.zoomed(by: Float, x: Float, y: Float) = zoom(by, x, y, all(this).scale * .85f, closest)
 
     fun drag(dx: Float, dy: Float, by: Float, x: Float, y: Float) {
-        moved = camera?.move(dx, dy)?.zoomed(by, x, y)?.held()
+        moved = camera?.let { it.move(dx, dy).zoomed(by, x, y).held(it) }
     }
 
     /** Whether it still runs on, for the eye, after the finger has left it. */
@@ -291,7 +295,7 @@ class GraphState(
         try {
             if (speed > 0) AnimationState(0f, speed).animateDecay(exponentialDecay(2.2f)) {
                 val gone = value
-                moved = camera?.move((gone - last) * vx / speed, (gone - last) * vy / speed)?.held()
+                moved = camera?.let { it.move((gone - last) * vx / speed, (gone - last) * vy / speed).held(it) }
                 last = gone
                 running = velocity > 2 * edge
             }
@@ -304,7 +308,7 @@ class GraphState(
         var last = 1f
         animate(0f, 1f, animationSpec = tween(220)) { t, _ ->
             val now = by.pow(t)
-            moved = camera?.zoomed(now / last, x, y)?.held()
+            moved = camera?.let { it.zoomed(now / last, x, y).held(it) }
             last = now
         }
     }
@@ -344,7 +348,7 @@ class GraphState(
         opening = false
         snapshotFlow { camera }.first { it != null }
         if (first) delay(500)
-        glide(if (first) 800 else 420) { on -> lit()?.let { around(on, it) } ?: on }
+        glide(if (first) 800 else 420) { on -> lit()?.let { around(on, it) } }
     }
 
     /** Stays with what is picked while the keyboard and the card still move, if they take longer than the graph did. */
@@ -352,12 +356,12 @@ class GraphState(
         withTimeoutOrNull(600) { snapshotFlow { listOf(width, height, coveredTop, coveredBottom, coveredRight, rowsUp, rowsDown) }.drop(1).collect { camera?.let { on -> lit()?.let { moved = around(on, it) } } } }
     }
 
-    /** The goal is worked out anew on the way, because the keyboard and the card may still be moving. */
-    private suspend fun glide(time: Int, goal: (Camera) -> Camera) {
+    /** The goal is worked out anew on the way, because the keyboard and the card may still be moving. Once it is null, the graph stays where it is. */
+    private suspend fun glide(time: Int, goal: (Camera) -> Camera?) {
         val from = camera ?: return
         animate(0f, 1f, animationSpec = tween(time, easing = FastOutSlowInEasing)) { t, _ ->
             val now = camera ?: return@animate
-            val to = goal(now.copy(scale = from.scale))
+            val to = goal(now.copy(scale = from.scale)) ?: return@animate
             val zoom = ln(to.scale / from.scale)
             val scale = from.scale * exp(zoom * t)
             // While it zooms, the place moves in step with the scale, so that the goal comes in on a straight line.

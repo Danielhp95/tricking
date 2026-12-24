@@ -219,4 +219,75 @@ class GraphStateTest {
         assertEquals("nothing new", picks + 1, state.picks)
         assertEquals("left on its side, comes back on its side", state.data.x[a], kept(state).data.x[a], 0f)
     }
+
+    @Test fun `a touch moves the graph from where it is, also with a trick at its edge`() = moving {
+        for (wide in listOf(false, true)) for (trick in shipped.tricks) {
+            val state = GraphState(shipped, graph, wide = wide).apply { pick(trick.id) } // opening on it would wait a moment
+            fun card() = if (wide) state.coveredRight = 1000f else state.coveredBottom = 400f
+            if (wide) state.onScreen(2000f, 1000f).coveredBottom = 0f else state.onScreen()
+            card()
+            state.rowsUp = 300f
+            state.showPicked()
+            val i = state.data.index.getValue(trick.id)
+            fun here() = state.camera!!.run { screenX(state.data.x[i]) to screenY(state.data.y[i]) }
+            fun assertStays(what: String, before: Pair<Float, Float>) {
+                assertEquals("${trick.name}, $what", before.first, here().first, 2f)
+                assertEquals("${trick.name}, $what", before.second, here().second, 2f)
+            }
+            val before = here()
+            state.drag(0f, 0f, by = 1f, x = 500f, y = 500f)
+            assertStays("touched", before)
+            state.undo()
+            state.coveredRight = 0f
+            state.coveredBottom = 0f
+            state.drag(0f, 0f, by = 1f, x = 500f, y = 500f)
+            assertStays("touched once the card is closed", before)
+        }
+    }
+
+    @Test fun `on its side, any trick can be dragged out from under the card`() {
+        val state = GraphState(shipped, graph, wide = true).onScreen(2000f, 1000f)
+        state.drag(0f, 0f, by = 5f, x = 1000f, y = 500f)
+        state.coveredRight = 1000f
+        state.drag(-1e6f, 0f, by = 1f, x = 500f, y = 500f)
+        assertEquals("the last one, in the middle of what is free", 500f, state.camera!!.screenX(state.data.right), 1f)
+    }
+
+    @Test fun `with nothing picked, a turn on another page keeps the place too`() {
+        val state = state()
+        state.drag(0f, 0f, by = 4f, x = 500f, y = 1000f)
+        val before = state.camera!!
+        val again = kept(state).apply { turn(wide = true) }.onScreen(2000f, 1000f)
+        assertTrue(again.closer)
+        assertEquals(before.scale, again.camera!!.scale, 1e-3f)
+        assertEquals(before.y, again.camera!!.x, .5f)
+        assertEquals(before.x, -again.camera!!.y, .5f)
+    }
+
+    @Test fun `back while the graph is on its way to a trick leaves it where it has come to`() {
+        val state = state()
+        state.pick("butterfly-twist")
+        val frames = Frames()
+        var left: Pair<Float, Float>? = null
+        val clock = object : MonotonicFrameClock {
+            override suspend fun <R> withFrameNanos(onFrame: (Long) -> R): R {
+                if (frames.count == 13) {
+                    state.undo()
+                    left = state.camera!!.run { x to scale }
+                }
+                return frames.withFrameNanos(onFrame)
+            }
+        }
+        runBlocking(clock) { state.showPicked() }
+        assertEquals(left, state.camera!!.run { x to scale })
+    }
+
+    @Test fun `where the keyboard leaves no room, the whole graph does not come closer`() {
+        val state = state()
+        val before = state.camera!!.scale
+        for (height in listOf(500f, 360f, 300f, 200f)) {
+            state.onScreen(height = height)
+            assertTrue("$height", state.camera!!.scale in 0f..before)
+        }
+    }
 }
