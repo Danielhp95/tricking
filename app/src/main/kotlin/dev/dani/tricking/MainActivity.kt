@@ -21,6 +21,11 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.IntOffset
 import androidx.lifecycle.Lifecycle
@@ -30,6 +35,10 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import dev.dani.tricking.ui.Bookmark
+import dev.dani.tricking.ui.CollectionScreen
+import dev.dani.tricking.ui.CollectionsScreen
+import dev.dani.tricking.ui.Deleted
 import dev.dani.tricking.ui.EditScreen
 import dev.dani.tricking.ui.GlossaryScreen
 import dev.dani.tricking.ui.GraphData
@@ -41,6 +50,7 @@ import dev.dani.tricking.ui.TrickingTheme
 import dev.dani.tricking.ui.TricksScreen
 import dev.dani.tricking.ui.rememberGraph
 import java.io.File
+import kotlinx.serialization.json.Json
 
 class App : Application() {
     val catalogue by lazy { Catalogue.parse(assets.open("index.json").bufferedReader().use { it.readText() }) }
@@ -62,10 +72,12 @@ class MainActivity : ComponentActivity() {
     private fun Pages(app: App) {
         val nav = rememberNavController()
         val edits by app.greenlights.edits.collectAsStateWithLifecycle()
+        val collections by app.collections.all.collectAsStateWithLifecycle()
+        var deleted by rememberSaveable(stateSaver = Saver({ it?.let(Json::encodeToString) }, { Json.decodeFromString<Deleted>(it) })) { mutableStateOf<Deleted?>(null) }
         PrepareGraph { app.graph }
         val quick = tween<Float>(140)
         val glide = tween<IntOffset>(220)
-        fun NavBackStackEntry.isTab() = destination.route in setOf("tricks", "graph", "glossary")
+        fun NavBackStackEntry.isTab() = destination.route in setOf("tricks", "graph", "glossary", "collections")
         NavHost(
             nav, "tricks", Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
             // A page comes in from the right and leaves to it. A tab only fades.
@@ -92,11 +104,50 @@ class MainActivity : ComponentActivity() {
                     GraphScreen(graph, app.catalogue, app.tricks, open = { nav.go(here, "trick/${it.id}") }, back = { nav.leave(here) })
                 }
             }
+            composable("graph/collection/{id}") { here ->
+                val graph = rememberGraph(app.catalogue, app.graph)
+                Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
+                    GraphScreen(graph, app.catalogue, app.tricks, open = { nav.go(here, "trick/${it.id}") }, back = { nav.leave(here) })
+                }
+            }
             composable("glossary") { here ->
                 val list = rememberLazyListState()
                 Tabs("Glossary", { list.animateScrollToItem(0) }, { nav.tab(it) }) {
                     GlossaryScreen(app.catalogue, app.terms, list, open = { nav.go(here, "trick/${it.id}") })
                 }
+            }
+            composable("collections") { here ->
+                val list = rememberLazyListState()
+                Tabs("Collections", { list.animateScrollToItem(0) }, { nav.tab(it) }) {
+                    CollectionsScreen(
+                        collections, app.catalogue, list, deleted,
+                        open = { nav.go(here, "collection/${it.id}") },
+                        make = { name, color -> written(app.collections.add(name, color)) },
+                        undo = {
+                            written(app.collections.restore(it.collection, it.at))
+                            deleted = null
+                        },
+                        forget = { deleted = null },
+                    )
+                }
+            }
+            composable("collection/{id}") { here ->
+                val now = collections.find { it.id == here.arguments?.getString("id") }
+                val last = remember { mutableStateOf(now) }
+                if (now != null) last.value = now
+                val collection = last.value ?: return@composable // still there while a deleted one's page goes away
+                CollectionScreen(
+                    collection, app.catalogue,
+                    open = { nav.go(here, "trick/${it.id}") },
+                    inGraph = { nav.go(here, "graph/collection/${collection.id}") },
+                    change = { name, color -> written(app.collections.change(collection.id, name, color)) },
+                    delete = {
+                        deleted = Deleted(collection, collections.indexOf(collection))
+                        written(app.collections.remove(collection.id))
+                        nav.leave(here)
+                    },
+                    back = { nav.leave(here) },
+                )
             }
             composable("trick/{id}") { here ->
                 val trick = app.trick(here) ?: return@composable
@@ -106,21 +157,29 @@ class MainActivity : ComponentActivity() {
                     inGraph = { nav.go(here, "graph/${trick.id}") },
                     edit = { nav.go(here, "edit/${trick.id}") },
                     back = { nav.leave(here) },
+                    bookmark = {
+                        Bookmark(
+                            trick.id, collections,
+                            toggle = { written(app.collections.toggle(it.id, trick.id)) },
+                            make = { name, color -> written(app.collections.add(name, color, trick.id)) },
+                        )
+                    },
                 )
             }
             composable("edit/{id}") { here ->
                 val trick = app.trick(here) ?: return@composable
                 EditScreen(
                     trick, app.catalogue.byId[trick.base], edits[trick.id] ?: trick.greenlights,
-                    save = { lines ->
-                        if (!app.greenlights.save(trick.id, lines, trick.greenlights)) {
-                            Toast.makeText(this@MainActivity, "Not saved: the phone's storage may be full", Toast.LENGTH_LONG).show()
-                        }
-                    },
+                    save = { lines -> written(app.greenlights.save(trick.id, lines, trick.greenlights)) },
                     back = { nav.leave(here) },
                 )
             }
         }
+    }
+
+    /** Says so if something could not be [saved]. */
+    private fun written(saved: Boolean) {
+        if (!saved) Toast.makeText(this, "Not saved: the phone's storage may be full", Toast.LENGTH_LONG).show()
     }
 
     private fun App.trick(entry: NavBackStackEntry) = catalogue.byId[entry.arguments?.getString("id")]

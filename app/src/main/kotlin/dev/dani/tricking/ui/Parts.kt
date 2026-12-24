@@ -11,6 +11,7 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -69,6 +70,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
@@ -88,6 +90,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
@@ -110,24 +113,27 @@ fun Tabs(here: String, start: suspend () -> Unit, open: (String) -> Unit, screen
         Box(Modifier.weight(1f)) { screen() }
         if (WindowInsets.isImeVisible) return@Column // the keyboard is where the tabs would be
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-        Row(Modifier.fillMaxWidth().navigationBarsPadding()) {
-            for (tab in listOf("Tricks", "Graph", "Glossary")) {
-                val selected = tab == here
-                Column(
-                    Modifier.weight(1f).selectable(selected, role = Role.Tab) { if (selected) scope.launch { start() } else open(tab) },
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Box(Modifier.size(56.dp, 2.dp).background(if (selected) MaterialTheme.colorScheme.primary else Color.Transparent))
-                    Text(
-                        tab, Modifier.padding(top = 14.dp, bottom = 16.dp),
-                        color = if (selected) MaterialTheme.colorScheme.onBackground else MaterialTheme.colorScheme.onSurfaceVariant,
-                        fontWeight = FontWeight.Medium, style = MaterialTheme.typography.bodyMedium,
-                    )
-                }
+        BoxWithConstraints(Modifier.navigationBarsPadding()) {
+            // All four stay on one line: a longer word gets more of it, and the largest text stops growing where they fill it.
+            val density = LocalDensity.current
+            val largest = 1.3f * maxWidth.value / 360
+            CompositionLocalProvider(LocalDensity provides if (density.fontScale > largest) Density(density.density, largest) else density) {
+                Row { for (tab in listOf("Tricks", "Graph", "Glossary", "Collections")) TabWord(tab, tab == here, Modifier.weight(6f + tab.length)) { if (tab == here) scope.launch { start() } else open(tab) } }
             }
         }
     }
 }
+
+@Composable
+private fun TabWord(name: String, selected: Boolean, modifier: Modifier, tap: () -> Unit) =
+    Column(modifier.selectable(selected, role = Role.Tab, onClick = tap), horizontalAlignment = Alignment.CenterHorizontally) {
+        Box(Modifier.size(56.dp, 2.dp).background(if (selected) MaterialTheme.colorScheme.primary else Color.Transparent))
+        Text(
+            name, Modifier.padding(top = 14.dp, bottom = 16.dp),
+            color = if (selected) MaterialTheme.colorScheme.onBackground else MaterialTheme.colorScheme.onSurfaceVariant,
+            fontWeight = FontWeight.Medium, style = MaterialTheme.typography.bodyMedium, maxLines = 1,
+        )
+    }
 
 /** A search. On a page over the main screens it has the way [back] at its start. */
 @Composable
@@ -182,8 +188,8 @@ fun HideKeyboardOnScroll(list: LazyListState) {
 }
 
 @Composable
-fun IconTap(@DrawableRes icon: Int, label: String, modifier: Modifier = Modifier, tap: () -> Unit) =
-    IconButton(tap, modifier) { Icon(painterResource(icon), label, tint = MaterialTheme.colorScheme.onSurfaceVariant) }
+fun IconTap(@DrawableRes icon: Int, label: String, modifier: Modifier = Modifier, tint: Color = MaterialTheme.colorScheme.onSurfaceVariant, tap: () -> Unit) =
+    IconButton(tap, modifier) { Icon(painterResource(icon), label, tint = tint) }
 
 /** A part of a page, in small capitals. A screen reader still gets the plain word. */
 @Composable
@@ -209,10 +215,10 @@ fun dotted(first: String, second: String) = "$first\u00A0· $second"
 
 /** A word to tap, such as Edit, with room around it for a finger. */
 @Composable
-fun WordTap(text: String, modifier: Modifier = Modifier, height: Dp = 48.dp, align: TextAlign = TextAlign.Start, tap: () -> Unit) = Box(
-    modifier.heightIn(min = height).clickable(role = Role.Button, onClick = tap).padding(horizontal = EDGE),
+fun WordTap(text: String, modifier: Modifier = Modifier, height: Dp = 48.dp, align: TextAlign = TextAlign.Start, enabled: Boolean = true, tap: () -> Unit) = Box(
+    modifier.heightIn(min = height).clickable(enabled, role = Role.Button, onClick = tap).padding(horizontal = EDGE),
     Alignment.CenterStart,
-) { Text(text, color = MaterialTheme.colorScheme.primary, textAlign = align, style = MaterialTheme.typography.labelLarge) }
+) { Text(text, color = if (enabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline, textAlign = align, style = MaterialTheme.typography.labelLarge) }
 
 /** A line of text with [link] in it, coloured to show that it can be tapped. */
 @Composable
