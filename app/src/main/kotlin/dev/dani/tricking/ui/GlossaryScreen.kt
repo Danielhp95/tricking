@@ -86,7 +86,7 @@ private fun TermRow(term: Term, trick: Trick?, watched: Boolean, open: (Trick) -
         }
         if (watched && term.clip != null) Column(Modifier.bringIntoViewRequester(clip)) {
             // On its side, no taller than the room between the heading over the list and the clip's link.
-            val tallest = (LocalWindowInfo.current.containerDpSize.height - 270.dp).coerceAtLeast(90.dp)
+            val tallest = (LocalWindowInfo.current.containerDpSize.height - 260.dp).coerceAtLeast(90.dp)
             Clip(term.clip, "${term.term} clip", Modifier.padding(horizontal = EDGE).widthIn(max = tallest * term.clip.w / term.clip.h).clip(CORNERS))
             if (trick != null) LinkLine("From ", trick.name, "Open the trick", Modifier.heightIn(min = 48.dp)) { open(trick) }
         }

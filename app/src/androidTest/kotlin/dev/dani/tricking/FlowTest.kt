@@ -477,7 +477,9 @@ class FlowTest {
         val clip = rule.onNodeWithContentDescription("$term clip")
         clip.assertInSight()
         rule.onNode(hasText("From ", substring = true)).assertInSight()
-        assertTrue("below the heading", clip.fetchSemanticsNode().boundsInRoot.top >= rule.onAllNodes(isHeading())[0].fetchSemanticsNode().boundsInRoot.bottom)
+        val headings = rule.onAllNodes(isHeading()).fetchSemanticsNodes().map { "${it.config.getOrNull(SemanticsProperties.Text)} ${it.boundsInRoot}" }
+        val where = "clip ${clip.fetchSemanticsNode().boundsInRoot} link ${rule.onNode(hasText("From ", substring = true)).fetchSemanticsNode().boundsInRoot} headings $headings"
+        assertTrue("$term is not below the heading: $where", clip.fetchSemanticsNode().boundsInRoot.top >= rule.onAllNodes(isHeading())[0].fetchSemanticsNode().boundsInRoot.bottom)
     }
 
     /** The link a tap on [row] opens. */

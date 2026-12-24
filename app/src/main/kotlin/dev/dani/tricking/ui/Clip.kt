@@ -124,7 +124,7 @@ private fun Modifier.asWideAsFits(clip: ClipInfo): Modifier {
 private fun Modifier.taps(player: ClipPlayer, label: String) =
     pointerInput(player) {
         detectTapGestures { at -> if (at.x < size.width / 3f) player.step(-1) else if (at.x > size.width * 2 / 3f) player.step(1) else player.toggle() }
-    }.semantics {
+    }.semantics(mergeDescendants = true) { // one thing of its own, also in a row that can be tapped
         contentDescription = label
         onClick(if (player.playing) "Pause" else "Play") { player.toggle(); true }
         stateDescription = if (player.state != "Ready") player.state else if (player.playing) "Playing" else "Paused"
