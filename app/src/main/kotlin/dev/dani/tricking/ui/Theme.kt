@@ -1,12 +1,14 @@
 package dev.dani.tricking.ui
 
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineBreak
@@ -45,6 +47,19 @@ private val type = Typography(
     labelLarge = TextStyle(fontSize = 14.sp, lineHeight = 20.sp, fontWeight = FontWeight.SemiBold),
     labelSmall = TextStyle(fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight.Bold, letterSpacing = .07.em),
 )
+
+/** What a collection can be coloured with, by name: on a light page and on a dark one. */
+private val collectionColors = listOf(
+    Triple("Red", 0xFFC2303A, 0xFFF4727A), Triple("Amber", 0xFF946200, 0xFFF2BC4E), Triple("Lime", 0xFF5C7500, 0xFFB9D64C), Triple("Green", 0xFF1B7F45, 0xFF59CC82),
+    Triple("Teal", 0xFF00776E, 0xFF43D0C4), Triple("Blue", 0xFF1D66C1, 0xFF62B0FF), Triple("Violet", 0xFF6B45C6, 0xFFB89CFF), Triple("Pink", 0xFFB5307E, 0xFFF78CC4),
+)
+val collectionColorNames = collectionColors.map { it.first }
+
+/** The colour with this place in the list, on this page. One that is not there any more falls back to another. */
+fun ColorScheme.ofCollection(color: Int): Color = collectionColors[color.mod(collectionColors.size)].let { (_, light, dark) -> Color(if (background.luminance() < .5f) dark else light) }
+
+/** What a trick needs, on the graph: far from the orange of what it leads to. */
+val ColorScheme.needed: Color get() = Color(if (background.luminance() < .5f) 0xFF5EB1F7 else 0xFF1E68B8)
 
 @Composable
 fun TrickingTheme(content: @Composable () -> Unit) =

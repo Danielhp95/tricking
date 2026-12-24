@@ -48,6 +48,7 @@ class App : Application() {
     val terms by lazy { catalogue.termSearch() }
     val graph by lazy { GraphData(catalogue) }
     val greenlights by lazy { GreenlightStore(File(filesDir, "greenlights.json")) }
+    val collections by lazy { CollectionStore(File(filesDir, "collections.json")) }
 }
 
 class MainActivity : ComponentActivity() {
