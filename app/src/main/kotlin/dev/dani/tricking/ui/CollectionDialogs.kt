@@ -82,17 +82,8 @@ fun Choice(trick: String, collections: List<TrickCollection>, toggle: (TrickColl
     val colors = MaterialTheme.colorScheme
     for (collection in collections) {
         val within = trick in collection.tricks
-        Row(
-            Modifier.padding(horizontal = 8.dp, vertical = 1.dp).fillMaxWidth().clip(CORNERS).background(if (within) colors.primaryContainer else Color.Transparent)
-                .toggleable(within, role = Role.Checkbox) { toggle(collection) }.heightIn(min = 48.dp).padding(start = EDGE - 13.dp, end = EDGE - 8.dp, top = 8.dp, bottom = 8.dp),
-            Arrangement.spacedBy(10.dp), Alignment.CenterVertically,
-        ) {
+        CheckRow(collection.name, within, { toggle(collection) }) {
             Icon(painterResource(if (within) R.drawable.ic_bookmark_full else R.drawable.ic_bookmark), null, tint = colors.ofCollection(collection.color))
-            Text(
-                collection.name, Modifier.weight(1f), color = if (within) colors.onPrimaryContainer else colors.onSurface,
-                style = MaterialTheme.typography.bodyLarge, maxLines = 2, overflow = TextOverflow.Ellipsis,
-            )
-            if (within) Icon(painterResource(R.drawable.ic_check), null, tint = colors.onPrimaryContainer)
         }
     }
     WordTap("New collection", Modifier.fillMaxWidth(), tap = make)
@@ -170,4 +161,19 @@ private fun Card(content: @Composable ColumnScope.() -> Unit) {
             .verticalScroll(rememberScrollState()).padding(vertical = 8.dp),
         content = content,
     )
+}
+
+/** A name to choose or leave, filled and checked if it is [on]. */
+@Composable
+fun CheckRow(name: String, on: Boolean, tap: () -> Unit, icon: @Composable () -> Unit = {}) {
+    val colors = MaterialTheme.colorScheme
+    Row(
+        Modifier.padding(horizontal = 8.dp, vertical = 1.dp).fillMaxWidth().clip(CORNERS).background(if (on) colors.primaryContainer else Color.Transparent)
+            .toggleable(on, role = Role.Checkbox) { tap() }.heightIn(min = 48.dp).padding(start = EDGE - 13.dp, end = EDGE - 8.dp, top = 8.dp, bottom = 8.dp),
+        Arrangement.spacedBy(10.dp), Alignment.CenterVertically,
+    ) {
+        icon()
+        Text(name, Modifier.weight(1f), color = if (on) colors.onPrimaryContainer else colors.onSurface, style = MaterialTheme.typography.bodyLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        if (on) Icon(painterResource(R.drawable.ic_check), null, tint = colors.onPrimaryContainer)
+    }
 }

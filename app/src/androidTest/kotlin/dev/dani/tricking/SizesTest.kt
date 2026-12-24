@@ -146,7 +146,7 @@ class SizesTest {
         val winter = TrickCollection("a", "Winter", 2, listOf("butterfly-twist", "corkscrew"))
         var page by mutableStateOf(false)
         show(2f, smallPhone) {
-            if (page) CollectionScreen(winter, catalogue, {}, {}, { _, _ -> }, {}, {})
+            if (page) CollectionScreen(winter, catalogue, {}, {}, {}, { _, _ -> }, {}, {})
             else CollectionsScreen(listOf(winter, winter.copy("b", long)), catalogue, rememberLazyListState(), Deleted(winter.copy("c"), 1), {}, { _, _ -> }, {}, {})
         }
         for (text in listOf("Winter", "Deleted Winter", "Undo", "New collection")) rule.onNodeWithText(text, useUnmergedTree = true).assertInSight()

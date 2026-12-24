@@ -36,6 +36,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import dev.dani.tricking.ui.Bookmark
+import dev.dani.tricking.ui.AddScreen
 import dev.dani.tricking.ui.CollectionScreen
 import dev.dani.tricking.ui.CollectionsScreen
 import dev.dani.tricking.ui.Deleted
@@ -139,6 +140,7 @@ class MainActivity : ComponentActivity() {
                 CollectionScreen(
                     collection, app.catalogue,
                     open = { nav.go(here, "trick/${it.id}") },
+                    add = { nav.go(here, "collection/${collection.id}/add") },
                     inGraph = { nav.go(here, "graph/collection/${collection.id}") },
                     change = { name, color -> written(app.collections.change(collection.id, name, color)) },
                     delete = {
@@ -148,6 +150,12 @@ class MainActivity : ComponentActivity() {
                     },
                     back = { nav.leave(here) },
                 )
+            }
+            composable("collection/{id}/add") { here ->
+                val collection = collections.find { it.id == here.arguments?.getString("id") } ?: return@composable
+                Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
+                    AddScreen(collection, app.catalogue, app.tricks, toggle = { written(app.collections.toggle(collection.id, it.id)) }, back = { nav.leave(here) })
+                }
             }
             composable("trick/{id}") { here ->
                 val trick = app.trick(here) ?: return@composable

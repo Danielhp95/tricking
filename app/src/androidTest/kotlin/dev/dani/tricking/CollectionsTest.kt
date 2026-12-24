@@ -258,9 +258,40 @@ class CollectionsTest {
         add("Winter")
         openList()
         row("Winter").performClick()
-        rule.onNodeWithText("Tap the bookmark on a trick’s page to add it.").assertIsDisplayed()
+        rule.onNodeWithText("No tricks yet.").assertIsDisplayed()
         rule.onNodeWithText("Follow-ups").assertDoesNotExist()
         rule.onNodeWithContentDescription("See in graph").assertDoesNotExist()
+    }
+
+    @Test fun tricksAreAddedFromTheCollectionsPage() {
+        add("Winter")
+        openList()
+        row("Winter").performClick()
+        tap("+ Add trick")
+        val search = rule.onNodeWithContentDescription("Find a trick").assertIsFocused()
+        fun trick(name: String) = rule.onNode(hasText(name) and isToggleable())
+        for ((query, name) in listOf("b twist" to "Butterfly Twist", "cork" to "Corkscrew", "raiz" to "Raiz")) {
+            search.performTextReplacement(query)
+            trick(name).assertIsOff().performClick().assertIsOn()
+        }
+        trick("Raiz").performClick().assertIsOff() // a second tap takes it out again
+        rule.onNodeWithContentDescription("Back").performClick()
+        onPage("Winter")
+        rule.onNodeWithText("2 tricks").assertIsDisplayed()
+        rule.onNodeWithText("Corkscrew").assertIsDisplayed()
+        assertEquals(listOf("butterfly-twist", "corkscrew"), app.collections.all.value.single().tricks)
+    }
+
+    @Test fun whatIsSearchedToAddStaysWhenTheAppIsRecreated() {
+        add("Winter", 0, twist.id)
+        openList()
+        row("Winter").performClick()
+        tap("+ Add trick")
+        rule.onNodeWithContentDescription("Find a trick").performTextReplacement("b twist")
+        recreate()
+        rule.onNode(hasText("Butterfly Twist") and isToggleable()).assertIsOn()
+        rule.onNodeWithContentDescription("Clear").performClick()
+        rule.onNode(hasText(app.catalogue.tricks[0].name) and isToggleable()).assertIsOff() // without a search, all of them
     }
 
     @Test fun aCollectionLeadsToTheGraphAndBackReturns() {

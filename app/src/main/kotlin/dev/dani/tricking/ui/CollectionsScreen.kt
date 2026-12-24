@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -30,6 +31,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import dev.dani.tricking.Catalogue
 import dev.dani.tricking.R
+import dev.dani.tricking.Search
 import dev.dani.tricking.Trick
 import dev.dani.tricking.TrickCollection
 import kotlinx.serialization.Serializable
@@ -79,7 +81,7 @@ private fun CollectionRow(collection: TrickCollection, about: String, open: () -
 
 /** One collection: its tricks, and the tricks one step further. */
 @Composable
-fun CollectionScreen(collection: TrickCollection, catalogue: Catalogue, open: (Trick) -> Unit, inGraph: () -> Unit, change: (String, Int) -> Unit, delete: () -> Unit, back: () -> Unit) {
+fun CollectionScreen(collection: TrickCollection, catalogue: Catalogue, open: (Trick) -> Unit, add: () -> Unit, inGraph: () -> Unit, change: (String, Int) -> Unit, delete: () -> Unit, back: () -> Unit) {
     var changing by rememberSaveable { mutableStateOf(false) }
     val tricks = remember(collection.tricks) { collection.known(catalogue) }
     val ahead = remember(collection.tricks) { catalogue.ahead(collection.tricks) }
@@ -87,8 +89,9 @@ fun CollectionScreen(collection: TrickCollection, catalogue: Catalogue, open: (T
         if (tricks.isNotEmpty()) IconTap(R.drawable.ic_graph, "See in graph", tap = inGraph)
         IconTap(R.drawable.ic_edit, "Edit", Modifier.padding(end = 6.dp)) { changing = true }
     }) {
-        if (tricks.isEmpty()) Quiet("Tap the bookmark on a trick’s page to add it.", Modifier.padding(horizontal = EDGE, vertical = 8.dp))
+        if (tricks.isEmpty()) Quiet("No tricks yet.", Modifier.padding(horizontal = EDGE, vertical = 8.dp))
         for (trick in tricks) TrickRow(trick, open)
+        WordTap("+ Add trick", tap = add)
         if (ahead.isNotEmpty()) Heading("Follow-ups", Modifier.padding(start = EDGE, end = EDGE, top = 18.dp, bottom = 6.dp))
         for ((trick, from) in ahead) Column(
             Modifier.fillMaxWidth().clickable(role = Role.Button) { open(trick) }.heightIn(min = 48.dp).padding(horizontal = EDGE, vertical = 7.dp),
@@ -98,6 +101,26 @@ fun CollectionScreen(collection: TrickCollection, catalogue: Catalogue, open: (T
         }
     }
     if (changing) CollectionDialog(collection.name, collection.color, { changing = false }, delete, change)
+}
+
+/** All tricks, or those a search finds, to put into a collection or take out. */
+@Composable
+fun AddScreen(collection: TrickCollection, catalogue: Catalogue, search: Search<Trick>, toggle: (Trick) -> Unit, back: () -> Unit) {
+    var query by rememberSaveable { mutableStateOf("") }
+    val list = rememberLazyListState()
+    val searching = query.any(Char::isLetterOrDigit)
+    val found = remember(query) { if (searching) search.find(query) else catalogue.tricks }
+    HideKeyboardOnScroll(list)
+    Column(Modifier.fillMaxSize()) {
+        SearchField(query, "Find a trick", back, atOnce = true) {
+            query = it
+            list.requestScrollToItem(0)
+        }
+        if (found.isEmpty()) Quiet("No match for ${quoted(query)}", Modifier.padding(EDGE))
+        LazyColumn(Modifier.fillMaxSize(), list, PaddingValues(bottom = 24.dp)) {
+            items(found, { it.id }) { trick -> CheckRow(trick.name, trick.id in collection.tricks, { toggle(trick) }) }
+        }
+    }
 }
 
 /** Its tricks that this version of the app has. */

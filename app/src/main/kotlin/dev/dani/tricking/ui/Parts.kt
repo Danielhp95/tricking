@@ -57,6 +57,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -135,12 +136,17 @@ private fun TabWord(name: String, selected: Boolean, modifier: Modifier, tap: ()
         )
     }
 
-/** A search. On a page over the main screens it has the way [back] at its start. */
+/** A search. On a page over the main screens it has the way [back] at its start, and may open the keyboard [atOnce]. */
 @Composable
-fun SearchField(query: String, hint: String, back: (() -> Unit)? = null, change: (String) -> Unit) {
+fun SearchField(query: String, hint: String, back: (() -> Unit)? = null, atOnce: Boolean = false, change: (String) -> Unit) {
     val focus = LocalFocusManager.current
     val colors = MaterialTheme.colorScheme
     val field = remember { FocusRequester() }
+    var opened by rememberSaveable { mutableStateOf(!atOnce) }
+    LaunchedEffect(Unit) {
+        if (!opened) field.requestFocus()
+        opened = true
+    }
     Row(
         Modifier.padding(horizontal = EDGE - 4.dp, vertical = 8.dp).fillMaxWidth()
             .pointerInput(field) { detectTapGestures { field.requestFocus() } } // beside the text, such as on the magnifier
