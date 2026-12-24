@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
@@ -29,8 +30,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import dev.dani.tricking.Catalogue
@@ -113,14 +116,27 @@ fun CollectionScreen(
                 ),
             )
         }
-        if (collection.showsAhead) for ((trick, from) in ahead) Column(
-            Modifier.fillMaxWidth().clickable(role = Role.Button) { open(trick) }.heightIn(min = 48.dp).padding(horizontal = EDGE, vertical = 7.dp),
-        ) {
-            Text(trick.name, color = MaterialTheme.colorScheme.onBackground, style = MaterialTheme.typography.bodyLarge)
-            Quiet("from " + from.joinToString(", ") { it.name })
-        }
+        if (collection.showsAhead) for ((trick, from) in ahead) Ahead(trick, from) { open(trick) }
     }
     if (changing) CollectionDialog(collection.name, collection.color, { changing = false }, delete, change)
+}
+
+/** A trick one step further, and on the right those it follows. In large text they are under it. */
+@Composable
+private fun Ahead(trick: Trick, from: List<Trick>, open: () -> Unit) {
+    val row = Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = open).heightIn(min = 48.dp).padding(horizontal = EDGE, vertical = 7.dp)
+    val follows = "from " + from.joinToString(", ") { it.name }
+    @Composable fun Name(modifier: Modifier = Modifier) = Text(trick.name, modifier, color = MaterialTheme.colorScheme.onBackground, style = MaterialTheme.typography.bodyLarge)
+    if (LocalDensity.current.fontScale > 1.3f) Column(row) {
+        Name()
+        Quiet(follows)
+    } else Row(row, Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
+        Name(Modifier.weight(1f))
+        Text(
+            follows, Modifier.widthIn(max = 170.dp), color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.End, style = MaterialTheme.typography.bodyMedium,
+        )
+    }
 }
 
 /** All tricks, or those a search finds, to put into a collection or take out. */

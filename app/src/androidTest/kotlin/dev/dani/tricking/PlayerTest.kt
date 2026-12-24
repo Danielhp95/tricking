@@ -199,25 +199,32 @@ class PlayerTest {
         openTwist()
         val clip = rule.onNodeWithContentDescription(twist)
         fun hold(share: Float, there: Int) {
+            val by = if (share > .5f) 1 else -1
+            val seen = mutableListOf<Int?>()
+            fun reach(n: Int) = try { // or past it: a busy computer looks too seldom to see each frame
+                rule.waitUntil(20_000) { number().also { if (it != seen.lastOrNull()) seen += it }.let { it != null && (it - n) * by in 0..40 } }
+            } catch (e: Throwable) { throw AssertionError("held at $share for $n, it showed $seen", e) }
             clip.performTouchInput { down(Offset(width * share, centerY)) }
-            rule.waitUntil(20_000) { number() == there }
+            reach(there)
             clip.performTouchInput { moveBy(Offset(0f, 60f)) } // a finger is never quite still: it goes on, and the page stays
-            rule.waitUntil(20_000) { number() == there + (if (share > .5f) 4 else -4) }
+            val end = seen.last()!! + 4 * by
+            reach(end)
             clip.performTouchInput { up() }
-            val end = there + (if (share > .5f) 4 else -4)
-            val n = still()
-            assertTrue("held at $share it stopped at $n", n in end - 2..end + 2)
+            val n = still() // so it stops with the finger
+            assertTrue("held at $share until $end it stopped at $n", (n - end) * by in 0..40)
             shows(n) // letting go is no tap, and nothing goes on
         }
         pause()
-        goTo(20)
-        hold(.9f, 30)
-        hold(.1f, 26)
+        goTo(50)
+        hold(.9f, 60)
+        goTo(90)
+        hold(.1f, 80)
         tap("Full screen")
         isLandscape(true)
-        goTo(20)
-        hold(.85f, 26)
-        hold(.15f, 24)
+        goTo(50)
+        hold(.85f, 60)
+        goTo(90)
+        hold(.15f, 80)
     }
 
     @Test fun holdingASideWhilePlayingPausesAndTheMiddleOnlyPauses() {

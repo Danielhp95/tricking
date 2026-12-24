@@ -8,11 +8,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.test.DeviceConfigurationOverride
 import androidx.compose.ui.test.FontScale
 import androidx.compose.ui.test.ForcedSize
 import androidx.compose.ui.test.WindowInsets
 import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.hasAnySibling
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -28,6 +30,7 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.toSize
 import androidx.core.view.WindowInsetsCompat
 import androidx.test.platform.app.InstrumentationRegistry
 import dev.dani.tricking.ui.Choice
@@ -154,6 +157,30 @@ class SizesTest {
         page = true
         assertFalse(layout(rule.onNode(hasText("Winter") and isHeading())).isCut())
         rule.onNodeWithText("Show follow-ups").performScrollTo().assertInSight()
+    }
+
+    @Test fun whatAFollowUpComesFromIsOnItsRight() = assertFollowUps(1f, beside = true)
+    @Test fun whatAFollowUpComesFromIsOnItsRightInLargeText() = assertFollowUps(1.3f, beside = true)
+    @Test fun whatAFollowUpComesFromIsUnderItInTheLargestText() = assertFollowUps(2f, beside = false)
+
+    /** With every trick that others need in the collection by turns, on a small phone. */
+    private fun assertFollowUps(text: Float, beside: Boolean) {
+        val needed = catalogue.tricks.filter { catalogue.followUps(it).isNotEmpty() }.map { it.id }.chunked(25)
+        var tricks by mutableStateOf(needed[0])
+        show(text, smallPhone) { CollectionScreen(TrickCollection("a", "Winter", 2, tricks, showsAhead = true), catalogue, {}, {}, {}, {}, { _, _ -> }, {}, {}) }
+        for (some in needed) {
+            tricks = some
+            rule.waitForIdle()
+            for ((trick, from) in catalogue.ahead(some)) {
+                val follows = "from " + from.joinToString(", ") { it.name }
+                val name = rule.onNode(hasText(trick.name) and hasAnySibling(hasText(follows)), useUnmergedTree = true)
+                val right = rule.onNode(hasText(follows) and hasAnySibling(hasText(trick.name)), useUnmergedTree = true)
+                val (a, b) = listOf(name, right).map { it.fetchSemanticsNode().run { Rect(positionInRoot, size.toSize()) } } // also of what is off the screen
+                assertFalse(trick.name, layout(name).breaksAWord())
+                assertFalse(follows, layout(right).breaksAWord())
+                if (beside) assertTrue("${trick.name} $a, $follows $b", b.left >= a.right && b.right > a.right && b.top < a.bottom) else assertTrue("${trick.name} $a, $follows $b", b.top >= a.bottom && b.left == a.left)
+            }
+        }
     }
 
     private val long = "Everything I would like to land before the end of next winter ".repeat(5).trim()

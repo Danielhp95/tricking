@@ -155,8 +155,8 @@ zoom in: hubs first, and a small trick's only once it covers no other dot.
 a name and one of eight colours. It is made, renamed, recoloured and deleted
 there, and a deleted one can be brought back until the list is left. Its page
 lists its tricks and opens the graph. A "Show follow-ups" switch, off at first and
-kept for each collection, adds the tricks one step further and which of its tricks
-each comes from. "+ Add trick" there searches all tricks: a tap
+kept for each collection, adds the tricks one step further, each with the
+tricks it comes from on its right. "+ Add trick" there searches all tricks: a tap
 puts one in or takes it out, and the list stays open for the next. The bookmark on a trick's page puts the
 trick in collections, and is filled with the colour of the first one it is in. A
 trick that an app update drops is passed over but stays in the file.
