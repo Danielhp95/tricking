@@ -91,6 +91,8 @@ boxcutter = ["9x7PnzC3TNY", "l65jYRQbluE", "VmAuyedkqDo"]
 corkscrew-round = ["Lav5eDXej34", "7lHZasdHS2c", "8rLNVLOq6iw"]
 gainer-flash = ["3P88hOx1L3o", "jCwVGUauTIo", "NpKYvL5hjF0"]
 arabian = ["UIh1h8GMSaA", "YiYf_vzz3ng", "P4aaH4vCgLg"]
+cheat-720-shuriken = ["0Ixyyw6cZSs", "Lh_sTH3HTEE"]
+full-swipe = ["AEctZ_VdM9A", "XEBKPu0hysI", "DsaSN62Sd3A"]
 full-twist = ["nvdZ5U2OOEY", "bQLAJ3IrR-Y", "RZrSNPmVcJE"]
 
 # Videos found by hand: ones the search missed, or that teach more tricks than their title says.
@@ -247,7 +249,7 @@ id = "7lHZasdHS2c"
 title = "How to Dragonfly Cork Round | Tricking Tutorial"
 channel = "Mastering Tricking 22"
 seconds = 740
-tricks = ["dragonfly-corkscrew", "corkscrew-round"]
+tricks = ["dragonfly-corkscrew", "corkscrew-round", "dragonfly-moonkick"]
 
 [[extra]]
 id = "wcZXFKCGKqY"
@@ -296,7 +298,7 @@ id = "bf8C4_8btQM"
 title = "M. Guthrie - tutorial rocket boi"
 channel = "powermovetricks"
 seconds = 362
-tricks = ["rocketboi"]
+tricks = ["rocketboi", "full-rocketboi"]
 
 [[extra]]
 id = "_Dl5q0adwks"
@@ -1120,3 +1122,51 @@ title = "Parte 1: Illusion, Shuriken"
 channel = "Ciro Movs"
 seconds = 308
 tricks = ["pop-360-shuriken"]
+
+[[extra]]
+id = "EuiAGcuk4B0"
+title = "Wrap full tutorial - Bailey Payne"
+channel = "Bailey Payne"
+seconds = 177
+views = 8536
+tricks = ["wrap-full-hyper"]
+
+[[extra]]
+id = "XEBKPu0hysI"
+title = "Learn to Full Snapu | Tricking Tutorial"
+channel = "Plan Zero"
+seconds = 308
+views = 48762
+tricks = ["full-swipe"]
+
+[[extra]]
+id = "r-DklPkhavA"
+title = "RAIZ/SAILOR SCISSOR TUTORIAL"
+channel = "Omid"
+seconds = 403
+views = 21024
+tricks = ["sailor-moon-reversao", "raiz-reversao"]
+
+[[extra]]
+id = "hFVmKVHsGho"
+title = "THE ULTIMATE TOUCHDOWN RAIZ GUIDE"
+channel = "Kojos Trick Lab"
+seconds = 1519
+views = 56617
+tricks = ["scrubba"]
+
+[[extra]]
+id = "E1nF8h8n_Z4"
+title = "Cheat 720 Hook Kick Tutorial | Trick of the Week"
+channel = "Mastering Tricking 22"
+seconds = 874
+views = 31208
+tricks = ["raiz-hyperhook"]
+
+[[extra]]
+id = "Lh_sTH3HTEE"
+title = "Cheat 900 with Three Kicks - Tricking Tutorial"
+channel = "Johzuke"
+seconds = 174
+views = 2783
+tricks = ["cheat-720-shuriken"]
