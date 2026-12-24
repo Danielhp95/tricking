@@ -62,6 +62,7 @@ class MainActivity : ComponentActivity() {
     private fun Pages(app: App) {
         val nav = rememberNavController()
         val edits by app.greenlights.edits.collectAsStateWithLifecycle()
+        val collections by app.collections.all.collectAsStateWithLifecycle()
         PrepareGraph { app.graph }
         val quick = tween<Float>(140)
         val glide = tween<IntOffset>(220)
@@ -83,13 +84,13 @@ class MainActivity : ComponentActivity() {
             composable("graph") { here ->
                 val graph = rememberGraph(app.catalogue, app.graph)
                 Tabs("Graph", { graph.start() }, { nav.tab(it) }) {
-                    GraphScreen(graph, app.catalogue, app.tricks, open = { nav.go(here, "trick/${it.id}") })
+                    GraphScreen(graph, app.catalogue, app.tricks, collections, open = { nav.go(here, "trick/${it.id}") })
                 }
             }
             composable("graph/{id}") { here ->
                 val graph = rememberGraph(app.catalogue, app.graph, app.trick(here)?.id)
                 Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
-                    GraphScreen(graph, app.catalogue, app.tricks, open = { nav.go(here, "trick/${it.id}") }, back = { nav.leave(here) })
+                    GraphScreen(graph, app.catalogue, app.tricks, collections, open = { nav.go(here, "trick/${it.id}") }, back = { nav.leave(here) })
                 }
             }
             composable("glossary") { here ->

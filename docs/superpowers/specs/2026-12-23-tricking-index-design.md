@@ -99,7 +99,8 @@ greenlights with an edit button, tutorials, and "Leads to" with the follow-ups:
 the tricks that need this one. The last line credits Loopkicks and opens the
 trick's page there; holding it copies that link.
 
-**Clip.** A tap on the picture pauses it. A slim row under it has play, a line to
+**Clip.** A tap in the middle of the picture plays or pauses, one on its left third goes a
+frame back, and one on its right third a frame further. A slim row under it has play, a line to
 drag along, one frame back, one frame forward, and full screen, which keeps the
 frame and turns a wide clip to landscape. A trick page has the row, the glossary
 doesn't. The clips keep their one or two keyframes, because more would make the
@@ -116,9 +117,8 @@ low in the dip; chest low before weight goes on the jumping leg; arms pull in.
 **Tutorials.** Up to three links per trick, each with its title and channel, that
 open in YouTube. Only videos that teach that trick, not samplers, and only in
 English, Spanish, French or Chinese. A trick without any shows those of the trick
-it varies, and links to it. Every trick
-also has a YouTube search link, which is all a rare variation gets when nobody
-has made a tutorial for it. The links need a connection; the app itself still
+it varies, and links to it. Then the
+heading says so: "Tutorials for X". Without either, the part is left out. The links need a connection; the app itself still
 asks for no internet permission, because YouTube opens them.
 
 **Links in a line.** Where a line of text leads to another trick ("Needs X",
@@ -134,10 +134,13 @@ zoom in: hubs first, and a small trick's only once it covers no other dot.
 - Tap a trick, or find it by name, and its links gather around it: prerequisites
   under it, follow-ups over it, all with names, in rows where nothing overlaps.
   The rest steps back, the more the further it is.
-- A card shows how many it has of each and opens the trick's page. "Way to another
+- A tap on its name opens its page. A card shows how many it has of each, prerequisites
+  in blue and follow-ups in orange, as on the graph. "Way to another
   trick" lights the shortest way between two and counts its steps.
 - The graph icon on a trick's page opens the graph there, and back returns. It
   shows for a moment where the trick is on the whole graph, then moves in.
+- Collections can be highlighted, one or several: their tricks in their colours, the
+  rest stepping back, and on request the tricks one step ahead of them as rings.
 - On its side, the phone shows the graph on its side.
 - One finger moves and two zoom. Everything the graph tells is also on the tricks'
   pages, for those who can't see it.

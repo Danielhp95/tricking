@@ -2,9 +2,12 @@ package dev.dani.tricking
 
 import android.content.pm.ActivityInfo
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
@@ -26,8 +29,8 @@ import dev.dani.tricking.ui.GraphState
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
-import org.junit.Test
 import org.junit.Rule
+import org.junit.Test
 
 class GraphTest {
     @get:Rule val rule = createAndroidComposeRule<MainActivity>()
@@ -51,18 +54,24 @@ class GraphTest {
         assertPicked("Nothing picked")
     }
 
+    /** As a screen reader does it. GraphTouchTest taps the name itself. */
+    private fun openPicked(name: String) {
+        val open = graph.fetchSemanticsNode().config[SemanticsActions.CustomActions].single { it.label == "Open $name" }
+        rule.runOnUiThread { open.action() }
+    }
+
     @Test fun aTrickIsFoundOnTheGraphAndOpened() {
         openGraph()
         find("b twist", "Butterfly Twist")
         assertPicked("Butterfly Twist")
         rule.onNodeWithText("1 prerequisite · 13 follow-ups").assertIsDisplayed()
-        rule.onNodeWithText("Open").performClick()
+        openPicked("Butterfly Twist")
         onPage("Butterfly Twist")
         back()
         assertPicked("Butterfly Twist") // as it was left
         back()
         assertPicked("Nothing picked")
-        rule.onNodeWithText("Open").assertDoesNotExist()
+        rule.onNodeWithText("Way to another trick").assertDoesNotExist()
         back()
         rule.onNodeWithText("Pop Tornado").assertIsDisplayed() // the list of tricks
     }
@@ -91,12 +100,11 @@ class GraphTest {
         openGraph()
         find("b twist", "Butterfly Twist")
         rule.onNodeWithText("Way to another trick").performClick()
-        rule.onNodeWithText("From Butterfly Twist").assertIsDisplayed()
+        rule.onNodeWithText("Way from Butterfly Twist: tap another trick, or find it by name.").assertIsDisplayed()
         find("full twist", "Full Twist", "Way to which trick?")
-        rule.onNodeWithText("${way.size - 1} steps to Full Twist").assertIsDisplayed()
-        val steps = rule.onNode(hasText("→", substring = true)).fetchSemanticsNode().config[SemanticsProperties.Text].joinToString("")
+        val steps = rule.onNode(hasText("→", substring = true)).fetchSemanticsNode().config[SemanticsProperties.Text].joinToString("").removePrefix("${way.size - 1} steps: ")
         assertEquals(way.map { app.catalogue.byId.getValue(it).name }, steps.replace('\u00A0', ' ').replace('\u2011', '-').split(" → ", " ← "))
-        rule.onNodeWithContentDescription("Close").performClick()
+        back()
         rule.onNodeWithText("Way to another trick").assertIsDisplayed()
         assertPicked("Butterfly Twist")
     }
@@ -114,8 +122,7 @@ class GraphTest {
         val dot = app.graph.index.getValue("full-twist")
         graph.performTouchInput { down(Offset(where.screenX(app.graph.x[dot]), where.screenY(app.graph.y[dot]))); up() }
         assertPicked("Full Twist")
-        rule.onNodeWithText("Whole graph").performClick()
-        rule.onNodeWithText("Whole graph").assertDoesNotExist()
+        rule.onNodeWithText("Zoom out").performClick()
         assertPicked("Full Twist")
         rule.onNodeWithText("Graph").performClick() // the open tab: as at the start
         assertPicked("Nothing picked")
@@ -125,7 +132,7 @@ class GraphTest {
         openGraph()
         find("b twist", "Butterfly Twist")
         assertPicked("Butterfly Twist")
-        for (text in listOf("Butterfly Twist", "1 prerequisite · 13 follow-ups")) {
+        for (text in listOf("1 prerequisite · 13 follow-ups")) {
             rule.onNodeWithText(text).performTouchInput { click() }
             rule.waitForIdle()
             assertPicked("Butterfly Twist")
@@ -142,13 +149,36 @@ class GraphTest {
 
     @Test fun twoFingersZoomAndOneMoves() {
         openGraph()
-        rule.onNodeWithText("Whole graph").assertDoesNotExist()
+        rule.onNodeWithText("Zoom out").assertDoesNotExist()
         graph.performTouchInput { pinch(center - Offset(60f, 0f), center - Offset(300f, 0f), center + Offset(60f, 0f), center + Offset(300f, 0f)) }
-        rule.onNodeWithText("Whole graph").assertIsDisplayed()
+        rule.onNodeWithText("Zoom out").assertIsDisplayed()
         graph.performTouchInput { down(center); repeat(5) { moveBy(Offset(60f, 60f)) }; up() }
         assertPicked("Nothing picked") // a finger that moves doesn't pick
-        rule.onNodeWithText("Whole graph").performClick()
-        rule.onNodeWithText("Whole graph").assertDoesNotExist()
+        rule.onNodeWithText("Zoom out").performClick()
+        rule.onNodeWithText("Zoom out").assertDoesNotExist()
+    }
+
+    @Test fun collectionsAreHighlightedOnTheGraph() {
+        rule.runOnUiThread { app.collections.run { add("Test one", 3, "butterfly-twist"); add("Test two", 5, "corkscrew") } }
+        try {
+            openGraph()
+            rule.onNodeWithText("Test one").assertDoesNotExist()
+            rule.onNodeWithContentDescription("Highlight collections").performClick()
+            rule.onNodeWithText("+ Follow-ups").assertDoesNotExist()
+            rule.onNodeWithText("Test one").performClick().assertIsOn()
+            rule.onNodeWithText("+ Follow-ups").performClick().assertIsOn()
+            rule.onNodeWithText("Test two").assertIsOff()
+            find("full twist", "Full Twist")
+            rule.onNodeWithText("Test one").assertDoesNotExist() // the picked trick's card is there
+            back()
+            rule.onNodeWithText("Test one").assertIsOn()
+            back()
+            rule.onNodeWithText("Test one").assertDoesNotExist()
+            rule.onNodeWithContentDescription("Highlight collections").performClick()
+            rule.onNodeWithText("Test one").performClick().assertIsOff()
+        } finally {
+            rule.runOnUiThread { app.collections.run { all.value.filter { it.name.startsWith("Test ") }.forEach { remove(it.id) } } }
+        }
     }
 
     @Test fun whatIsPickedStaysWhenThePhoneIsTurned() {

@@ -49,10 +49,7 @@ fun TrickScreen(trick: Trick, catalogue: Catalogue, greenlights: List<String>, o
     LinksTo("Needs", trick.needs.map { it.name to it.id }, open)
     HeadingAnd("Greenlights", "Edit", edit)
     Greenlights(greenlights, catalogue.byId[trick.base], open)
-    HeadingAnd("Tutorials", "Search YouTube") {
-        context.openLink("https://www.youtube.com/results?search_query=" + Uri.encode("${trick.name} tricking tutorial"))
-    }
-    Tutorials(trick, catalogue.taught(trick), open) { context.openLink("https://www.youtube.com/watch?v=${it.id}") }
+    catalogue.taught(trick)?.let { taught -> Tutorials(taught, taught != trick, open) { context.openLink("https://www.youtube.com/watch?v=${it.id}") } }
     LinksTo("Leads to", catalogue.followUps(trick).map { it.name to it.id }, open)
     val site = "https://www.loopkickstricking.com/tricks/${trick.id}"
     LinkLine("From ", "Loopkicks", "Open the site", Modifier.padding(top = 8.dp), { context.copy(site) }) { context.openLink(site) }
@@ -94,9 +91,11 @@ private fun Greenlights(lines: List<String>, base: Trick?, open: (String) -> Uni
 }
 
 @Composable
-private fun Tutorials(trick: Trick, taught: Trick?, open: (String) -> Unit, watch: (Tutorial) -> Unit) {
-    if (taught == null) return Quiet("None found.", Modifier.padding(horizontal = EDGE, vertical = 6.dp))
-    if (taught != trick) LinkLine("For ", taught.name, "Open the trick") { open(taught.id) }
+private fun Tutorials(taught: Trick, borrowed: Boolean, open: (String) -> Unit, watch: (Tutorial) -> Unit) {
+    val line = Modifier.fillMaxWidth().padding(top = 10.dp)
+    val low = Modifier.heightIn(min = 36.dp).wrapContentHeight().padding(horizontal = EDGE)
+    if (borrowed) Heading("Tutorials for ", line.clickable(onClickLabel = "Open the trick", role = Role.Button) { open(taught.id) }.then(low), link = taught.name)
+    else Heading("Tutorials", line.then(low))
     val lines = LocalDensity.current.fontScale.roundToInt().coerceAtLeast(1) // large text takes two for what others read on one
     for (video in taught.tutorials) Row(
         Modifier.fillMaxWidth().clickable(onClickLabel = "Watch on YouTube", role = Role.Button) { watch(video) }.heightIn(min = 48.dp).padding(horizontal = EDGE, vertical = 8.dp),

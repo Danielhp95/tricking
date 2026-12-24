@@ -137,6 +137,28 @@ class PlayerTest {
         }
     }
 
+    @Test fun aTapAtTheSideOfTheClipIsAStep() {
+        openTwist()
+        fun at(share: Float) = rule.onNodeWithContentDescription(twist).performTouchInput { click(Offset(width * share, centerY)) }
+        at(.5f)
+        waitFor("Paused")
+        var n = still()
+        for ((share, by) in listOf(.9f to 1, .7f to 1, .1f to -1, .3f to -1, .3f to -1)) {
+            at(share)
+            n = moves(n, by)
+        }
+        tap("Full screen")
+        isLandscape(true)
+        at(.8f)
+        n = moves(n, 1)
+        at(.2f)
+        moves(n, -1)
+        at(.5f)
+        waitFor("Playing")
+        at(.9f) // while it plays, it stops there
+        waitFor("Paused")
+    }
+
     @Test fun aStepWhilePlayingPausesFirst() {
         openTwist()
         val before = number()!!

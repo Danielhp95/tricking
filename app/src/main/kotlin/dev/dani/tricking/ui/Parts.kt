@@ -187,8 +187,8 @@ fun IconTap(@DrawableRes icon: Int, label: String, modifier: Modifier = Modifier
 
 /** A part of a page, in small capitals. A screen reader still gets the plain word. */
 @Composable
-fun Heading(text: String, modifier: Modifier = Modifier) = Text(
-    text.uppercase(), modifier.clearAndSetSemantics { heading(); this.text = AnnotatedString(text) },
+fun Heading(text: String, modifier: Modifier = Modifier, link: String = "") = Text(
+    linkIn(text.uppercase(), link.uppercase()), modifier.clearAndSetSemantics { heading(); this.text = AnnotatedString(text + link) },
     color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.labelSmall,
 )
 

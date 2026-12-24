@@ -76,8 +76,8 @@ class SizesTest {
     }
 
     @Test fun anActionThatWrapsBesideItsHeadingEndsAtTheEdge() {
-        show(2f, smallPhone) { HeadingAnd("Tutorials", "Search YouTube") {} }
-        val lines = layout(rule.onNodeWithText("Search YouTube", useUnmergedTree = true))
+        show(2f, smallPhone) { HeadingAnd("Tutorials", "A longer action") {} }
+        val lines = layout(rule.onNodeWithText("A longer action", useUnmergedTree = true))
         assertEquals(List(2) { lines.size.width }, List(lines.lineCount) { lines.getLineRight(it).roundToInt() })
     }
 
