@@ -252,10 +252,14 @@ class CollectionsTest {
 
     @Test fun aCollectionLeadsToTheGraphAndBackReturns() {
         add("Winter", 5, twist.id)
+        add("Summer", 2, twist.id)
         openList()
         row("Winter").performClick()
         rule.onNodeWithContentDescription("See in graph").performClick()
         rule.onNodeWithContentDescription("Find a trick").assertIsDisplayed()
+        rule.onNode(hasText("Winter") and isToggleable()).assertIsOn()
+        rule.onNode(hasText("Summer") and isToggleable()).assertIsOff()
+        rule.onNodeWithText("+ Follow-ups").performClick().assertIsOn()
         back()
         onPage("Winter")
     }
