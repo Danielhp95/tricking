@@ -75,6 +75,11 @@ class CollectionsTest {
         onPage("Butterfly Twist")
     }
 
+    @Test fun collectionsComeBeforeTheGlossary() {
+        val tabs = listOf("Tricks", "Graph", "Collections", "Glossary")
+        assertEquals(tabs, tabs.sortedBy { rule.onNodeWithText(it).fetchSemanticsNode().boundsInRoot.left })
+    }
+
     @Test fun aCollectionIsMadeWithANameAndAColour() {
         openList()
         rule.onNodeWithText("No collections yet.").assertIsDisplayed()

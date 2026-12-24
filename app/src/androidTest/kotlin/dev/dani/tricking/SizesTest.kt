@@ -115,7 +115,7 @@ class SizesTest {
 
     private fun assertTabsFit(text: Float) {
         show(text, smallPhone) { Tabs("Collections", {}, {}) {} }
-        for (tab in listOf("Tricks", "Graph", "Glossary", "Collections")) {
+        for (tab in listOf("Tricks", "Graph", "Collections", "Glossary")) {
             val lines = layout(rule.onNodeWithText(tab, useUnmergedTree = true))
             assertEquals(tab, 1, lines.lineCount)
             assertTrue("$tab is cut", lines.multiParagraph.maxIntrinsicWidth <= lines.multiParagraph.width)

@@ -118,7 +118,7 @@ fun Tabs(here: String, start: suspend () -> Unit, open: (String) -> Unit, screen
             val density = LocalDensity.current
             val largest = 1.3f * maxWidth.value / 360
             CompositionLocalProvider(LocalDensity provides if (density.fontScale > largest) Density(density.density, largest) else density) {
-                Row { for (tab in listOf("Tricks", "Graph", "Glossary", "Collections")) TabWord(tab, tab == here, Modifier.weight(6f + tab.length)) { if (tab == here) scope.launch { start() } else open(tab) } }
+                Row { for (tab in listOf("Tricks", "Graph", "Collections", "Glossary")) TabWord(tab, tab == here, Modifier.weight(6f + tab.length)) { if (tab == here) scope.launch { start() } else open(tab) } }
             }
         }
     }
