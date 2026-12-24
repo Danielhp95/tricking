@@ -90,8 +90,11 @@ fun TrickGraph(state: GraphState, modifier: Modifier = Modifier, marks: Marks? =
         val camera = state.camera
         val near = camera?.let { coming.value * state.gathering(it) } ?: 0f
         val picked = state.picked.takeUnless { state.measuring }
-        if (camera != null && picked != null && shown != null && art.onName(camera, shown, near, at.x, at.y)) open(picked).let { false }
-        else data.tricks.getOrNull(camera?.let { art.find(it, shown, near, at.x, at.y) } ?: -1)?.id.let { tap(it); it != null }
+        val hit = data.tricks.getOrNull(camera?.let { art.find(it, shown, near, at.x, at.y) } ?: -1)
+        // Once the linked tricks stand in rows, those beside the name keep their own taps.
+        val free = near <= .9f || hit == null || hit == picked
+        if (camera != null && picked != null && shown != null && free && art.onName(camera, shown, near, at.x, at.y)) open(picked).let { false }
+        else hit?.id.let { tap(it); it != null }
     }
     val scope = rememberCoroutineScope()
     Canvas(

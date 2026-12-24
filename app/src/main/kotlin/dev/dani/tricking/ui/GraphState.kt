@@ -325,11 +325,17 @@ class GraphState(
     }
 
     /** Moves to these tricks, all of them in sight. */
-    suspend fun show(tricks: Collection<Int>) = moves.mutate {
+    suspend fun show(tricks: Collection<Int>, wait: Long = 300) = moves.mutate {
         if (tricks.isEmpty()) return@mutate
         snapshotFlow { camera }.first { it != null }
-        delay(300) // the whole graph first
+        delay(wait) // the whole graph first
         glide(700) { on -> fitted(on, tricks.minOf { data.x[it] }, tricks.minOf { data.y[it] }, tricks.maxOf { data.x[it] }, tricks.maxOf { data.y[it] }, edge * 2) }
+    }
+
+    /** Moves only if some of these tricks are out of sight. */
+    suspend fun reveal(tricks: Collection<Int>) {
+        val hidden = camera?.run { tricks.any { screenX(data.x[it]) !in 0f..width - coveredRight || screenY(data.y[it]) !in coveredTop..height - coveredBottom } }
+        if (hidden == true) show(tricks, 0)
     }
 
     /** Moves to what is picked now. A page that opens on a trick shows for a moment where it is on the whole graph. */

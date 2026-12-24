@@ -56,6 +56,14 @@ class GraphTouchTest {
         rule.runOnIdle { assertEquals(2, opened.size) }
     }
 
+    @Test fun aTapOnTheRowUnderThePickedNamePicksThatTrick() {
+        val i = app.graph.index.getValue("wackknife")
+        rule.runOnIdle { state.pick("wackknife") }
+        rule.runOnIdle { state.camera!!.let { state.drag(0f, 0f, 2.2f * state.whole(it) / it.scale, it.screenX(app.graph.x[i]), it.screenY(app.graph.y[i])) } }
+        graph.performTouchInput { click(state.camera!!.run { Offset(screenX(app.graph.x[i]) + 45 * density, screenY(app.graph.y[i]) + 20 * density) }) } // its middle is 29 dp under the name's
+        rule.runOnIdle { assertEquals(listOf("tornado") to emptyList<String>(), picks to opened) }
+    }
+
     @Test fun aTouchThatAndroidTakesOverPicksNothing() { // as it does when you swipe back from the edge
         graph.performTouchInput { down(fullTwist); cancel() }
         rule.runOnIdle { assertEquals(emptyList<String?>(), picks) }

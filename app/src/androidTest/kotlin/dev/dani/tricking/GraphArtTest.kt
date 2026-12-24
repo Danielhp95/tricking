@@ -66,6 +66,19 @@ class GraphArtTest {
         }
     }
 
+    @Test fun followUpsOutOfSightAreBroughtIn() = state().run {
+        val at = graph.index.getValue("pop-tornado")
+        val all = graph.next[at].map { it.to } + at
+        fun hidden() = all.count { i -> camera!!.run { screenX(graph.x[i]) !in 0f..width || screenY(graph.y[i]) !in 0f..height } }
+        runBlocking(Frames()) { show(listOf(at)) }
+        assertTrue("some are out of sight at first", hidden() > 0)
+        runBlocking(Frames()) { reveal(all) }
+        assertEquals(0, hidden())
+        val there = camera
+        runBlocking(Frames()) { reveal(listOf(at)) }
+        assertEquals("what is in sight moves nothing", there, camera)
+    }
+
     @Test fun aTapFindsTheLinkedTrickThatIsDrawnThere() {
         for (closer in listOf(1.4f, 1.6f, 1.8f, 1.9f, 2.1f)) {
             var taps = 0

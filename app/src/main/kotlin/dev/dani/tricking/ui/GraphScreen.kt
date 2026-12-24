@@ -69,15 +69,16 @@ fun GraphScreen(state: GraphState, catalogue: Catalogue, search: Search<Trick>, 
         query = ""
         state.pick(id)
     }
-    val here = back != null && state.marked.isNotEmpty() && state.chosen == null // opened from a collection's page
+    val here = rememberSaveable { back != null && state.marked.isNotEmpty() && state.chosen == null } // opened from a collection's page
     var choosing by rememberSaveable { mutableStateOf(here) }
     val marks = remember(state.marked, state.ahead, state.data, collections) { state.marks(collections) }
     var shown by rememberSaveable { mutableStateOf(!here) }
     LaunchedEffect(Unit) {
-        if (!shown) marks?.let { state.show(it.inside.keys) }
-        shown = true
+        if (shown) return@LaunchedEffect
+        shown = true // also if a touch stops it on its way
+        marks?.let { state.show(it.inside.keys) }
     }
-    BackUndoes(query.isNotEmpty() || state.measuring || back == null && (state.chosen != null || choosing)) {
+    BackUndoes(query.isNotEmpty() || state.measuring || (back == null || here) && state.chosen != null || back == null && choosing && collections.isNotEmpty()) {
         if (query.isNotEmpty()) query = "" else if (state.chosen != null) state.undo() else choosing = false
     }
     LaunchedEffect(state.picks) { if (state.picks > 0) state.showPicked().also { state.settle() } }
@@ -100,7 +101,7 @@ fun GraphScreen(state: GraphState, catalogue: Catalogue, search: Search<Trick>, 
                 state.coveredBottom = if (state.data.wide) 0f else it.height.toFloat()
             }) {
                 if (state.chosen != null) Picked(state, catalogue, zoomOut)
-                else if (choosing && collections.isNotEmpty()) Highlights(state, collections)
+                else if (choosing && collections.isNotEmpty()) Highlights(state, collections) { scope.launch { state.marks(collections)?.let { state.reveal(it.inside.keys + it.ahead.keys) } } }
                 else Spacer(Modifier.height(12.dp))
             }
         }
@@ -164,7 +165,7 @@ private fun Picked(state: GraphState, catalogue: Catalogue, zoomOut: () -> Unit)
 
 /** Which collections stand out on the graph, and whether what follows on them does. */
 @Composable
-private fun Highlights(state: GraphState, collections: List<TrickCollection>) = Card(state) {
+private fun Highlights(state: GraphState, collections: List<TrickCollection>, reveal: () -> Unit) = Card(state) {
     val colors = MaterialTheme.colorScheme
     @Composable fun Choice(text: String, on: Boolean, icon: (@Composable () -> Unit)? = null, tap: () -> Unit) = Row(
         Modifier.clip(CORNERS).background(if (on) colors.primaryContainer else Color.Transparent).toggleable(on, role = Role.Checkbox) { tap() }.heightIn(min = 40.dp).padding(horizontal = 10.dp),
@@ -178,7 +179,10 @@ private fun Highlights(state: GraphState, collections: List<TrickCollection>) = 
             val on = collection.id in state.marked
             Choice(collection.name, on, { Icon(painterResource(if (on) R.drawable.ic_bookmark_full else R.drawable.ic_bookmark), null, Modifier.size(18.dp), colors.ofCollection(collection.color)) }) { state.mark(collection.id) }
         }
-        if (collections.any { it.id in state.marked }) Choice("+ Follow-ups", state.ahead) { state.ahead = !state.ahead }
+        if (collections.any { it.id in state.marked }) Choice("+ Follow-ups", state.ahead) {
+            state.ahead = !state.ahead
+            if (state.ahead) reveal()
+        }
     }
 }
 

@@ -17,6 +17,7 @@ import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.assertTouchHeightIsEqualTo
 import androidx.compose.ui.test.assertWidthIsAtLeast
 import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.doubleClick
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
@@ -26,6 +27,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -34,6 +36,7 @@ import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.percentOffset
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.dp
 import androidx.test.platform.app.InstrumentationRegistry
@@ -69,6 +72,11 @@ class CollectionsTest {
         for (trick in tricks) app.collections.toggle(made.id, trick)
         app.collections.all.value.last()
     }.also { rule.waitForIdle() }
+    private fun openInGraph(name: String) {
+        openList()
+        row(name).performClick()
+        rule.onNodeWithContentDescription("See in graph").performClick()
+    }
     private fun openTwist() {
         rule.onNodeWithContentDescription("Search tricks").performTextReplacement("b twist")
         rule.onAllNodes(hasText("Butterfly Twist") and hasClickAction())[0].performClick()
@@ -267,6 +275,35 @@ class CollectionsTest {
         rule.onNodeWithText("+ Follow-ups").performClick().assertIsOn()
         back()
         onPage("Winter")
+    }
+
+    @Test fun backLeavesThePickBeforeTheGraphOfACollection() {
+        add("Winter", 5, "full-twist")
+        openInGraph("Winter")
+        rule.onNodeWithText("+ Follow-ups").performClick()
+        rule.onNodeWithContentDescription("Find a trick").performTextReplacement("wackknife")
+        rule.onAllNodes(hasText("Wackknife") and hasClickAction() and !hasSetTextAction())[0].performClick()
+        rule.onNodeWithText("+ Follow-ups").assertDoesNotExist() // the picked trick's card is there
+        back()
+        rule.onNodeWithText("+ Follow-ups").assertIsOn()
+        back()
+        onPage("Winter")
+    }
+
+    @Test fun aGraphTouchedWhileItOpensStaysWhereItIs() {
+        add("Winter", 5, "full-twist", "corkscrew")
+        openList()
+        row("Winter").performClick()
+        onPage("Winter")
+        rule.mainClock.autoAdvance = false
+        rule.onNodeWithContentDescription("See in graph").performClick()
+        while (rule.onAllNodesWithContentDescription("Graph of 568 tricks").fetchSemanticsNodes().none { it.boundsInRoot.width > 0 }) rule.mainClock.advanceTimeByFrame()
+        rule.onNodeWithContentDescription("Graph of 568 tricks").performTouchInput { click(percentOffset(.02f, .5f)) }
+        rule.mainClock.autoAdvance = true
+        rule.onNodeWithText("Zoom out").assertDoesNotExist() // stopped with the whole graph in sight
+        recreate()
+        rule.onNodeWithText("+ Follow-ups").assertExists()
+        rule.onNodeWithText("Zoom out").assertDoesNotExist()
     }
 
     @Test fun collectionsAreThereAfterReopening() {
