@@ -22,10 +22,10 @@ android {
 
     defaultConfig {
         applicationId = "dev.dani.tricking"
-        minSdk = 26
+        minSdk = 29  // the first Android that plays the clips on every phone
         targetSdk = 36
-        versionCode = 8
-        versionName = "1.7"
+        versionCode = 14
+        versionName = "2.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -48,7 +48,7 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             signingConfig = signingConfigs.findByName("release")
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
         }
     }
     compileOptions {
@@ -60,7 +60,12 @@ android {
     }
     testOptions {
         animationsDisabled = true
-        unitTests.all { it.maxParallelForks = 4 }
+        unitTests.all {
+            it.maxParallelForks = 4
+            // The tests open these themselves. Gradle has to know, or it takes the last result for new ones as well.
+            it.inputs.files(fileTree("src/main/assets") { exclude("clips/**") }, fileTree("src/androidTest/assets/figures"), rootProject.file("content/clips.json"))
+                .withPropertyName("read").withPathSensitivity(PathSensitivity.RELATIVE)
+        }
     }
 }
 
@@ -80,7 +85,6 @@ dependencies {
     implementation(libs.compose.foundation)
     implementation(libs.compose.material3)
     implementation(libs.kotlinx.serialization.json)
-    implementation(libs.media3.exoplayer)
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.compose.bom))
     androidTestImplementation(libs.compose.ui.test.junit4)

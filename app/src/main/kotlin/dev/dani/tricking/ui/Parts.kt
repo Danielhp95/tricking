@@ -54,7 +54,6 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -70,15 +69,14 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.Layout
-import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
@@ -94,7 +92,6 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import dev.dani.tricking.R
 import kotlinx.coroutines.launch
@@ -136,12 +133,13 @@ private fun TabWord(name: String, selected: Boolean, modifier: Modifier, tap: ()
         )
     }
 
-/** A search. On a page over the main screens it has the way [back] at its start, and may open the keyboard [atOnce]. */
+/** A search. On a page over the main screens it has the way [back] at its start, and may open the keyboard [atOnce]. Something else may stand at its [end] while it is empty. */
 @Composable
-fun SearchField(query: String, hint: String, back: (() -> Unit)? = null, atOnce: Boolean = false, change: (String) -> Unit) {
+fun SearchField(query: String, hint: String, back: (() -> Unit)? = null, atOnce: Boolean = false, end: @Composable () -> Unit = {}, change: (String) -> Unit) {
     val focus = LocalFocusManager.current
     val colors = MaterialTheme.colorScheme
     val field = remember { FocusRequester() }
+    val keyboard = LocalSoftwareKeyboardController.current
     var opened by rememberSaveable { mutableStateOf(!atOnce) }
     LaunchedEffect(Unit) {
         if (!opened) field.requestFocus()
@@ -149,7 +147,12 @@ fun SearchField(query: String, hint: String, back: (() -> Unit)? = null, atOnce:
     }
     Row(
         Modifier.padding(horizontal = EDGE - 4.dp, vertical = 8.dp).fillMaxWidth()
-            .pointerInput(field) { detectTapGestures { field.requestFocus() } } // beside the text, such as on the magnifier
+            .pointerInput(field) { // beside the text, such as on the magnifier
+                detectTapGestures {
+                    field.requestFocus()
+                    keyboard?.show() // it may still have the focus, without a keyboard
+                }
+            }
             .background(colors.surface, CORNERS).border(1.dp, colors.outline, CORNERS).heightIn(min = 48.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -171,7 +174,7 @@ fun SearchField(query: String, hint: String, back: (() -> Unit)? = null, atOnce:
                 }
             },
         )
-        if (query.isNotEmpty()) IconTap(R.drawable.ic_close, "Clear") { change("") }
+        if (query.isNotEmpty()) IconTap(R.drawable.ic_close, "Clear") { change("") } else end()
     }
 }
 
@@ -269,12 +272,12 @@ fun OverPage(content: @Composable () -> Unit) {
     }
 }
 
-/** The largest size at which a name fits its room in the bar with every word whole. */
-private data object WholeWords : TextAutoSize {
+/** The largest size, up to [most], at which some words fit their room with every one of them whole. */
+data class WholeWords(private val most: Int) : TextAutoSize {
     override fun TextAutoSizeLayoutScope.getFontSize(constraints: Constraints, text: AnnotatedString) =
-        (21 downTo 9).map { it.sp }.find { size ->
+        (most downTo 9).map { it.sp }.find { size ->
             val lines = performLayout(constraints, text, size)
-            !lines.hasVisualOverflow && !lines.isLineEllipsized(lines.lineCount - 1) && (1 until lines.lineCount).all { text[lines.getLineStart(it) - 1] == ' ' }
+            !lines.hasVisualOverflow && !lines.isLineEllipsized(lines.lineCount - 1) && (1 until lines.lineCount).all { text[lines.getLineStart(it) - 1].isWhitespace() }
         } ?: 9.sp
 }
 
@@ -304,9 +307,9 @@ private fun UncoveredPage(title: String, about: String, back: () -> Unit, action
             Column(Modifier.weight(1f).padding(horizontal = 6.dp)) {
                 Text(
                     title, Modifier.heightIn(max = 56.dp).semantics { heading() },
-                    color = colors.onBackground, autoSize = WholeWords, maxLines = 2, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.headlineMedium,
+                    color = colors.onBackground, autoSize = WholeWords(21), maxLines = 2, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.headlineMedium,
                 )
-                Text(about, color = colors.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+                if (about.isNotEmpty()) Text(about, color = colors.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
             }
             action()
         }

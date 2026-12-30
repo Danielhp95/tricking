@@ -1,0 +1,3 @@
+# The phone compiles the app's own code when it is installed, instead of learning over days what is used.
+HSPLdev/dani/tricking/**->**(**)**
+Ldev/dani/tricking/**;

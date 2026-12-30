@@ -7,11 +7,8 @@ class Links(tricks: List<Trick>) {
 
     fun needs(id: String, other: String) = other in up[id].orEmpty()
 
-    /** Every trick [id] builds on, with how many links back it is. */
-    fun before(id: String) = reach(id, up)
-
-    /** Every trick that builds on [id], with how many links on it is. */
-    fun after(id: String) = reach(id, down)
+    /** The tricks that need [id]. */
+    fun next(id: String) = down[id].orEmpty()
 
     /** How many links away every trick is from [ids], in whichever direction they run. */
     fun steps(ids: Collection<String>): Map<String, Int> {
@@ -22,16 +19,6 @@ class Links(tricks: List<Trick>) {
             for (next in up[here].orEmpty() + down[here].orEmpty()) if (steps.putIfAbsent(next, steps.getValue(here) + 1) == null) todo += next
         }
         return steps
-    }
-
-    private fun reach(id: String, links: Map<String, List<String>>): Map<String, Int> {
-        val steps = linkedMapOf(id to 0)
-        val todo = ArrayDeque(listOf(id))
-        while (todo.isNotEmpty()) {
-            val here = todo.removeFirst()
-            for (next in links[here].orEmpty()) if (steps.putIfAbsent(next, steps.getValue(here) + 1) == null) todo += next
-        }
-        return steps - id
     }
 
     /** The shortest way from one trick to another along links in either direction, both ends included. Of several, the one that turns least. */

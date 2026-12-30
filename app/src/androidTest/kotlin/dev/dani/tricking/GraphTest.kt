@@ -2,12 +2,14 @@ package dev.dani.tricking
 
 import android.content.pm.ActivityInfo
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
@@ -18,24 +20,30 @@ import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.pinch
 import androidx.compose.ui.unit.dp
+import androidx.test.platform.app.InstrumentationRegistry
 import dev.dani.tricking.ui.GraphData
 import dev.dani.tricking.ui.GraphState
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
+/** Two tricks are there in 3D, both made up, and the others are not. */
 class GraphTest {
-    @get:Rule val rule = createAndroidComposeRule<MainActivity>()
+    @get:Rule(order = 0) val start = FirstStart(InstrumentationRegistry.getInstrumentation().context.assets)
+    @get:Rule(order = 1) val rule = createAndroidComposeRule<TrickingActivity>()
     private val app get() = rule.activity.application as App
-    private val graph get() = rule.onNodeWithContentDescription("Graph of 568 tricks")
+    private val whole get() = "Graph of ${app.catalogue.tricks.size} tricks"
+    private val graph get() = rule.onNodeWithContentDescription(whole)
 
     @After fun standUpAgain() = rule.runOnUiThread { rule.activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED }
 
@@ -46,7 +54,7 @@ class GraphTest {
         rule.onAllNodes(hasText(name) and hasClickAction() and !hasSetTextAction())[0].performClick()
     }
     private fun assertPicked(name: String) = rule.waitUntil(5_000) {
-        rule.onAllNodes(hasContentDescription("Graph of 568 tricks") and hasStateDescription(name)).fetchSemanticsNodes().size == 1
+        rule.onAllNodes(hasContentDescription(whole) and hasStateDescription(name)).fetchSemanticsNodes().size == 1
     }
     private fun openGraph() {
         rule.onNodeWithText("Graph").performClick()
@@ -60,11 +68,14 @@ class GraphTest {
         rule.runOnUiThread { open.action() }
     }
 
+    /** What the card says of the Butterfly Twist, in two boxes. */
+    private val counts get() = listOf("1\nprerequisite", "${app.catalogue.run { followUps(byId.getValue("butterfly-twist")).size }}\nfollow-ups")
+
     @Test fun aTrickIsFoundOnTheGraphAndOpened() {
         openGraph()
         find("b twist", "Butterfly Twist")
         assertPicked("Butterfly Twist")
-        rule.onNodeWithText("1 prerequisite · 13 follow-ups").assertIsDisplayed()
+        for (text in counts) rule.onNodeWithText(text).assertIsDisplayed()
         openPicked("Butterfly Twist")
         onPage("Butterfly Twist")
         back()
@@ -132,7 +143,7 @@ class GraphTest {
         openGraph()
         find("b twist", "Butterfly Twist")
         assertPicked("Butterfly Twist")
-        for (text in listOf("1 prerequisite · 13 follow-ups")) {
+        for (text in counts) {
             rule.onNodeWithText(text).performTouchInput { click() }
             rule.waitForIdle()
             assertPicked("Butterfly Twist")
@@ -145,6 +156,22 @@ class GraphTest {
         rule.onNodeWithText("No match for “zzzz”").performTouchInput { click(center + Offset(0f, 200.dp.toPx())) }
         rule.onNodeWithText("No match for “zzzz”").assertIsDisplayed()
         assertPicked("Butterfly Twist")
+    }
+
+    @Test fun besideTheTagTheGraphMoves() {
+        openGraph()
+        val without = app.catalogue.tricks.first { it !in app.figures && it.name.length < 24 }
+        find(without.name, without.name)
+        assertPicked(without.name)
+        val tag = rule.onNodeWithText("No 3D yet").fetchSemanticsNode().boundsInRoot
+        val top = graph.fetchSemanticsNode().boundsInRoot.top
+        fun picture() = rule.onRoot().captureToImage().toPixelMap().let { all -> List(all.height / 4) { all[(tag.left / 2).toInt(), it * 4] } }
+        rule.waitForIdle()
+        val before = picture()
+        graph.performTouchInput { down(Offset(tag.left / 2, tag.center.y - top)); repeat(6) { moveBy(Offset(0f, -60f)) }; advanceEventTime(200); up() }
+        rule.waitForIdle()
+        assertNotEquals("the graph has moved", before, picture())
+        assertPicked(without.name)
     }
 
     @Test fun twoFingersZoomAndOneMoves() {
@@ -188,7 +215,7 @@ class GraphTest {
         rule.runOnUiThread { rule.activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE }
         rule.waitUntil(8_000) { graph.fetchSemanticsNode().size.run { width > height } }
         assertPicked("Butterfly Twist")
-        rule.onNodeWithText("1 prerequisite · 13 follow-ups").assertIsDisplayed()
+        for (text in counts) rule.onNodeWithText(text).assertIsDisplayed()
         assertTrue(GraphData(app.catalogue, wide = true).run { right - left > bottom - top })
     }
 }

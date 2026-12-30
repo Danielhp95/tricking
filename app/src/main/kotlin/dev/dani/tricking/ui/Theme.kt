@@ -61,6 +61,11 @@ fun ColorScheme.ofCollection(color: Int): Color = collectionColors[color.mod(col
 /** What a trick needs, on the graph: far from the orange of what it leads to. */
 val ColorScheme.needed: Color get() = Color(if (background.luminance() < .5f) 0xFF5EB1F7 else 0xFF1E68B8)
 
+/** The colours of a trick in 3D: skin, light cloth, dark cloth, orange, black, teal, sand, fur, gold, iron, crimson, a glow, hide, and last the line around it. tools/body.py counts them in this order. */
+val ColorScheme.dyes: List<Color> get() = if (background.luminance() < .5f) night else day
+private val day = listOf(0xFFC48F6A, 0xFFF3EEE4, 0xFF4A443D, 0xFFCB4E22, 0xFF2E2B28, 0xFF0B7C84, 0xFFC9B79C, 0xFF513B2D, 0xFFCB9734, 0xFF454A54, 0xFF96241E, 0xFFFFB820, 0xFFB5805F, 0xFF1D1C1A).map(::Color)
+private val night = listOf(0xFFCB9871, 0xFFEAE4D8, 0xFF6C645B, 0xFFE8703F, 0xFF3A3733, 0xFF1B959D, 0xFFCDBC9F, 0xFF77573F, 0xFFDDAA48, 0xFF5F6572, 0xFFB93830, 0xFFFFC53A, 0xFFC08C6B, 0xFF0B0A0A).map(::Color)
+
 @Composable
 fun TrickingTheme(content: @Composable () -> Unit) =
     MaterialTheme(if (isSystemInDarkTheme()) dark else light, typography = type, content = content)

@@ -2,19 +2,24 @@ package dev.dani.tricking.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
@@ -39,7 +44,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
@@ -47,8 +54,12 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineBreak
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import dev.dani.tricking.Catalogue
 import dev.dani.tricking.R
 import dev.dani.tricking.Search
@@ -121,10 +132,13 @@ private fun Found(tricks: List<Trick>, query: String, list: LazyListState, pick:
 
 /** What lies over the bottom of the graph. */
 @Composable
-private fun Card(state: GraphState, content: @Composable () -> Unit) = Box(
-    Modifier.fillMaxWidth(if (state.data.wide) .5f else 1f).padding(horizontal = EDGE - 4.dp, vertical = 12.dp).widthIn(max = 440.dp).fillMaxWidth()
-        .keepsTouches().clip(CORNERS).background(MaterialTheme.colorScheme.surface).border(1.dp, MaterialTheme.colorScheme.outline, CORNERS),
+private fun OnGraph(state: GraphState, modifier: Modifier = Modifier, content: @Composable () -> Unit) = Box(
+    Modifier.fillMaxWidth(if (state.data.wide) .5f else 1f).padding(horizontal = EDGE - 4.dp, vertical = 12.dp).widthIn(max = 440.dp).fillMaxWidth().then(modifier),
 ) { content() }
+
+/** A box over the graph, with a line around it like the one around a figure. It keeps its touches: beside it they move the graph. */
+@Composable
+private fun Modifier.boxed() = MaterialTheme.colorScheme.run { clip(CORNERS).background(surface).border(1.5.dp, if (background.luminance() < .5f) onSurfaceVariant else onBackground, CORNERS) }.keepsTouches()
 
 /** How the picked trick is linked and where to go from it, or the way from it to another. */
 @Composable
@@ -133,22 +147,13 @@ private fun Picked(state: GraphState, catalogue: Catalogue, zoomOut: () -> Unit)
     val colors = MaterialTheme.colorScheme
     val to = catalogue.byId[state.to]
     val way = remember(state.chosen, state.to) { state.way }
-    Card(state) {
-        if (!state.measuring) FlowRow(itemVerticalAlignment = Alignment.CenterVertically) {
-            val strong = SpanStyle(fontWeight = FontWeight.Medium)
-            Text(
-                buildAnnotatedString {
-                    withStyle(strong.copy(color = colors.needed)) { append(counted(trick.needs.size, "prerequisite")) }
-                    append(" · ")
-                    withStyle(strong.copy(color = colors.primary)) { append(counted(catalogue.followUps(trick).size, "follow-up")) }
-                },
-                Modifier.padding(start = EDGE, end = EDGE, top = 8.dp), color = colors.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium,
-            )
-            Row {
-                WordTap("Way to another trick", height = 40.dp) { state.measure() }
-                WordTap("Zoom out", height = 40.dp, tap = zoomOut)
-            }
-        } else Text(
+    if (!state.measuring) OnGraph(state) {
+        Boxes(trick, catalogue, listOf(
+            Small(counted(trick.needs.size, "prerequisite"), colors.needed), Small(counted(catalogue.followUps(trick).size, "follow-up"), colors.primary),
+            Small("Way to another trick") { state.measure() }, Small("Zoom out", tap = zoomOut),
+        ))
+    } else OnGraph(state, Modifier.boxed()) {
+        Text(
             when {
                 to == null -> linkIn("Way from ", trick.name, ": tap another trick, or find it by name.")
                 way == null -> AnnotatedString("No links lead from ${trick.name} to ${to.name}.")
@@ -163,9 +168,52 @@ private fun Picked(state: GraphState, catalogue: Catalogue, zoomOut: () -> Unit)
     }
 }
 
+/** A small box: a number in its [color] over what it counts, or what a [tap] does. */
+private class Small(val words: String, val color: Color? = null, val tap: (() -> Unit)? = null)
+
+/** The trick in 3D in a large box, with the [small] ones in a narrow column beside it. Without a figure, which a tag says, they make a row, and with words too large for that two, under the figure if there is one. */
+@Composable
+private fun Boxes(trick: Trick, catalogue: Catalogue, small: List<Small>) = BoxWithConstraints {
+    val colors = MaterialTheme.colorScheme
+    val figures = figures
+    val solid = trick in figures
+    val gap = Arrangement.spacedBy(6.dp)
+    val ground = Modifier.clip(CORNERS).background(colors.background).keepsTouches()
+    val tight = maxWidth / LocalDensity.current.fontScale > 310.dp
+    if (solid && tight) Row(ground.height(200.dp), gap) {
+        Column(Modifier.width(100.dp), gap) { for (box in small) SmallBox(box, Modifier.fillMaxWidth().weight(1f)) }
+        FigureAlone(trick, Modifier.weight(1f).fillMaxHeight().boxed())
+    } else Column(horizontalAlignment = Alignment.End) {
+        if (!solid && figures.any(catalogue)) Text(
+            "No 3D yet", Modifier.padding(bottom = 6.dp).background(colors.surface, CORNERS).border(1.dp, colors.outline, CORNERS).keepsTouches().padding(horizontal = 10.dp, vertical = 4.dp),
+            color = colors.onSurfaceVariant, style = MaterialTheme.typography.bodySmall,
+        )
+        Column(ground, gap) {
+            if (solid) FigureAlone(trick, Modifier.fillMaxWidth().height(150.dp).boxed())
+            for (row in small.chunked(if (tight) 4 else 2)) Row(Modifier.height(IntrinsicSize.Min), gap) { for (box in row) SmallBox(box, Modifier.weight(1f).heightIn(min = 46.dp).fillMaxHeight()) }
+        }
+    }
+}
+
+@Composable
+private fun SmallBox(box: Small, modifier: Modifier) {
+    val colors = MaterialTheme.colorScheme
+    val dark = colors.background.luminance() < .5f
+    Box(
+        if (box.tap == null) modifier.boxed() else modifier.clip(CORNERS).background(if (dark) colors.outlineVariant else colors.onBackground).clickable(role = Role.Button, onClick = box.tap),
+        Alignment.Center,
+    ) {
+        Text(
+            if (box.tap == null) numbered(box.words) else AnnotatedString(box.words), Modifier.padding(6.dp, 3.dp),
+            color = box.color ?: if (dark) colors.onBackground else colors.background, autoSize = WholeWords(13), textAlign = TextAlign.Center,
+            style = MaterialTheme.typography.labelLarge.copy(lineHeight = TextUnit.Unspecified, lineBreak = LineBreak.Heading),
+        )
+    }
+}
+
 /** Which collections stand out on the graph, and whether what follows on them does. */
 @Composable
-private fun Highlights(state: GraphState, collections: List<TrickCollection>, reveal: () -> Unit) = Card(state) {
+private fun Highlights(state: GraphState, collections: List<TrickCollection>, reveal: () -> Unit) = OnGraph(state, Modifier.boxed()) {
     val colors = MaterialTheme.colorScheme
     @Composable fun Choice(text: String, on: Boolean, icon: (@Composable () -> Unit)? = null, tap: () -> Unit) = Row(
         Modifier.clip(CORNERS).background(if (on) colors.primaryContainer else Color.Transparent).toggleable(on, role = Role.Checkbox) { tap() }.heightIn(min = 40.dp).padding(horizontal = 10.dp),
@@ -186,7 +234,13 @@ private fun Highlights(state: GraphState, collections: List<TrickCollection>, re
     }
 }
 
-private fun counted(n: Int, of: String) = when (n) { 0 -> "No ${of}s"; 1 -> "1 $of"; else -> "$n ${of}s" }
+/** "13 follow-ups", with a large number on a line of its own. */
+private fun numbered(words: String) = buildAnnotatedString {
+    withStyle(SpanStyle(fontSize = 1.5.em, fontWeight = FontWeight.Black)) { append(words.substringBefore(' ')) }
+    append("\n" + words.substringAfter(' '))
+}
+
+internal fun counted(n: Int, of: String) = when (n) { 0 -> "No ${of}s"; 1 -> "1 $of"; else -> "$n ${of}s" }
 
 /** "Kick → Twist ← Roll": each arrow points from a trick to one that needs it. No name breaks over two lines. */
 private fun steps(catalogue: Catalogue, way: List<String>): String {

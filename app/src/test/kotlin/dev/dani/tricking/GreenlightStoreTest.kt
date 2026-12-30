@@ -35,11 +35,11 @@ class GreenlightStoreTest {
         assertEquals(emptyList<String>(), GreenlightStore(file).edits.value["raiz"])
     }
 
-    @Test fun `reset brings the draft back for that trick only`() {
+    @Test fun `the draft's own lines bring it back for that trick only`() {
         val store = GreenlightStore(file)
         store.save("raiz", listOf("A"), draft)
         store.save("aerial", listOf("B"), draft)
-        store.reset("raiz")
+        store.save("raiz", draft, draft)
         assertEquals(mapOf("aerial" to listOf("B")), GreenlightStore(file).edits.value)
     }
 
@@ -49,6 +49,12 @@ class GreenlightStoreTest {
         store.save("aerial", listOf("B"), draft)
         assertEquals(mapOf("aerial" to listOf("B")), GreenlightStore(file).edits.value)
         assertTrue(folder.root.listFiles()!!.any { it != file && it.readText() == "{\"raiz\": [\"Step f" })
+    }
+
+    @Test fun `one that can't even be opened is set aside too`() {
+        file.mkdir()
+        GreenlightStore(file).save("aerial", listOf("B"), draft)
+        assertEquals(mapOf("aerial" to listOf("B")), GreenlightStore(file).edits.value)
     }
 
     @Test fun `a save that cannot be written says so and keeps the edit in hand`() {

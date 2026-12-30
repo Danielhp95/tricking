@@ -86,14 +86,14 @@ class GraphStateTest {
         val state = state()
         state.pick("butterfly-twist")
         assertEquals("butterfly-twist", state.picked?.id)
-        assertEquals(1 to 13, state.lit()!!.run { needs.size to next.size })
+        assertEquals(shipped.byId.getValue("butterfly-twist").let { it.needs.size to shipped.followUps(it).size }, state.lit!!.run { needs.size to next.size })
         state.measure()
-        assertTrue("any trick may be the other end", state.lit()!!.anywhere)
+        assertTrue("any trick may be the other end", state.lit!!.anywhere)
         state.pick(null)
         state.pick("butterfly-twist")
         assertNull("not a way: beside everything, and the trick itself", state.to)
         state.pick("full-twist")
-        val lit = state.lit()!!
+        val lit = state.lit!!
         assertEquals(shipped.links.way("butterfly-twist", "full-twist"), lit.way.map { graph.tricks[it].id })
         assertEquals("a line for every step", lit.way.size - 1, lit.next.size)
         assertEquals(lit.way.toSet(), lit.steps.withIndex().filter { it.value == 0 }.map { it.index }.toSet())
@@ -102,7 +102,7 @@ class GraphStateTest {
         state.pick(null)
         assertEquals("the trick is still picked", "butterfly-twist" to false, state.chosen to state.measuring)
         state.undo()
-        assertNull(state.lit())
+        assertNull(state.lit)
     }
 
     @Test fun `closing the card moves nothing`() = moving {
@@ -117,12 +117,45 @@ class GraphStateTest {
         assertAllInSight(state, bottom = 2000f)
     }
 
+    @Test fun `picking, letting go and asking the way move nothing by themselves, also when the card comes or goes`() = moving {
+        val state = state()
+        fun assertStays(card: Float, touch: () -> Unit) {
+            val before = state.camera
+            touch()
+            state.coveredBottom = card
+            assertEquals(before, state.camera)
+        }
+        assertStays(card = 400f) { state.pick("butterfly-twist") }
+        state.showAll()
+        assertStays(card = 150f) { state.measure() }
+        state.start()
+        state.coveredBottom = 0f
+        state.pick("butterfly-twist")
+        state.coveredBottom = 400f
+        state.showAll()
+        assertStays(card = 0f) { state.pick(null) }
+    }
+
+    @Test fun `once the card has gone, a touch does not bring a graph far out closer`() {
+        for (letGo in listOf<GraphState.() -> Unit>({ undo() }, { pick(null) })) {
+            val state = state("butterfly-twist")
+            repeat(40) { state.drag(0f, 0f, by = .9f, x = 500f, y = 900f) } // as far out as it goes
+            state.letGo()
+            state.coveredBottom = 0f
+            val before = state.camera!!.scale
+            for (by in listOf(1f, .9f)) {
+                state.drag(1f, 0f, by, x = 500f, y = 900f)
+                assertEquals(before, state.camera!!.scale, 1e-4f)
+            }
+        }
+    }
+
     @Test fun `a trick that is gone after an update is let go`() {
         val saver = GraphState.saver(shipped, graph)
         for ((chosen, to) in listOf("gone" to null, "butterfly-twist" to "gone", "gone" to "butterfly-twist")) {
             val again = saver.restore(listOf(chosen, to, to != null, false, false, emptyList<String>()))!!.onScreen()
             assertEquals(chosen.takeIf { it != "gone" }, again.chosen)
-            assertEquals(again.chosen != null, again.lit() != null)
+            assertEquals(again.chosen != null, again.lit != null)
             assertNull(again.way)
         }
     }
@@ -133,8 +166,8 @@ class GraphStateTest {
         state.measure()
         state.pick(alone.id)
         assertNull(state.way)
-        assertEquals(listOf(twist, graph.index.getValue(alone.id)), state.lit()!!.way)
-        assertTrue(Lit.FAR !in state.lit()!!.way.map { state.lit()!!.steps[it] })
+        assertEquals(listOf(twist, graph.index.getValue(alone.id)), state.lit!!.way)
+        assertTrue(Lit.FAR !in state.lit!!.way.map { state.lit!!.steps[it] })
     }
 
     @Test fun `comes back as it was left, without moving again`() = moving {

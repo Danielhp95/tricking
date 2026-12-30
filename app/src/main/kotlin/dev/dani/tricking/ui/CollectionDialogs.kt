@@ -1,5 +1,6 @@
 package dev.dani.tricking.ui
 
+import android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -27,6 +28,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -40,6 +42,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -53,6 +56,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import androidx.compose.ui.window.DialogWindowProvider
 import dev.dani.tricking.R
 import dev.dani.tricking.TrickCollection
 
@@ -150,7 +154,11 @@ fun CollectionFields(name: TextFieldValue, rename: (TextFieldValue) -> Unit, col
 /** Over the page, until a tap beside it or back. */
 @Composable
 private fun Over(close: () -> Unit, tapBeside: Boolean = true, content: @Composable () -> Unit) =
-    Dialog(close, DialogProperties(dismissOnClickOutside = tapBeside, usePlatformDefaultWidth = false), content)
+    Dialog(close, DialogProperties(dismissOnClickOutside = tapBeside, usePlatformDefaultWidth = false)) {
+        val window = (LocalView.current.parent as DialogWindowProvider).window
+        @Suppress("DEPRECATION") SideEffect { window.setSoftInputMode(SOFT_INPUT_ADJUST_RESIZE) } // the keyboard takes room from it, and doesn't lie over its buttons
+        content()
+    }
 
 /** What lies over the page. It scrolls where the keyboard leaves it little room. */
 @Composable

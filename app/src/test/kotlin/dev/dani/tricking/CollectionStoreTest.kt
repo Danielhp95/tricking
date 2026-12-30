@@ -38,10 +38,23 @@ class CollectionStoreTest {
         assertEquals(listOf("a", "b", "c"), CollectionStore(file).all.value.map { it.name })
     }
 
-    @Test fun `a damaged file is put aside`() {
+    @Test fun `a damaged file is put aside once there is something new to write`() {
+        fun aside() = folder.root.listFiles()!!.filter { ".damaged-" in it.name }.map { it.readText() }
         file.writeText("[{")
+        val store = CollectionStore(file)
+        assertEquals(emptyList<TrickCollection>(), store.all.value)
+        assertEquals(emptyList<String>(), aside())
+        repeat(2) { store.add("Winter", 0) }
+        assertEquals(listOf("[{"), aside())
+        assertEquals(2, CollectionStore(file).all.value.size)
+    }
+
+    @Test fun `one that can't be read for now is there again the next time`() {
+        CollectionStore(file).add("Winter", 0)
+        file.setReadable(false)
         assertEquals(emptyList<TrickCollection>(), CollectionStore(file).all.value)
-        assertEquals(1, folder.root.listFiles()!!.count { ".damaged-" in it.name })
+        file.setReadable(true)
+        assertEquals(listOf("Winter"), CollectionStore(file).all.value.map { it.name })
     }
 
     @Test fun `one step ahead of some tricks`() {

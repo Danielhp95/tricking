@@ -40,7 +40,7 @@ class GraphArtTest {
         measure()
         pick(to)
         runBlocking(Frames()) { showPicked() }
-        val shown = art.show(lit()!!, free)
+        val shown = art.show(lit!!, free)
         List(way!!.size) { art.nameOnWay(camera!!, shown, it) } to "$from to $to"
     }
 
@@ -79,6 +79,53 @@ class GraphArtTest {
         assertEquals("what is in sight moves nothing", there, camera)
     }
 
+    @Test fun aTapOnANameFindsItsTrick() = state().run {
+        val whole = camera!!
+        mark("a")
+        val marks = art.mark(marks(listOf(TrickCollection("a", "A", 0, listOf("butterfly-twist", "corkscrew", "cheat-900", "raiz"))))!!)
+        var names = 0
+        val wrong = mutableListOf<String>()
+        for (closer in listOf(1f, 2f, 3f)) for (i in graph.tricks.indices) {
+            drag(0f, 0f, closer * whole.scale / camera!!.scale, 0f, 0f)
+            camera!!.let { drag(it.width / 2 - it.screenX(graph.x[i]), it.height / 2 - it.screenY(graph.y[i]), 1f, 0f, 0f) }
+            for (marked in listOf(null, marks)) {
+                val on = camera!!
+                val own = marked?.tricks?.indexOf(i) ?: -1
+                val name = (if (own >= 0) art.nameOnMark(on, marked!!, own) else art.nameOf(i, on, null, 0f, marked)) ?: continue
+                names++
+                if (art.find(on, null, 0f, (name[0] + name[2]) / 2, (name[1] + name[3]) / 2, marked) != i) wrong += "${graph.tricks[i].name} at $closer"
+            }
+        }
+        assertTrue("$names names", names > 400)
+        assertTrue("${wrong.size} of $names: ${wrong.take(20)}", wrong.size <= names / 100) // the dot of another may lie by a name's middle
+    }
+
+    @Test fun aTapOnADotFindsItWhereNoNameLiesOverIt() {
+        for (picked in listOf(null, "butterfly-twist")) state().run {
+            if (picked != null) pick(picked)
+            val whole = camera!!.scale
+            for (closer in listOf(1f, 1.3f, 2f, 3f)) {
+                drag(0f, 0f, closer * whole / camera!!.scale, 0f, 0f)
+                var dots = 0
+                val wrong = mutableListOf<String>()
+                for (i in graph.tricks.indices) {
+                    camera!!.let { drag(it.width / 2 - it.screenX(graph.x[i]), it.height / 2 - it.screenY(graph.y[i]), 1f, 0f, 0f) }
+                    val on = camera!!
+                    val shown = lit?.let { art.show(it, free) }
+                    if (shown != null && (i in shown.tricks || i in shown.lit.way)) continue // they gather, and have a test of their own
+                    val near = if (shown == null) 0f else gathering(on)
+                    val (x, y) = on.screenX(graph.x[i]) to on.screenY(graph.y[i])
+                    val names = graph.tricks.indices.mapNotNull { art.nameOf(it, on, shown, near, null) }
+                    if (names.any { x in it[0]..it[2] && y in it[1]..it[3] }) continue
+                    if (shown != null && (art.onName(on, shown, near, x, y) || near > .1f && y - on.screenY(graph.y[shown.lit.way[0]]) in -shown.up..shown.down)) continue // under its name or its rows
+                    dots++
+                    if (art.find(on, shown, near, x, y) != i) wrong += graph.tricks[i].name
+                }
+                assertTrue("at $closer times the whole graph, with $picked picked, ${wrong.size} of $dots: ${wrong.take(20)}", wrong.size <= dots / 25)
+            }
+        }
+    }
+
     @Test fun aTapFindsTheLinkedTrickThatIsDrawnThere() {
         for (closer in listOf(1.4f, 1.6f, 1.8f, 1.9f, 2.1f)) {
             var taps = 0
@@ -88,7 +135,7 @@ class GraphArtTest {
                 camera!!.let { drag(0f, 0f, closer * whole(it) / it.scale, it.screenX(graph.x[i]), it.screenY(graph.y[i])) }
                 val on = camera!!
                 val near = gathering(on)
-                val shown = art.show(lit()!!, free)
+                val shown = art.show(lit!!, free)
                 for (k in shown.tricks.indices) {
                     val x = art.x(on, shown, k, near)
                     val y = art.y(on, shown, k, near)

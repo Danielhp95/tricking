@@ -14,8 +14,6 @@ class GreenlightStore(file: File) {
         val tidy = lines.map(::tidy).filter(String::isNotEmpty)
         return kept.set(if (tidy == draft) edits.value - id else edits.value + (id to tidy))
     }
-
-    fun reset(id: String): Boolean = kept.set(edits.value - id)
 }
 
 /** Without spaces around it, and no more than one between two words. */

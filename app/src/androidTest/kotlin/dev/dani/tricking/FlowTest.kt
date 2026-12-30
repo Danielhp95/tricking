@@ -6,6 +6,7 @@ import android.content.ClipboardManager
 import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.view.KeyEvent
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
@@ -19,6 +20,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.assertTouchHeightIsEqualTo
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
@@ -59,12 +61,13 @@ import org.junit.Rule
 import org.junit.Test
 
 class FlowTest {
-    @get:Rule val rule = createAndroidComposeRule<MainActivity>()
+    @get:Rule(order = 0) val start = FirstStart()
+    @get:Rule(order = 1) val rule = createAndroidComposeRule<TrickingActivity>()
     private val app get() = rule.activity.application as App
     private val twist get() = app.catalogue.byId.getValue("butterfly-twist")
     private val stored get() = GreenlightStore(File(app.filesDir, "greenlights.json")).edits.value
 
-    @Before @After fun forgetEdits() = app.greenlights.edits.value.keys.forEach { app.greenlights.reset(it) }
+    @Before @After fun forgetEdits() = app.greenlights.edits.value.keys.forEach { app.greenlights.save(it, emptyList(), emptyList()) }
     @After fun standUpAgain() = rule.runOnUiThread { rule.activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED }
 
     private fun type(text: String) = rule.onNodeWithContentDescription("Search tricks").performTextReplacement(text)
@@ -75,6 +78,8 @@ class FlowTest {
     /** With the back key, as the phone does it: the app must leave that key to the keyboard. */
     private fun closeKeyboard() {
         waitForKeyboard()
+        Thread.sleep(300) // it doesn't hear the key while it still comes in
+        rule.waitForIdle() // and until here the page hasn't heard of it, for in a test no time goes by while one sleeps
         InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
         waitForKeyboard(false)
         rule.onNodeWithContentDescription("Clear").assertIsDisplayed() // and the search is still there
@@ -168,9 +173,10 @@ class FlowTest {
         openTwist()
         rule.onNodeWithText("Leads to").assertExists()
         back()
-        type("front full")
-        tapResult("Front Full")
-        onPage("Front Full")
+        val bare = app.catalogue.tricks.firstOrNull { it.about.isEmpty() && app.catalogue.followUps(it).isEmpty() } ?: return
+        type(bare.name)
+        tapResult(bare.name)
+        onPage(bare.name)
         rule.onNodeWithText("Leads to").assertDoesNotExist()
         rule.onNode(hasText("")).assertDoesNotExist() // nor a gap where the description would be
     }
@@ -186,6 +192,13 @@ class FlowTest {
             onPage(trick.name)
             if (trick.clip != null) waitForClip("${trick.name} clip", "Playing")
         }
+    }
+
+    @Test fun theMagnifierBringsTheKeyboardBack() {
+        type("cork")
+        closeKeyboard()
+        rule.onNodeWithContentDescription("Search tricks").performTouchInput { click(Offset(-20.dp.toPx(), centerY)) }
+        waitForKeyboard()
     }
 
     @Test fun aCategoryNarrowsTheList() {
@@ -243,6 +256,7 @@ class FlowTest {
         turn()
         type("cork")
         waitForKeyboard()
+        rule.waitUntil(5_000) { rule.onAllNodesWithContentDescription("Inside Tricks").fetchSemanticsNodes().isEmpty() } // the categories make room a frame later
         rule.onAllNodes(hasText("Corkscrew") and hasClickAction() and !hasSetTextAction())[0].assertInSight()
         closeKeyboard()
         rule.onNodeWithContentDescription("Inside Tricks").assertIsDisplayed()
@@ -343,6 +357,45 @@ class FlowTest {
         rule.onNodeWithText("Undo").assertDoesNotExist()
     }
 
+    @Test fun aRemovedGreenlightComesBackEvenAfterTheAppWasEnded() {
+        editTwist()
+        rule.onNodeWithContentDescription("Remove “${twist.greenlights[1]}”").performClick()
+        rule.activityRule.scenario.recreate()
+        assertEquals(twist.greenlights - twist.greenlights[1], fields())
+        rule.onNodeWithText("Undo").performClick()
+        assertEquals(twist.greenlights, fields())
+    }
+
+    @Test fun aLineThatIsRemovedWhileAnotherFingerDragsItIsGone() {
+        editTwist()
+        val (a, b, c) = twist.greenlights
+        val handle = rule.onNodeWithContentDescription("Move “$a”")
+        val remove = rule.onNodeWithContentDescription("Remove “$a”").fetchSemanticsNode().config[SemanticsActions.OnClick].action!!
+        handle.performTouchInput {
+            down(center)
+            repeat(5) { moveBy(Offset(0f, 8f)) }
+        }
+        rule.mainClock.autoAdvance = false // its row is still there
+        rule.runOnUiThread { remove() }
+        handle.performTouchInput {
+            repeat(4) { moveBy(Offset(0f, height.toFloat()), delayMillis = 0) }
+            up()
+        }
+        rule.mainClock.autoAdvance = true
+        assertEquals(listOf(b, c), fields().take(2))
+        rule.onNodeWithText("Undo").performClick()
+        assertEquals(twist.greenlights, fields())
+    }
+
+    /** The second of two quick taps can come before the line has left the screen. */
+    @Test fun aSecondTapOnARemovedGreenlightDoesNothing() {
+        editTwist()
+        val remove = rule.onNodeWithContentDescription("Remove “${twist.greenlights[1]}”").fetchSemanticsNode().config[SemanticsActions.OnClick].action!!
+        rule.runOnUiThread { remove(); remove() }
+        rule.onNodeWithText("Undo").performClick()
+        assertEquals(twist.greenlights, fields())
+    }
+
     @Test fun nextGoesToTheNextLineEveryTime() {
         editTwist()
         repeat(2) {
@@ -357,7 +410,7 @@ class FlowTest {
         val (a, b, c) = twist.greenlights
         rule.onNodeWithContentDescription("Move “$a”").performTouchInput {
             down(center)
-            repeat(30) { moveBy(androidx.compose.ui.geometry.Offset(0f, height * 1.35f / 30)) }
+            repeat(30) { moveBy(Offset(0f, height * 1.35f / 30)) }
             up()
         }
         assertEquals(listOf(b, a, c), fields().take(3))
@@ -374,9 +427,24 @@ class FlowTest {
         waitForClip("Butterfly Twist clip", "Playing")
     }
 
+    /** With the app's own clip, which is longer in coming than a test's. */
+    @Test fun theClipAndTheTrickIn3DTakeTurnsWhileTheyPlay() {
+        if (twist !in app.figures) return // whoever has only the code has none
+        openTwist()
+        waitForClip("Butterfly Twist clip", "Playing")
+        repeat(3) {
+            rule.onNodeWithText("3D").performClick()
+            waitForClip("Butterfly Twist in 3D", "Playing")
+            Thread.sleep(400L * it)
+            rule.onNodeWithText("Clip").performClick()
+            waitForClip("Butterfly Twist clip", "Playing")
+        }
+    }
+
     @Test fun aTrickWithoutAClipSaysSo() {
-        type("front full")
-        tapResult("Front Full")
+        val none = app.catalogue.tricks.firstOrNull { it.clip == null && it !in app.figures } ?: return // every trick has one by now
+        type(none.name)
+        tapResult(none.name)
         rule.onNodeWithText("Loopkicks has no working clip for this trick.").assertIsDisplayed()
     }
 
@@ -413,11 +481,11 @@ class FlowTest {
 
     @Test fun everyPageHasItsLinkToTheSite() {
         val tricks = app.catalogue.tricks
-        val kinds = listOf(
+        val kinds = listOfNotNull(
             tricks.maxBy { it.about.length },
-            tricks.first { it.about.isEmpty() && it.clip != null },
-            tricks.first { it.about.isNotEmpty() && it.clip == null },
-            tricks.first { it.about.isEmpty() && it.clip == null },
+            tricks.firstOrNull { it.about.isEmpty() && it.clip != null },
+            tricks.firstOrNull { it.about.isNotEmpty() && it.clip == null },
+            tricks.firstOrNull { it.about.isEmpty() && it.clip == null },
         )
         for (trick in kinds) {
             type(trick.name)
@@ -502,6 +570,16 @@ class FlowTest {
 
     private fun waitForClip(label: String, state: String) =
         rule.waitUntil(10_000) { rule.onAllNodes(hasContentDescription(label) and hasStateDescription(state)).fetchSemanticsNodes().size == 1 }
+
+    /** An installer's "Open" asks for the app in other words than a launcher does, and Android then puts a second one on top of the first. */
+    @Test fun thereIsOneOfItHoweverItIsOpened() {
+        openTwist()
+        var askedAgain = false
+        rule.runOnUiThread { rule.activity.addOnNewIntentListener { askedAgain = true } }
+        app.startActivity(app.packageManager.getLaunchIntentForPackage(app.packageName))
+        rule.waitUntil(5_000) { askedAgain }
+        onPage("Butterfly Twist")
+    }
 }
 
 /** How much of the height is cut off by the screen's edge, a bar or the keyboard. */

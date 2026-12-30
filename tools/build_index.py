@@ -3,8 +3,10 @@
     python3 tools/build_index.py
 """
 import json
+import struct
 import sys
 import tomllib
+import zlib
 
 from loopkicks import CATEGORIES, ordered
 from names import ROOT, nicknames, words
@@ -114,16 +116,51 @@ def build(graph=None):
             'tricks': [tricks[t['id']] for t in in_order], 'nicknames': nicknames(), 'glossary': sections, 'regions': graph['groups']}, problems
 
 
-def main():
+def check_files(index, assets):
+    """What is wrong with the files beside the index: the clips, the movements in 3D, and their moments in the clips."""
+    terms = [term for s in index['glossary'] for term in s['terms']]
+    used, there = {f"{x['clip']['id']}.mp4" for x in index['tricks'] + terms if x['clip']}, {f.name for f in (assets / 'clips').glob('[!.]*')}
+    problems = [f'clips/{name}: missing: run tools/clips.py' for name in sorted(used - there)] if there else ['no clips: run tools/clips.py']
+    problems += [f'clips/{name}: nothing uses it, so it can be deleted' for name in sorted(there - used)]
+    moves = sorted((assets / 'figures').glob('*.bin'))
+    bones = moves and struct.unpack('<4s2I', (assets / 'body.bin').read_bytes()[:12])[2]
+    for move in moves:
+        data = move.read_bytes()
+        kind, checksum, frames, has = struct.unpack('<4sI4xHB', data[:15].ljust(15, b'\0'))  # as packed() in moves.py writes it
+        if move.stem not in {t['id'] for t in index['tricks']}:
+            problems.append(f'figures/{move.name}: no such trick')
+        if kind != b'MOV2' or not frames or checksum != zlib.crc32(data[8:]):
+            problems.append(f'figures/{move.name}: not a whole movement')
+        elif has != bones:
+            problems.append(f'figures/{move.name}: made for a body with {has} bones, and the app has one with {bones}')
+    clips = {t['id']: assets / f"clips/{t['clip']['id']}.mp4" for t in index['tricks'] if t['clip']}
+    for move in moves:  # with each its moments in the clip, from both as they are now
+        table, clip = move.with_suffix('.json'), clips.get(move.stem)
+        if clip and clip.exists() and not table.exists():
+            problems.append(f'figures/{table.name}: missing: run tools/moments.py')
+        elif clip and clip.exists() and json.loads(table.read_text())['of']['crc'][1:] != [zlib.crc32(file.read_bytes()) for file in (clip, move)]:
+            problems.append(f'figures/{table.name}: its clip or its movement has changed: run tools/moments.py')
+    problems += [f'figures/{table.name}: nothing uses it, so it can be deleted' for table in sorted((assets / 'figures').glob('[!.]*.json'))
+                 if table.stem not in clips or not table.with_suffix('.bin').exists()]
+    return problems
+
+
+def main(out=ROOT / 'app/src/main/assets/index.json'):
     index, problems = build()
-    out = ROOT / 'app/src/main/assets/index.json'
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(index, ensure_ascii=False, separators=(',', ':')))
+    problems += check_files(index, out.parent)
     tricks = index['tricks']
+    before = json.loads(out.read_text())['tricks'] if out.exists() else []
+    out.parent.mkdir(parents=True, exist_ok=True)
+    new = out.with_name('.index.json.part')
+    new.write_text(json.dumps(index, ensure_ascii=False, separators=(',', ':')))
+    new.replace(out)
     print(f"{len(tricks)} tricks, {sum(len(t['greenlights']) for t in tricks)} greenlights, {sum(bool(t['clip']) for t in tricks)} with a clip, "
           f"{sum(bool(t['tutorials']) for t in tricks)} with a tutorial, {sum(len(s['terms']) for s in index['glossary'])} glossary terms")
     loose = sorted({n['name'] for t in tricks for n in t['needs'] if not n['id']})
     print('prerequisites without a page:', ', '.join(loose))
+    gone = sorted({t['id'] for t in before} - {t['id'] for t in tricks})
+    if gone:  # collections and edited greenlights on a phone still name them
+        print('gone since the last index:', ', '.join(gone))
     print(f'{len(problems)} problems', *problems[:40], sep='\n  ')
     return 1 if problems else 0
 

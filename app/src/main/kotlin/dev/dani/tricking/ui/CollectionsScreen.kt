@@ -59,7 +59,7 @@ fun CollectionsScreen(
     LazyColumn(Modifier.fillMaxSize(), list, PaddingValues(top = 8.dp, bottom = 24.dp)) {
         if (rows.isEmpty()) item { Quiet("No collections yet.", Modifier.padding(horizontal = EDGE, vertical = 12.dp)) }
         items(rows, { it?.id ?: "deleted" }) { collection ->
-            if (collection != null) CollectionRow(collection, counted(collection.known(catalogue).size)) { open(collection) }
+            if (collection != null) CollectionRow(collection, counted(collection.known(catalogue).size, "trick")) { open(collection) }
             else if (deleted != null) Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
                 Text(
                     "Deleted ${deleted.collection.name}", Modifier.weight(1f).padding(start = EDGE), color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -95,7 +95,7 @@ fun CollectionScreen(
     var changing by rememberSaveable { mutableStateOf(false) }
     val tricks = remember(collection.tricks) { collection.known(catalogue) }
     val ahead = remember(collection.tricks) { catalogue.ahead(collection.tricks) }
-    Page(collection.name, counted(tricks.size), back, action = {
+    Page(collection.name, counted(tricks.size, "trick"), back, action = {
         if (tricks.isNotEmpty()) IconTap(R.drawable.ic_graph, "See in graph", tap = inGraph)
         IconTap(R.drawable.ic_edit, "Edit", Modifier.padding(end = 6.dp)) { changing = true }
     }) {
@@ -161,5 +161,3 @@ fun AddScreen(collection: TrickCollection, catalogue: Catalogue, search: Search<
 
 /** Its tricks that this version of the app has. */
 private fun TrickCollection.known(catalogue: Catalogue) = tricks.mapNotNull { catalogue.byId[it] }
-
-private fun counted(tricks: Int) = when (tricks) { 0 -> "No tricks"; 1 -> "1 trick"; else -> "$tricks tricks" }

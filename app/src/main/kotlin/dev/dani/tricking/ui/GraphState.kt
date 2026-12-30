@@ -12,6 +12,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -121,7 +122,7 @@ class GraphState(
     var data by mutableStateOf(if (wide) upright.turned else upright)
         private set
 
-    /** Null while the whole graph is in sight: it stays so when the card comes or goes. */
+    /** Null while the whole graph is in sight: it stays so when the search field or the card change. */
     private var moved by mutableStateOf(kept)
     private var width by mutableFloatStateOf(0f)
     private var height by mutableFloatStateOf(0f)
@@ -182,8 +183,10 @@ class GraphState(
     val picked: Trick? get() = catalogue.byId[chosen]
     val way: List<String>? get() = chosen?.let { from -> to?.let { catalogue.links.way(from, it) } }
 
-    fun lit(): Lit? {
-        val from = data.index[chosen ?: return null] ?: return null
+    val lit by derivedStateOf { light() }
+
+    private fun light(): Lit? {
+        val from = data.index[chosen] ?: return null
         if (measuring && to == null) return Lit(listOf(from), emptyList(), emptyList(), IntArray(data.tricks.size), anywhere = true)
         val way = if (measuring) way?.map(data.index::getValue) ?: listOf(from, data.index.getValue(to!!)) else listOf(from)
         val away = catalogue.links.steps(way.map { data.tricks[it].id })
@@ -198,14 +201,21 @@ class GraphState(
             if (id == null && to != null) return undo()
             if (id == null || id == chosen) return // a tap that missed
             to = id
-        } else chosen = id
+        } else if (id != chosen) {
+            stay()
+            chosen = id
+        }
         if (id != null) picks++
     }
 
     fun measure() {
+        stay()
         measuring = true
         picks++
     }
+
+    /** The graph moves only once it is told to, and not already because the card takes more room, or leaves it. */
+    private fun stay() { moved = camera }
 
     /** One thing less: the way, then the trick. */
     fun undo() {
@@ -214,7 +224,7 @@ class GraphState(
             to = null
             picks++
         } else {
-            moved = camera // stays where it is, also when the card leaves more room
+            stay()
             chosen = null
         }
     }
@@ -279,7 +289,7 @@ class GraphState(
     private fun Camera.held(before: Camera) = within(
         min(data.left, before.x), min(data.top, before.y), max(data.right + coveredRight / 2 / scale, before.x), max(data.bottom, before.y),
     )
-    private fun Camera.zoomed(by: Float, x: Float, y: Float) = zoom(by, x, y, all(this).scale * .85f, closest)
+    private fun Camera.zoomed(by: Float, x: Float, y: Float) = zoom(by, x, y, min(scale, all(this).scale * .85f), closest) // further out than that only if it was
 
     fun drag(dx: Float, dy: Float, by: Float, x: Float, y: Float) {
         moved = camera?.let { it.move(dx, dy).zoomed(by, x, y).held(it) }
@@ -306,7 +316,7 @@ class GraphState(
 
     suspend fun zoomTo(by: Float, x: Float, y: Float) = moves.mutate {
         var last = 1f
-        animate(0f, 1f, animationSpec = tween(220)) { t, _ ->
+        animate(0f, 1f, animationSpec = tween(160)) { t, _ ->
             val now = by.pow(t)
             moved = camera?.let { it.zoomed(now / last, x, y).held(it) }
             last = now
@@ -324,16 +334,16 @@ class GraphState(
     }
 
     suspend fun showAll() = moves.mutate {
-        glide(420, ::all)
+        glide(300, ::all)
         moved = null
     }
 
     /** Moves to these tricks, all of them in sight. */
-    suspend fun show(tricks: Collection<Int>, wait: Long = 300) = moves.mutate {
+    suspend fun show(tricks: Collection<Int>, wait: Long = 150) = moves.mutate {
         if (tricks.isEmpty()) return@mutate
         snapshotFlow { camera }.first { it != null }
         delay(wait) // the whole graph first
-        glide(700) { on -> fitted(on, tricks.minOf { data.x[it] }, tricks.minOf { data.y[it] }, tricks.maxOf { data.x[it] }, tricks.maxOf { data.y[it] }, edge * 2) }
+        glide(450) { on -> fitted(on, tricks.minOf { data.x[it] }, tricks.minOf { data.y[it] }, tricks.maxOf { data.x[it] }, tricks.maxOf { data.y[it] }, edge * 2) }
     }
 
     /** Moves only if some of these tricks are out of sight. */
@@ -347,13 +357,13 @@ class GraphState(
         val first = opening
         opening = false
         snapshotFlow { camera }.first { it != null }
-        if (first) delay(500)
-        glide(if (first) 800 else 420) { on -> lit()?.let { around(on, it) } }
+        if (first) delay(250)
+        glide(if (first) 550 else 300) { on -> lit?.let { around(on, it) } }
     }
 
     /** Stays with what is picked while the keyboard and the card still move, if they take longer than the graph did. */
     suspend fun settle() = moves.mutate {
-        withTimeoutOrNull(600) { snapshotFlow { listOf(width, height, coveredTop, coveredBottom, coveredRight, rowsUp, rowsDown) }.drop(1).collect { camera?.let { on -> lit()?.let { moved = around(on, it) } } } }
+        withTimeoutOrNull(600) { snapshotFlow { listOf(width, height, coveredTop, coveredBottom, coveredRight, rowsUp, rowsDown) }.drop(1).collect { camera?.let { on -> lit?.let { moved = around(on, it) } } } }
     }
 
     /** The goal is worked out anew on the way, because the keyboard and the card may still be moving. Once it is null, the graph stays where it is. */

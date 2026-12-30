@@ -2,7 +2,6 @@ package dev.dani.tricking
 
 import dev.dani.tricking.ui.Camera
 import dev.dani.tricking.ui.Side
-import dev.dani.tricking.ui.nearest
 import dev.dani.tricking.ui.placeNames
 import dev.dani.tricking.ui.rows
 import dev.dani.tricking.ui.wrap
@@ -137,14 +136,6 @@ class GraphMathTest {
             }
         }
         assertEquals(0f, rows(FloatArray(0), FloatArray(0), 44f, 14f, true).reach, 0f)
-    }
-
-    @Test fun `a tap picks the dot under it, or the nearest within reach`() {
-        fun tap(at: Float) = nearest(floatArrayOf(200f, 220f, 260f), floatArrayOf(400f, 400f, 400f), floatArrayOf(4f, 12f, 4f), atX = at, atY = 400f, reach = 20f)
-        assertEquals(0, tap(196f))
-        assertEquals("the edge of the big dot is nearer than the middle of the small one", 1, tap(209f))
-        assertEquals(2, tap(275f))
-        assertEquals(-1, tap(290f))
     }
 
     @Test fun `two tricks in the same place don't stop the rest`() {

@@ -39,12 +39,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import dev.dani.tricking.Catalogue
 import dev.dani.tricking.Category
+import dev.dani.tricking.R
 import dev.dani.tricking.Search
 import dev.dani.tricking.Trick
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun TricksScreen(catalogue: Catalogue, search: Search<Trick>, list: LazyListState, open: (Trick) -> Unit) {
+fun TricksScreen(catalogue: Catalogue, search: Search<Trick>, list: LazyListState, settings: () -> Unit, open: (Trick) -> Unit) {
     var query by rememberSaveable { mutableStateOf("") }
     var category by rememberSaveable { mutableStateOf<String?>(null) }
     val found = remember(query, category) { search.find(query) { category == null || it.category == category } }
@@ -58,7 +59,8 @@ fun TricksScreen(catalogue: Catalogue, search: Search<Trick>, list: LazyListStat
     BackUndoes(query.isNotEmpty() || category != null) { show("", category.takeIf { query.isNotEmpty() }) }
 
     Column(Modifier.fillMaxSize()) {
-        SearchField(query, "Search tricks") { show(it, category) }
+        val solid = figures.any(catalogue) // so far, all settings are about these
+        SearchField(query, "Search tricks", end = { if (solid) IconTap(R.drawable.ic_settings, "Settings", tap = settings) }) { show(it, category) }
         // On its side, the keyboard leaves room for only one of them: the categories or the results.
         if (!WindowInsets.isImeVisible || LocalWindowInfo.current.containerDpSize.height > 480.dp) Categories(catalogue.categories, category) { show(query, it) }
         if (found.isEmpty()) {

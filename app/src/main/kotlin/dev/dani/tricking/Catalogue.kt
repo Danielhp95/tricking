@@ -62,12 +62,10 @@ data class Catalogue(
 ) {
     val byId: Map<String, Trick> by lazy { tricks.associateBy { it.id } }
 
-    private val after: Map<String, List<Trick>> by lazy {
-        tricks.flatMap { t -> t.needs.mapNotNull { it.id }.distinct().map { it to t } }.groupBy({ it.first }, { it.second })
-    }
+    val links by lazy { Links(tricks) }
 
     /** The tricks [trick] is a prerequisite of, in the site's order. */
-    fun followUps(trick: Trick): List<Trick> = after[trick.id].orEmpty()
+    fun followUps(trick: Trick): List<Trick> = links.next(trick.id).map(byId::getValue)
 
     /**
      * The tricks one step further than [ids], which need at least one of them and are not among them: first those that
@@ -78,8 +76,6 @@ data class Catalogue(
         for (trick in tricks) if (trick.id in ids) for (next in followUps(trick)) if (next.id !in ids) from.getOrPut(next) { mutableListOf() } += trick
         return tricks.mapNotNull { t -> from[t]?.let { t to it } }.sortedByDescending { it.second.size }
     }
-
-    val links by lazy { Links(tricks) }
 
     /** A nickname that stands for a whole name ("backflip" for Back Tuck) is a name of the trick too, so it may be misspelt or half typed. */
     fun trickSearch(): Search<Trick> {

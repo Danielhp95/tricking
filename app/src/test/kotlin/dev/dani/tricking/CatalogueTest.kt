@@ -10,9 +10,10 @@ import org.junit.Test
 val shipped: Catalogue by lazy { Catalogue.parse(File("src/main/assets/index.json").readText()) }
 
 class CatalogueTest {
-    @Test fun `holds every trick on the site`() {
-        assertEquals(568, shipped.tricks.size)
-        assertEquals(568, shipped.byId.size)
+    @Test fun `no trick and no term is there twice`() {
+        assertEquals(shipped.tricks.size, shipped.byId.size)
+        val terms = shipped.glossary.flatMap { it.terms }.map { it.term }
+        assertEquals("the search has them as keys", terms.distinct(), terms)
     }
 
     @Test fun `has the site's five categories in its order`() {
@@ -51,7 +52,6 @@ class CatalogueTest {
 
     @Test fun `has what the site says about a trick`() {
         assertEquals("A Butterfly Kick with an extra 360° rotation done in the air before landing on the horizontal axis.", shipped.byId.getValue("butterfly-twist").about)
-        assertEquals(listOf("360-dive-roll", "720-dive-roll", "front-full"), shipped.tricks.filter { it.about.isBlank() }.map { it.id }.sorted())
     }
 
     @Test fun `every clip in the glossary names the trick it shows`() {

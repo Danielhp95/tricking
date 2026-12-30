@@ -6,11 +6,11 @@ import java.io.IOException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.KSerializer
-import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 
-/** Something that stays on this phone in a [file] of its own. A file that can't be read is put aside, and [empty] takes its place. */
+/** Something that stays on this phone in a [file] of its own. If that can't be read, it is [empty] for now, and the file is put aside before another takes its place. */
 class Kept<T>(private val file: File, private val kind: KSerializer<T>, private val empty: T) {
+    private var unread = false
     private var written = read()
     private val state = MutableStateFlow(written)
     val now: StateFlow<T> = state
@@ -25,7 +25,8 @@ class Kept<T>(private val file: File, private val kind: KSerializer<T>, private 
                 it.write(json.encodeToString(kind, value).toByteArray())
                 it.fd.sync() // before it takes the old file's place: a power cut could leave zeros there otherwise
             }
-            fresh.renameTo(file).also { if (it) written = value }
+            if (unread) unread = !file.renameTo(File(file.path + ".damaged-" + System.currentTimeMillis()))
+            (!unread && fresh.renameTo(file)).also { if (it) written = value }
         } catch (e: IOException) {
             false
         }
@@ -35,8 +36,8 @@ class Kept<T>(private val file: File, private val kind: KSerializer<T>, private 
         if (!file.exists()) return empty
         return try {
             json.decodeFromString(kind, file.readText())
-        } catch (e: SerializationException) {
-            file.renameTo(File(file.path + ".damaged-" + System.currentTimeMillis()))
+        } catch (e: Exception) { // it can't be opened, or it says something else than was written
+            unread = true
             empty
         }
     }

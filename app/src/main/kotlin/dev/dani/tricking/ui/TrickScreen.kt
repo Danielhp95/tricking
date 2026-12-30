@@ -45,7 +45,7 @@ fun TrickScreen(trick: Trick, catalogue: Catalogue, greenlights: List<String>, o
 ) {
     val context = LocalContext.current
     val text = Modifier.padding(horizontal = EDGE)
-    if (trick.clip != null) ClipWithRow(trick.clip, "${trick.name} clip")
+    if (trick.clip != null || trick in figures) ClipWithRow(trick)
     else Quiet("Loopkicks has no working clip for this trick.", text.padding(vertical = 8.dp))
     if (trick.about.isNotEmpty()) Quiet(trick.about, text)
     if (trick.aka.isNotEmpty()) Quiet("Also: " + trick.aka.joinToString(", "), text.padding(top = 3.dp))

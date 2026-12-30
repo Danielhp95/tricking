@@ -5,7 +5,6 @@ import android.graphics.Paint
 import android.graphics.RadialGradient
 import android.graphics.Shader
 import android.graphics.Typeface
-import android.os.Build
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
@@ -17,6 +16,8 @@ import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.calculateCentroid
 import androidx.compose.foundation.gestures.calculatePan
 import androidx.compose.foundation.gestures.calculateZoom
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -31,12 +32,14 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.PointerInputScope
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.util.VelocityTracker
+import androidx.compose.ui.input.pointer.util.addPointerInputChange
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.CustomAccessibilityAction
@@ -66,18 +69,18 @@ fun TrickGraph(state: GraphState, modifier: Modifier = Modifier, marks: Marks? =
     val colors = MaterialTheme.colorScheme
     val data = state.data
     val art = remember(density, colors, data) { data.art(density, colors) }
-    val lit = remember(state.chosen, state.to, state.measuring, data) { state.lit() }
+    val lit = state.lit
     val marked = remember(art, marks) { marks?.let(art::mark) }
     val shown = remember(art, lit, state.free) { lit?.let { art.show(it, state.free) } }
     SideEffect {
         state.rowsUp = shown?.up ?: 0f
         state.rowsDown = shown?.down ?: 0f
     }
-    val aside by animateFloatAsState(if (lit == null) 0f else 1f, tween(220))
-    val quiet by animateFloatAsState(if (marks == null || lit != null) 0f else 1f, tween(220))
+    val aside by animateFloatAsState(if (lit == null) 0f else 1f, tween(150))
+    val quiet by animateFloatAsState(if (marks == null || lit != null) 0f else 1f, tween(150))
     val coming = remember(lit) { Animatable(if (state.picks == 0) 1f else 0f) }
     val run = remember(lit) { Animatable(0f) } // where the dots are that run along the lit lines
-    LaunchedEffect(lit) { coming.animateTo(1f, tween(420, easing = FastOutSlowInEasing)) }
+    LaunchedEffect(lit) { coming.animateTo(1f, tween(300, easing = FastOutSlowInEasing)) }
     LaunchedEffect(lit) {
         if (lit != null) repeat(2) {
             run.snapTo(0f)
@@ -89,27 +92,30 @@ fun TrickGraph(state: GraphState, modifier: Modifier = Modifier, marks: Marks? =
     val tapped by rememberUpdatedState { at: Offset ->
         val camera = state.camera
         val near = camera?.let { coming.value * state.gathering(it) } ?: 0f
-        val picked = state.picked.takeUnless { state.measuring }
-        val hit = data.tricks.getOrNull(camera?.let { art.find(it, shown, near, at.x, at.y) } ?: -1)
-        // Once the linked tricks stand in rows, those beside the name keep their own taps.
-        val free = near <= .9f || hit == null || hit == picked
-        if (camera != null && picked != null && shown != null && free && art.onName(camera, shown, near, at.x, at.y)) open(picked).let { false }
+        val hit = data.tricks.getOrNull(camera?.let { art.find(it, shown, near, at.x, at.y, marked) } ?: -1)
+        if (camera != null && shown != null && hit != null && hit == state.picked && !state.measuring && art.onName(camera, shown, near, at.x, at.y)) open(hit).let { false }
         else hit?.id.let { tap(it); it != null }
     }
     val scope = rememberCoroutineScope()
-    Canvas(
-        modifier.clipToBounds().onSizeChanged {
-            with(density) { state.size(it.width.toFloat(), it.height.toFloat(), closest = CLOSEST.dp.toPx(), edge = 30.dp.toPx()) }
+    Box(modifier.clipToBounds()) {
+        Canvas(
+            Modifier.fillMaxSize().onSizeChanged {
+                with(density) { state.size(it.width.toFloat(), it.height.toFloat(), closest = CLOSEST.dp.toPx(), edge = 30.dp.toPx()) }
+            }
+                .pointerInput(state) { gestures(state, scope) { tapped(it) } }
+                .semantics {
+                    contentDescription = "Graph of ${data.tricks.size} tricks"
+                    stateDescription = state.picked?.name ?: "Nothing picked"
+                    state.picked?.let { customActions = listOf(CustomAccessibilityAction("Open ${it.name}") { open(it); true }) }
+                },
+        ) {
+            val camera = state.camera ?: return@Canvas
+            drawIntoCanvas { art.draw(it.nativeCanvas, camera, shown, aside, coming.value * state.gathering(camera), marked, quiet) }
         }
-            .pointerInput(state) { gestures(state, scope) { tapped(it) } }
-            .semantics {
-                contentDescription = "Graph of ${data.tricks.size} tricks"
-                stateDescription = state.picked?.name ?: "Nothing picked"
-                state.picked?.let { customActions = listOf(CustomAccessibilityAction("Open ${it.name}") { open(it); true }) }
-            },
-    ) {
-        val camera = state.camera ?: return@Canvas
-        drawIntoCanvas { art.draw(it.nativeCanvas, camera, shown, aside, coming.value * state.gathering(camera), run.value, marked, quiet) }
+        if (shown != null) Canvas(Modifier.matchParentSize().graphicsLayer()) { // in a layer of its own: only these dots are drawn anew while they run
+            val camera = state.camera ?: return@Canvas
+            if (run.value in .001f..0.999f) drawIntoCanvas { art.run(it.nativeCanvas, camera, shown, aside, coming.value * state.gathering(camera), run.value) }
+        }
     }
 }
 
@@ -123,12 +129,13 @@ private suspend fun PointerInputScope.gestures(state: GraphState, scope: Corouti
         val stops = state.running
         scope.launch { state.stop() }
         val again = down.uptimeMillis - tappedOn < viewConfiguration.doubleTapTimeoutMillis && (down.position - tappedAt).getDistance() < 48.dp.toPx()
-        val speed = VelocityTracker().apply { addPosition(down.uptimeMillis, down.position) }
+        val speed = VelocityTracker().apply { addPointerInputChange(down) }
         var way = Offset.Zero
         var moved = false
         var fingers = 1
         while (true) {
             val event = awaitPointerEvent()
+            speed.addPointerInputChange(event.changes.first()) // the last one too: a finger that rested before it left has no speed
             val pressed = event.changes.filter { it.pressed }
             if (pressed.isEmpty()) break
             fingers = max(fingers, pressed.size)
@@ -141,7 +148,6 @@ private suspend fun PointerInputScope.gestures(state: GraphState, scope: Corouti
                 else if (middle != Offset.Unspecified) state.drag(pan.x, pan.y, event.calculateZoom(), middle.x, middle.y)
                 event.changes.forEach { it.consume() }
             }
-            pressed.singleOrNull()?.let { speed.addPosition(it.uptimeMillis, it.position) } ?: speed.resetTracking()
         }
         val up = currentEvent.changes.first()
         var one = false
@@ -209,12 +215,11 @@ internal class GraphArt(private val data: GraphData, val density: Density, val c
     private fun text(size: Float, weight: Int) = pen {
         textSize = size * sp
         textAlign = Paint.Align.CENTER
-        typeface = when {
-            weight == 400 -> Typeface.DEFAULT
-            Build.VERSION.SDK_INT >= 28 -> Typeface.create(Typeface.DEFAULT, weight, false)
-            else -> Typeface.create("sans-serif-medium", Typeface.NORMAL)
-        }
+        typeface = if (weight == 400) Typeface.DEFAULT else Typeface.create(Typeface.DEFAULT, weight, false)
     }
+
+    private val plain = List(n) { lerp(colors.onSurfaceVariant, colors.onBackground, (data.next[it].size / 8f).coerceAtMost(1f)) }
+    private val inks = List(n) { lerp(colors.onSurfaceVariant, colors.onBackground, data.next[it].size / 6f) }
 
     private fun weight(i: Int) = data.next[i].size.let { if (it >= 11) 3 else if (it >= 7) 2 else if (it >= 3) 1 else 0 }
     private val base = FloatArray(n) { (1.7f + .95f * sqrt(data.next[it].size.toFloat())) * dp }
@@ -345,15 +350,16 @@ internal class GraphArt(private val data: GraphData, val density: Density, val c
     /** How much of the background a dot or a line takes on, this many links from what is picked. */
     private fun dim(steps: Int) = when (steps) { 0 -> 0f; 1 -> .45f; 2 -> .55f; 3 -> .66f; 4 -> .75f; else -> .82f }
 
-    private fun mix(a: Color, b: Color, t: Float) = lerp(a, b, t.coerceIn(0f, 1f)).toArgb()
+    private fun mix(a: Color, b: Color, t: Float) = (if (t <= 0f) a else lerp(a, b, t.coerceAtMost(1f))).toArgb()
 
     // Where the picked trick's rows are, from the edge of the screen.
     fun x(camera: Camera, shown: Shown, k: Int, near: Float) = camera.screenX(data.x[shown.tricks[k]]).let { it + (camera.screenX(data.x[shown.lit.way[0]]) + shown.x[k] - it) * near }
     fun y(camera: Camera, shown: Shown, k: Int, near: Float) = camera.screenY(data.y[shown.tricks[k]]).let { it + (camera.screenY(data.y[shown.lit.way[0]]) + shown.y[k] - it) * near }
 
-    /** The trick under a finger, or -1. */
-    fun find(camera: Camera, shown: Shown?, near: Float, atX: Float, atY: Float): Int {
+    /** The trick under a finger, or -1: the one whose dot or name is nearest. A dot, which is small, may be missed by more than a name. */
+    fun find(camera: Camera, shown: Shown?, near: Float, atX: Float, atY: Float, marked: Marked? = null): Int {
         val by = grow(camera)
+        fun away(name: FloatArray) = maxOf(name[0] - atX, atX - name[2], name[1] - atY, atY - name[3]) // less than 0 inside
         if (shown != null && shown.tricks.isNotEmpty() && near > .9f) {
             for (k in shown.tricks.indices) {
                 val x = x(camera, shown, k, near)
@@ -364,17 +370,76 @@ internal class GraphArt(private val data: GraphData, val density: Density, val c
             val dy = atY - camera.screenY(data.y[shown.lit.way[0]])
             if (dy in -shown.up..shown.down && abs(dx) < camera.width * .4f) return shown.lit.way[0]
         }
-        val way = shown?.lit?.way?.takeIf { it.size > 1 } // on a way, its own tricks are easiest to hit
         val across = FloatArray(n) { camera.screenX(data.x[it]) }
         val down = FloatArray(n) { camera.screenY(data.y[it]) }
         shown?.tricks?.forEachIndexed { k, i -> // where they are drawn, also on their way
             across[i] = x(camera, shown, k, near)
             down[i] = y(camera, shown, k, near)
         }
-        return nearest(across, down, FloatArray(n) { base[it] * by + if (way != null && it in way) 8 * dp else 0f }, atX, atY, 24 * dp)
+        val picked = shown?.lit?.way?.singleOrNull()
+        fun out(i: Int) = hypot(across[i] - atX, down[i] - atY) - when {
+            i == picked -> pickedSize(i, by)
+            shown != null && i in shown.tricks -> linkedSize(i, by)
+            shown != null && i in shown.lit.way -> onWay(i, by) + 8 * dp // on a way, its own tricks are easiest to hit
+            shown == null && marked != null && i in marked.tricks -> markSize(i, by)
+            else -> base[i] * by
+        }
+        // No name hides a lit dot, and the picked trick's name lies over all others.
+        val dot = data.tricks.indices.minByOrNull(::out) ?: return -1
+        if (shown != null && (dot in shown.tricks || dot in shown.lit.way) && out(dot) <= 2 * dp) return dot
+        if (picked != null && away(pickedName(camera, shown, near)) <= 0) return picked
+        val taken = taken(camera, shown, near, marked)
+        var best = -1
+        var least = 24 * dp
+        for (i in 0 until n) {
+            val name = when {
+                shown != null && i in shown.lit.way -> if (i == picked) null else nameOnWay(camera, shown, shown.lit.way.indexOf(i))
+                shown == null && marked != null && i in marked.tricks -> nameOnMark(camera, marked, marked.tricks.indexOf(i))
+                else -> nameOf(i, camera, shown, near, marked, taken)
+            }
+            val away = min(out(i), name?.let(::away)?.takeIf { it <= 8 * dp } ?: least)
+            if (away < least) {
+                best = i
+                least = away
+            }
+        }
+        return if (least > 8 * dp && picked != null && onName(camera, shown, near, atX, atY)) picked else best
     }
 
-    /** Whether a finger is on the name or the dot of the one picked trick. */
+    /** Left, top, right and bottom of the name beside a trick's dot, or null where it has no room, or stands elsewhere. */
+    fun nameOf(i: Int, camera: Camera, shown: Shown?, near: Float, marked: Marked?, taken: List<FloatArray> = taken(camera, shown, near, marked)): FloatArray? {
+        val elsewhere = if (shown != null) i in shown.lit.way || near > .1f && i in shown.tricks else marked != null && i in marked.tricks
+        return if (elsewhere) null else beside(i, camera, room, name(i), base[i] * grow(camera) + 2.5f * dp, widths[i] / 2)?.takeUnless { taken.cover(it) }
+    }
+
+    /** The places that names which stand out take from all others. */
+    private fun taken(camera: Camera, shown: Shown?, near: Float, marked: Marked?): List<FloatArray> = when {
+        shown == null -> marked?.run { tricks.indices.mapNotNull { nameOnMark(camera, this, it) } }.orEmpty()
+        shown.lit.way.size > 1 -> shown.lit.way.indices.mapNotNull { nameOnWay(camera, shown, it) }
+        near <= .5f || shown.tricks.isEmpty() -> listOf(pickedName(camera, shown, near))
+        else -> camera.screenY(data.y[shown.lit.way[0]]).let { listOf(pickedName(camera, shown, near), box(camera.screenX(data.x[shown.lit.way[0]]), it - shown.up, it + shown.down, camera.width / 2)) }
+    }
+
+    private fun List<FloatArray>.cover(at: FloatArray) = any { at[2] > it[0] && at[0] < it[2] && at[3] > it[1] && at[1] < it[3] }
+    private fun box(x: Float, top: Float, bottom: Float, half: Float) = floatArrayOf(x - half, top, x + half, bottom)
+
+    /** The same for a highlighted trick. */
+    fun nameOnMark(camera: Camera, marked: Marked, k: Int) = marked.tricks[k].let { beside(it, camera, marked.names, k, markSize(it, grow(camera)) + 3 * dp, wide(it)) }
+
+    /** The same for one along the way. */
+    fun nameOnWay(camera: Camera, shown: Shown, k: Int) = shown.lit.way[k].let { i -> shown.names?.let { beside(i, camera, it, k, onWay(i, grow(camera)) + 3 * dp, wide(i)) } }
+
+    private fun beside(i: Int, camera: Camera, names: Names, k: Int, away: Float, half: Float): FloatArray? {
+        if (names.from[k] > camera.scale) return null
+        val x = camera.screenX(data.x[i]) + names.side[k].x * (away + half)
+        val y = camera.screenY(data.y[i]) + names.side[k].y * (away + row / 2)
+        return box(x, y - row / 2, y + row / 2, half)
+    }
+
+    /** Half the width of a name that stands out. */
+    private fun wide(i: Int) = pens[2].measureText(data.tricks[i].name) / 2 + 3 * dp
+
+    /** Whether a finger is on the name or the dot of the one picked trick, or as near as one may miss them by. */
     fun onName(camera: Camera, shown: Shown, near: Float, atX: Float, atY: Float) = shown.lit.way.size == 1 &&
         pickedName(camera, shown, near).let { (left, top, right, bottom) ->
             val more = max(0f, 44 * dp - (bottom - top)) / 2
@@ -392,9 +457,11 @@ internal class GraphArt(private val data: GraphData, val density: Density, val c
     }
 
     private fun pickedSize(i: Int, by: Float) = base[i].coerceAtLeast(4 * dp) * by.coerceAtMost(1.5f) + 2 * dp
+    private fun pickedNow(i: Int, by: Float, aside: Float) = pickedSize(i, by) - 2 * dp * (1 - aside)
+    private fun linkedSize(i: Int, by: Float) = (base[i] * by).coerceAtMost(7 * dp)
     private fun nameGap(shown: Shown, i: Int, by: Float) = pickedSize(i, by) + (if (shown.name.size > 1) 12 else 7) * dp
 
-    fun draw(canvas: NativeCanvas, camera: Camera, shown: Shown?, aside: Float, near: Float, run: Float, marked: Marked? = null, quiet: Float = 0f) {
+    fun draw(canvas: NativeCanvas, camera: Camera, shown: Shown?, aside: Float, near: Float, marked: Marked? = null, quiet: Float = 0f) {
         val by = grow(camera)
         val lit = shown?.lit
         canvas.save()
@@ -419,41 +486,32 @@ internal class GraphArt(private val data: GraphData, val density: Density, val c
             val y = camera.screenY(data.y[i])
             val r = base[i] * by
             if (x < -r || y < -r || x > camera.width + r || y > camera.height + r) continue
-            fill.color = mix(color?.let(colors::ofCollection) ?: plain(i), colors.background, max(quiet * .72f, aside * if (i in gathered) .6f + .2f * near else dim(lit?.steps?.get(i) ?: 0) * if (color == null) 1f else .5f))
+            fill.color = mix(color?.let(colors::ofCollection) ?: plain[i], colors.background, max(quiet * .72f, aside * if (i in gathered) .6f + .2f * near else dim(lit?.steps?.get(i) ?: 0) * if (color == null) 1f else .5f))
             canvas.drawCircle(x, y, r, fill)
         }
 
-        val taken = ArrayList<FloatArray>()
-        if (shown != null) {
-            if (shown.lit.way.size == 1) gathered(canvas, camera, shown, aside, near, by, run, taken) else way(canvas, camera, shown, aside, by, run, taken)
-        }
-        else if (marked != null) marked(canvas, camera, marked, quiet, by, taken)
+        if (shown == null) marked?.let { marked(canvas, camera, it, quiet, by) }
+        else if (shown.lit.way.size == 1) gathered(canvas, camera, shown, aside, near, by)
+        else way(canvas, camera, shown, aside, by)
+        val taken = taken(camera, shown, near, marked)
         for ((k, region) in data.regions.withIndex()) {
             val side = room.side[hubs + k]
             val left = (1 - if (lit == null || lit.anywhere) 0f else aside * .6f) * (1 - quiet * .5f) * soft(camera.scale, room.from[hubs + k])
             val x = camera.screenX(groupX[k]) + side.x * groupWidths[k] / 2
-            write(canvas, region.name.uppercase(), x, camera.screenY(region.y) + side.y * row / 2, regionPen, colors.tertiary, left, camera, taken, groupWidths[k] / 2)
+            val y = camera.screenY(region.y) + side.y * row / 2
+            if (!taken.cover(box(x, y - row / 2, y + row / 2, groupWidths[k] / 2))) write(canvas, region.name.uppercase(), x, y, regionPen, colors.tertiary, left, camera, groupWidths[k] / 2)
         }
-        for (i in 0 until n) {
-            val from = room.from[name(i)]
-            if (from > camera.scale || i in chosen || i in gathered && near > .1f || lit == null && marked != null && i in marked.tricks) continue
-            val away = base[i] * by + 2.5f * dp
-            val side = room.side[name(i)]
-            val left = soft(camera.scale, from) * (1 - aside * dim(lit?.steps?.get(i) ?: 0) * .9f) * (1 - quiet * .7f)
-            val x = camera.screenX(data.x[i]) + side.x * (away + widths[i] / 2)
-            val y = camera.screenY(data.y[i]) + side.y * (away + row / 2)
-            write(canvas, data.tricks[i].name, x, y, pens[weight(i)], lerp(colors.onSurfaceVariant, colors.onBackground, data.next[i].size / 6f), left, camera, taken, widths[i] / 2)
+        for (i in 0 until n) nameOf(i, camera, shown, near, marked, taken)?.let { at ->
+            val left = soft(camera.scale, room.from[name(i)]) * (1 - aside * dim(lit?.steps?.get(i) ?: 0) * .9f) * (1 - quiet * .7f)
+            write(canvas, i, at, pens[weight(i)], inks[i], left, camera)
         }
     }
 
-    private fun plain(i: Int) = lerp(colors.onSurfaceVariant, colors.onBackground, (data.next[i].size / 8f).coerceAtMost(1f))
-
     /** The picked trick with its rows, on a clearing. */
-    private fun gathered(canvas: NativeCanvas, camera: Camera, shown: Shown, aside: Float, near: Float, by: Float, run: Float, taken: MutableList<FloatArray>) {
+    private fun gathered(canvas: NativeCanvas, camera: Camera, shown: Shown, aside: Float, near: Float, by: Float) {
         val i = shown.lit.way[0]
         val cx = camera.screenX(data.x[i])
         val cy = camera.screenY(data.y[i])
-        val r = pickedSize(i, by) - 2 * dp * (1 - aside)
         if (near > 0 && shown.tricks.isNotEmpty()) {
             val half = (shown.up + shown.down) / 2
             clearing.alpha = (near * aside * 255).toInt()
@@ -462,38 +520,28 @@ internal class GraphArt(private val data: GraphData, val density: Density, val c
             canvas.scale(camera.width * .72f, half + 90 * dp)
             canvas.drawCircle(0f, 0f, 1f, clearing)
             canvas.restore()
-            if (near > .5f) taken += floatArrayOf(cx - camera.width / 2, cy - shown.up, cx + camera.width / 2, cy + shown.down)
         }
-        for (k in shown.tricks.indices) {
-            val x = x(camera, shown, k, near)
-            val y = y(camera, shown, k, near)
+        for ((k, lead) in leads(camera, shown, aside, near).withIndex()) {
             val needed = k < shown.lit.needs.size
             val color = if (needed) colors.needed else colors.primary
-            val dot = (base[shown.tricks[k]] * by).coerceAtMost(7 * dp)
-            val from = mix(colors.background, color, aside)
-            if (needed) taper(canvas, x, y, cx, cy, dot, r, from, run) else taper(canvas, cx, cy, x, y, r, dot, from, run, wide = (3.8f - .08f * shown.lit.next.size).coerceAtLeast(2.2f))
-            fill.color = mix(plain(shown.tricks[k]), color, aside)
-            canvas.drawCircle(x, y, dot, fill)
+            taper(canvas, lead, mix(colors.background, color, aside), if (needed) 3.4f else (3.8f - .08f * shown.lit.next.size).coerceAtLeast(2.2f))
+            fill.color = mix(plain[shown.tricks[k]], color, aside)
+            if (needed) canvas.drawCircle(lead.x1, lead.y1, lead.r1, fill) else canvas.drawCircle(lead.x2, lead.y2, lead.r2, fill)
         }
-        fill.color = mix(plain(i), colors.primary, aside)
-        canvas.drawCircle(cx, cy, r, fill)
+        fill.color = mix(plain[i], colors.primary, aside)
+        canvas.drawCircle(cx, cy, pickedNow(i, by, aside), fill)
         for (k in shown.tricks.indices) if (near > .9f) { // on the way they would run over each other
             val out = if (shown.x[k] < 0) -1 else 1
-            val dot = (base[shown.tricks[k]] * by).coerceAtMost(7 * dp)
-            words(canvas, shown.labels[k], x(camera, shown, k, near) + out * (dot + 6 * dp), y(camera, shown, k, near), 17 * sp, out, rowPen, colors.onBackground, (near - .9f) / .1f * aside, camera)
+            words(canvas, shown.labels[k], x(camera, shown, k, near) + out * (linkedSize(shown.tricks[k], by) + 6 * dp), y(camera, shown, k, near), 17 * sp, out, rowPen, colors.onBackground, (near - .9f) / .1f * aside, camera)
         }
         val name = pickedName(camera, shown, near)
         val out = if (name[0] < cx) -1 else 1
         words(canvas, shown.name, cx + out * nameGap(shown, i, by), cy, 19 * sp, out, pickedPen, colors.primary, aside, camera)
-        taken += name
     }
 
     /** The highlighted tricks: a disc in each colour of its collections, and a ring for those one step ahead. */
-    private fun marked(canvas: NativeCanvas, camera: Camera, marked: Marked, quiet: Float, by: Float, taken: MutableList<FloatArray>) {
-        for ((link, color) in marked.marks.links) taper(
-            canvas, camera.screenX(data.x[link.from]), camera.screenY(data.y[link.from]), camera.screenX(data.x[link.to]), camera.screenY(data.y[link.to]),
-            markSize(link.from, by), markSize(link.to, by), mix(colors.background, colors.ofCollection(color), quiet * .75f), 0f, wide = 2.2f,
-        )
+    private fun marked(canvas: NativeCanvas, camera: Camera, marked: Marked, quiet: Float, by: Float) {
+        for ((link, color) in marked.marks.links) taper(canvas, lead(camera, link) { markSize(it, by) }, mix(colors.background, colors.ofCollection(color), quiet * .75f), 2.2f)
         for (i in marked.tricks.reversed()) {
             val x = camera.screenX(data.x[i])
             val y = camera.screenY(data.y[i])
@@ -512,47 +560,28 @@ internal class GraphArt(private val data: GraphData, val density: Density, val c
                 canvas.drawArc(x + left, y + left, x + right, y + right, 360f * k / of.size - 90, 360f / of.size, inside != null, pen)
             }
         }
-        for ((k, i) in marked.tricks.withIndex()) if (marked.names.from[k] <= camera.scale) {
-            val half = pens[2].measureText(data.tricks[i].name) / 2 + 3 * dp
-            val away = markSize(i, by) + 3 * dp
-            val x = camera.screenX(data.x[i]) + marked.names.side[k].x * (away + half)
-            val y = camera.screenY(data.y[i]) + marked.names.side[k].y * (away + row / 2)
-            write(canvas, data.tricks[i].name, x, y, pens[2], if (i in marked.marks.inside) colors.onBackground else colors.onSurfaceVariant, quiet * soft(camera.scale, marked.names.from[k]), camera, emptyList(), half)
-            taken += floatArrayOf(x - half, y - row / 2, x + half, y + row / 2)
+        for ((k, i) in marked.tricks.withIndex()) {
+            val at = nameOnMark(camera, marked, k) ?: continue
+            val color = if (i in marked.marks.inside) colors.onBackground else colors.onSurfaceVariant
+            write(canvas, i, at, pens[2], color, quiet * soft(camera.scale, marked.names.from[k]), camera)
         }
     }
 
     /** The tricks on the way between two, where they are on the graph. */
-    private fun way(canvas: NativeCanvas, camera: Camera, shown: Shown, aside: Float, by: Float, run: Float, taken: MutableList<FloatArray>) {
+    private fun way(canvas: NativeCanvas, camera: Camera, shown: Shown, aside: Float, by: Float) {
         val way = shown.lit.way
-        val radius = { i: Int -> onWay(i, by) }
-        for (link in shown.lit.next) taper(
-            canvas, camera.screenX(data.x[link.from]), camera.screenY(data.y[link.from]), camera.screenX(data.x[link.to]), camera.screenY(data.y[link.to]),
-            radius(link.from), radius(link.to), mix(colors.background, colors.primary, aside), run,
-        )
+        for (lead in leads(camera, shown, aside)) taper(canvas, lead, mix(colors.background, colors.primary, aside), 3.4f)
         for ((k, i) in way.withIndex()) {
-            fill.color = mix(plain(i), if (k == 0 || k == way.size - 1) colors.primary else colors.onBackground, aside)
-            canvas.drawCircle(camera.screenX(data.x[i]), camera.screenY(data.y[i]), radius(i), fill)
+            fill.color = mix(plain[i], if (k == 0 || k == way.size - 1) colors.primary else colors.onBackground, aside)
+            canvas.drawCircle(camera.screenX(data.x[i]), camera.screenY(data.y[i]), onWay(i, by), fill)
         }
         for ((k, i) in way.withIndex()) {
             val at = nameOnWay(camera, shown, k) ?: continue
-            write(canvas, data.tricks[i].name, (at[0] + at[2]) / 2, (at[1] + at[3]) / 2, pens[2], if (k == 0 || k == way.size - 1) colors.primary else colors.onBackground, aside, camera, emptyList(), (at[2] - at[0]) / 2)
-            taken += at
+            write(canvas, i, at, pens[2], if (k == 0 || k == way.size - 1) colors.primary else colors.onBackground, aside, camera)
         }
     }
 
     private fun onWay(i: Int, by: Float) = base[i].coerceAtLeast(3 * dp) * by.coerceAtMost(1.6f) + 1 * dp
-
-    /** Left, top, right and bottom of a name along the way, or null where it has no room. */
-    fun nameOnWay(camera: Camera, shown: Shown, k: Int): FloatArray? {
-        val names = shown.names?.takeIf { it.from[k] <= camera.scale } ?: return null
-        val i = shown.lit.way[k]
-        val away = onWay(i, grow(camera)) + 3 * dp
-        val half = pens[2].measureText(data.tricks[i].name) / 2 + 3 * dp
-        val x = camera.screenX(data.x[i]) + names.side[k].x * (away + half)
-        val y = camera.screenY(data.y[i]) + names.side[k].y * (away + row / 2)
-        return floatArrayOf(x - half, y - row / 2, x + half, y + row / 2)
-    }
 
     /** A name comes in over a little zooming, not all at once. */
     private fun soft(scale: Float, from: Float) = if (from == 0f) 1f else ((scale / from - 1) / .04f).coerceIn(0f, 1f)
@@ -561,12 +590,14 @@ internal class GraphArt(private val data: GraphData, val density: Density, val c
     private fun words(canvas: NativeCanvas, lines: List<String>, x: Float, y: Float, step: Float, out: Int, pen: Paint, color: Color, alpha: Float, camera: Camera) =
         lines.forEachIndexed { k, text ->
             val half = pen.measureText(text) / 2
-            write(canvas, text, x + out * half, y + (k - (lines.size - 1) / 2f) * step, pen, color, alpha, camera, emptyList(), half)
+            write(canvas, text, x + out * half, y + (k - (lines.size - 1) / 2f) * step, pen, color, alpha, camera, half)
         }
 
-    private fun write(canvas: NativeCanvas, text: String, x: Float, y: Float, pen: Paint, color: Color, alpha: Float, camera: Camera, taken: List<FloatArray>, half: Float) {
+    private fun write(canvas: NativeCanvas, i: Int, at: FloatArray, pen: Paint, color: Color, alpha: Float, camera: Camera) =
+        write(canvas, data.tricks[i].name, (at[0] + at[2]) / 2, (at[1] + at[3]) / 2, pen, color, alpha, camera, (at[2] - at[0]) / 2)
+
+    private fun write(canvas: NativeCanvas, text: String, x: Float, y: Float, pen: Paint, color: Color, alpha: Float, camera: Camera, half: Float) {
         if (alpha <= .01f || x < -half || x > camera.width + half || y < -row || y > camera.height + row) return
-        if (taken.any { x + half > it[0] && x - half < it[2] && y + row / 2 > it[1] && y - row / 2 < it[3] }) return
         val foot = y - (pen.ascent() + pen.descent()) / 2
         halo.textSize = pen.textSize
         halo.typeface = pen.typeface
@@ -582,24 +613,48 @@ internal class GraphArt(private val data: GraphData, val density: Density, val c
 
     private fun thickness(k: Int, start: Float, end: Float) = (start + (end - start) * k / (PIECES - 1)) * dp
 
-    /** A line that stands out, from the edge of one dot to the edge of the next, with a dot running along it to say which way it leads. */
-    private fun taper(canvas: NativeCanvas, x1: Float, y1: Float, x2: Float, y2: Float, r1: Float, r2: Float, color: Int, run: Float, wide: Float = 3.4f) {
+    /** A line that stands out, between two dots. */
+    private class Lead(val x1: Float, val y1: Float, val r1: Float, val x2: Float, val y2: Float, val r2: Float) {
         val length = hypot(x2 - x1, y2 - y1)
-        if (length <= r1 + r2) return
-        val ux = (x2 - x1) / length
-        val uy = (y2 - y1) / length
+
+        /** From the edge of one dot, 0, to the edge of the next, 1: the share of the whole length. */
+        fun at(t: Float) = (r1 + (length - r1 - r2) * t) / length
+        fun x(t: Float) = x1 + (x2 - x1) * at(t)
+        fun y(t: Float) = y1 + (y2 - y1) * at(t)
+        val there get() = length > r1 + r2
+    }
+
+    private fun lead(camera: Camera, link: Link, size: (Int) -> Float) =
+        Lead(camera.screenX(data.x[link.from]), camera.screenY(data.y[link.from]), size(link.from), camera.screenX(data.x[link.to]), camera.screenY(data.y[link.to]), size(link.to))
+
+    /** The lines that lead to and from the picked trick, in the order of [Shown.tricks], or along the way. */
+    private fun leads(camera: Camera, shown: Shown, aside: Float, near: Float = 0f): List<Lead> {
+        val by = grow(camera)
+        if (shown.lit.way.size > 1) return shown.lit.next.map { link -> lead(camera, link) { onWay(it, by) } }
+        val i = shown.lit.way[0]
+        val (cx, cy) = camera.screenX(data.x[i]) to camera.screenY(data.y[i])
+        val r = pickedNow(i, by, aside)
+        return shown.tricks.mapIndexed { k, trick ->
+            val (x, y) = x(camera, shown, k, near) to y(camera, shown, k, near)
+            if (k < shown.lit.needs.size) Lead(x, y, linkedSize(trick, by), cx, cy, r) else Lead(cx, cy, r, x, y, linkedSize(trick, by))
+        }
+    }
+
+    private fun taper(canvas: NativeCanvas, lead: Lead, color: Int, wide: Float) {
+        if (!lead.there) return
         line.color = color
         val pieces = PIECES * 2
         for (k in 0 until pieces) {
+            val (a, b) = k / pieces.toFloat() to min(1f, (k + 1.05f) / pieces)
             line.strokeWidth = (wide - (wide - .7f) * k / (pieces - 1)) * dp
-            val a = r1 + (length - r1 - r2) * k / pieces
-            val b = r1 + (length - r1 - r2) * min(1f, (k + 1.05f) / pieces)
-            canvas.drawLine(x1 + ux * a, y1 + uy * a, x1 + ux * b, y1 + uy * b, line)
+            canvas.drawLine(lead.x(a), lead.y(a), lead.x(b), lead.y(b), line)
         }
-        if (run <= 0f || run >= 1f) return
-        val at = r1 + (length - r1 - r2) * run
+    }
+
+    /** A dot on each line that stands out, all of them [at] the same part of the way from its start, 0, to its end, 1: they say which way the lines lead. */
+    fun run(canvas: NativeCanvas, camera: Camera, shown: Shown, aside: Float, near: Float, at: Float) {
         fill.color = colors.onBackground.toArgb()
-        canvas.drawCircle(x1 + ux * at, y1 + uy * at, 1.8f * dp * min(1f, min(run, 1 - run) * 8), fill)
+        for (lead in leads(camera, shown, aside, near)) if (lead.there) canvas.drawCircle(lead.x(at), lead.y(at), 1.8f * dp * min(1f, min(at, 1 - at) * 8), fill)
     }
 
     private companion object {

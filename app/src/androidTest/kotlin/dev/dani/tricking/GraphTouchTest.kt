@@ -15,6 +15,7 @@ import dev.dani.tricking.ui.TrickGraph
 import dev.dani.tricking.ui.TrickingTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -26,7 +27,7 @@ class GraphTouchTest {
     private val state = GraphState(app.catalogue, app.graph)
     private val picks = mutableListOf<String?>()
     private val opened = mutableListOf<String>()
-    private val graph get() = rule.onNodeWithContentDescription("Graph of 568 tricks")
+    private val graph get() = rule.onNodeWithContentDescription("Graph of ${app.catalogue.tricks.size} tricks")
     private val fullTwist get() = app.graph.index.getValue("full-twist").let { Offset(state.camera!!.screenX(app.graph.x[it]), state.camera!!.screenY(app.graph.y[it])) }
 
     @Before fun show() = rule.setContent { TrickingTheme { TrickGraph(state, Modifier.fillMaxSize(), open = { opened += it.id }) { picks += it } } }
@@ -62,6 +63,28 @@ class GraphTouchTest {
         rule.runOnIdle { state.camera!!.let { state.drag(0f, 0f, 2.2f * state.whole(it) / it.scale, it.screenX(app.graph.x[i]), it.screenY(app.graph.y[i])) } }
         graph.performTouchInput { click(state.camera!!.run { Offset(screenX(app.graph.x[i]) + 45 * density, screenY(app.graph.y[i]) + 20 * density) }) } // its middle is 29 dp under the name's
         rule.runOnIdle { assertEquals(listOf("tornado") to emptyList<String>(), picks to opened) }
+    }
+
+    @Test fun aTapOnALinkedTrickPicksItThoughThePickedNameIsNear() {
+        val i = app.graph.index.getValue("full-twist")
+        rule.runOnIdle { state.pick("full-twist") }
+        val camera = state.camera!!
+        val dp = rule.density.density
+        val (near, at) = (app.graph.next[i].map { it.to } + app.graph.needs[i].map { it.from }).map { it to Offset(camera.screenX(app.graph.x[it]), camera.screenY(app.graph.y[it])) }.minBy { (_, dot) -> (dot - fullTwist).getDistance() }
+        assertTrue("close, but not on the picked dot: ${(at - fullTwist).getDistance() / dp} dp", (at - fullTwist).getDistance() / dp in 12f..48f)
+        graph.performTouchInput { click(at) }
+        rule.runOnIdle { assertEquals(listOf(app.graph.tricks[near].id) to emptyList<String>(), picks to opened) }
+    }
+
+    @Test fun aGraphThatIsHeldStillBeforeItIsLetGoStays() {
+        rule.runOnIdle { state.drag(0f, 0f, 4f, 500f, 900f) }
+        graph.performTouchInput {
+            down(center)
+            repeat(8) { moveBy(Offset(0f, 40f)) }
+        }
+        val there = rule.runOnIdle { state.camera }
+        graph.performTouchInput { advanceEventTime(500); up() }
+        rule.runOnIdle { assertEquals(there, state.camera) }
     }
 
     @Test fun aTouchThatAndroidTakesOverPicksNothing() { // as it does when you swipe back from the edge

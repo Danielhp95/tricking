@@ -1,7 +1,6 @@
 package dev.dani.tricking.ui
 
 import kotlin.math.abs
-import kotlin.math.hypot
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sqrt
@@ -143,18 +142,4 @@ fun rows(widths: FloatArray, heights: FloatArray, spread: Float, first: Float, u
         reach[column] += heights[i]
     }
     return Rows(x, y, if (n == 0) 0f else reach.max())
-}
-
-/** The place whose dot is nearest to a tap, of those within [reach] pixels of its edge, or -1. */
-fun nearest(x: FloatArray, y: FloatArray, radius: FloatArray, atX: Float, atY: Float, reach: Float): Int {
-    var best = -1
-    var least = reach
-    for (i in x.indices) {
-        val away = hypot(x[i] - atX, y[i] - atY) - radius[i]
-        if (away <= least) {
-            best = i
-            least = away
-        }
-    }
-    return best
 }

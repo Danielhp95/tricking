@@ -1,12 +1,17 @@
 package dev.dani.tricking
 
+import android.content.Context
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.platform.WindowInfo
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.test.DeviceConfigurationOverride
@@ -14,6 +19,9 @@ import androidx.compose.ui.test.FontScale
 import androidx.compose.ui.test.ForcedSize
 import androidx.compose.ui.test.WindowInsets
 import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.assertHeightIsEqualTo
+import androidx.compose.ui.test.assertWidthIsAtLeast
+import androidx.compose.ui.test.assertWidthIsEqualTo
 import androidx.compose.ui.test.hasAnySibling
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
@@ -30,23 +38,29 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.roundToIntSize
 import androidx.compose.ui.unit.toSize
 import androidx.core.view.WindowInsetsCompat
 import androidx.test.platform.app.InstrumentationRegistry
 import dev.dani.tricking.ui.Choice
+import dev.dani.tricking.ui.ClipWithRow
 import dev.dani.tricking.ui.CollectionFields
 import dev.dani.tricking.ui.CollectionScreen
 import dev.dani.tricking.ui.CollectionsScreen
 import dev.dani.tricking.ui.Deleted
+import dev.dani.tricking.ui.GraphScreen
+import dev.dani.tricking.ui.GraphState
 import dev.dani.tricking.ui.HeadingAnd
 import dev.dani.tricking.ui.IconTap
 import dev.dani.tricking.ui.Page
+import dev.dani.tricking.ui.SettingsScreen
 import dev.dani.tricking.ui.Tabs
 import dev.dani.tricking.ui.TrickScreen
 import dev.dani.tricking.ui.TrickingTheme
 import dev.dani.tricking.ui.TricksScreen
 import dev.dani.tricking.ui.collectionColorNames
 import kotlin.math.roundToInt
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -55,8 +69,10 @@ import org.junit.Test
 
 /** Large text and small screens, one screen of the app at a time. */
 class SizesTest {
-    @get:Rule val rule = createComposeRule()
-    private val catalogue = (InstrumentationRegistry.getInstrumentation().targetContext.applicationContext as App).catalogue
+    @get:Rule(order = 0) val moves = FirstStart(InstrumentationRegistry.getInstrumentation().context.assets)
+    @get:Rule(order = 1) val rule = createComposeRule()
+    private val app = InstrumentationRegistry.getInstrumentation().targetContext.applicationContext as App
+    private val catalogue = app.catalogue
     private val phone = DpSize(417.dp, 975.dp)
     private val smallPhone = DpSize(360.dp, 640.dp)
 
@@ -97,6 +113,19 @@ class SizesTest {
         assertEquals(List(2) { lines.size.width }, List(lines.lineCount) { lines.getLineRight(it).roundToInt() })
     }
 
+    @Test fun anUprightClipOnAPhoneHeldSidewaysKeepsItsRow() {
+        val sideways = DpSize(smallPhone.height, smallPhone.width)
+        show(1f, sideways) {
+            val window = with(LocalDensity.current) { sideways.toSize().roundToIntSize() }
+            CompositionLocalProvider(LocalWindowInfo provides object : WindowInfo { override val isWindowFocused = true; override val containerSize = window }) {
+                ClipWithRow(catalogue.byId.getValue("butterfly-twist").copy(clip = ClipInfo("butterfly-twist", 720, 1280)))
+            }
+        }
+        rule.onNodeWithContentDescription("Butterfly Twist clip").assertWidthIsEqualTo(142.dp).assertHeightIsEqualTo(252.dp)
+        for (name in listOf("Pause", "Frame back", "Frame forward", "Full screen")) rule.onNodeWithContentDescription(name).assertWidthIsAtLeast(40.dp).assertInSight()
+        rule.onNodeWithContentDescription("Frame").assertWidthIsAtLeast(40.dp)
+    }
+
     @Test fun noLineStartsWithADot() {
         val trick = catalogue.byId.getValue("corkscrew")
         show(2f, smallPhone) { TrickScreen(trick, catalogue, emptyList(), {}, {}, {}, {}) }
@@ -107,7 +136,7 @@ class SizesTest {
 
     @Test fun everywhereIsInReachWhenOneCategoryHasNoMatch() {
         val search = catalogue.trickSearch()
-        show(2f, DpSize(smallPhone.height, smallPhone.width)) { Tabs("Tricks", {}, {}) { TricksScreen(catalogue, search, rememberLazyListState()) {} } }
+        show(2f, DpSize(smallPhone.height, smallPhone.width)) { Tabs("Tricks", {}, {}) { TricksScreen(catalogue, search, rememberLazyListState(), {}) {} } }
         rule.onNodeWithContentDescription("Inside Tricks").performClick()
         rule.onNodeWithContentDescription("Search tricks").performTextInput("cork")
         rule.onNodeWithText("Search all categories").performScrollTo().assertInSight()
@@ -159,6 +188,20 @@ class SizesTest {
         rule.onNodeWithText("Show follow-ups").performScrollTo().assertInSight()
     }
 
+    @Test fun anOutfitIsChosenInTheLargestTextOnASmallPhone() {
+        val figures = Figures(app.assets, app.getSharedPreferences("figures-test", Context.MODE_PRIVATE))
+        val outfits = runBlocking { figures.standing() }.body.outfits.map { it.name }
+        show(2f, smallPhone) { SettingsScreen(figures) {} }
+        rule.waitUntil(10_000) { rule.onAllNodesWithText(outfits[0]).fetchSemanticsNodes().isNotEmpty() }
+        for (outfit in outfits) {
+            val name = rule.onNodeWithText(outfit, useUnmergedTree = true)
+            name.performScrollTo().assertInSight()
+            assertFalse(outfit, layout(name).breaksAWord())
+        }
+        rule.onNodeWithText(outfits.last()).performClick()
+        assertEquals(outfits.last(), figures.outfit)
+    }
+
     @Test fun whatAFollowUpComesFromIsOnItsRight() = assertFollowUps(1f, beside = true)
     @Test fun whatAFollowUpComesFromIsOnItsRightInLargeText() = assertFollowUps(1.3f, beside = true)
     @Test fun whatAFollowUpComesFromIsUnderItInTheLargestText() = assertFollowUps(2f, beside = false)
@@ -183,11 +226,31 @@ class SizesTest {
         }
     }
 
+    @Test fun theCardOnTheGraphFits() = assertCard(1f)
+    @Test fun theCardOnTheGraphFitsInLargeText() = assertCard(1.3f)
+    @Test fun theCardOnTheGraphFitsInTheLargestText() = assertCard(2f)
+
+    /** Of a trick in 3D, and of those that need the most others and lead to the most. */
+    private fun assertCard(text: Float) {
+        val state = GraphState(catalogue, app.graph)
+        show(text, smallPhone) { GraphScreen(state, catalogue, app.tricks, emptyList(), {}) }
+        for (trick in listOf(catalogue.tricks.first { it in app.figures }.id, catalogue.tricks.maxBy { it.needs.size }.id, catalogue.tricks.maxBy { catalogue.followUps(it).size }.id)) {
+            rule.runOnIdle { state.pick(trick) }
+            for (words in listOf("prerequisite", "follow-up", "Way to another trick", "Zoom out") + if (catalogue.byId.getValue(trick) in app.figures) emptyList() else listOf("No 3D yet")) {
+                val lines = layout(rule.onNodeWithText(words, substring = true, useUnmergedTree = true))
+                assertFalse("$trick: $words is cut", lines.isCut() || lines.overflows())
+                assertFalse("$trick: $words is broken", lines.breaksAWord())
+            }
+        }
+    }
+
     private val long = "Everything I would like to land before the end of next winter ".repeat(5).trim()
 
     private fun layout(text: SemanticsNodeInteraction) =
         mutableListOf<TextLayoutResult>().also { found -> text.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(found) } }.single()
 
     private fun TextLayoutResult.isCut() = isLineEllipsized(lineCount - 1)
-    private fun TextLayoutResult.breaksAWord() = (1 until lineCount).any { layoutInput.text[getLineStart(it) - 1] != ' ' }
+    /** Goes by the lines themselves: the width that Compose has for plain words is all that they could have taken. */
+    private fun TextLayoutResult.overflows() = didOverflowHeight || (0 until lineCount).any { getLineRight(it) - getLineLeft(it) > size.width + .5f }
+    private fun TextLayoutResult.breaksAWord() = (1 until lineCount).any { !layoutInput.text[getLineStart(it) - 1].isWhitespace() }
 }

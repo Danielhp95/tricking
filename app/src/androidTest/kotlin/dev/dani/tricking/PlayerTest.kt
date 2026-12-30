@@ -8,15 +8,20 @@ import android.content.res.loader.ResourcesLoader
 import android.content.res.loader.ResourcesProvider
 import android.graphics.Bitmap
 import android.graphics.Color
+import android.graphics.Rect
+import android.os.Handler
+import android.os.Looper
 import android.os.ParcelFileDescriptor
-import android.view.TextureView
+import android.view.PixelCopy
 import android.view.View
 import android.view.ViewGroup
 import androidx.annotation.RequiresApi
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.toAndroidRectF
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.TouchInjectionScope
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.click
@@ -25,6 +30,7 @@ import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasStateDescription
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -42,6 +48,14 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.children
 import androidx.lifecycle.Lifecycle
 import androidx.test.platform.app.InstrumentationRegistry
+import dev.dani.tricking.ui.ClipPlayer
+import dev.dani.tricking.ui.Reel
+import java.util.concurrent.ArrayBlockingQueue
+import java.util.concurrent.TimeUnit
+import kotlin.math.abs
+import kotlin.math.max
+import kotlin.math.min
+import kotlin.random.Random
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertSame
@@ -51,21 +65,27 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 
-/** Frame by frame and full screen, on the twist's own page but with a clip whose 150 frames carry their number. */
+/**
+ * Frame by frame and full screen, on the twist's own page but with a clip whose 150 frames carry their number. The trick in 3D there is a made-up one
+ * of 55 frames, and so are the moments: the clip shows it from frame 95 on, and before that, from its 10th frame to its 52nd, half as fast.
+ */
 @RequiresApi(30)
 class PlayerTest {
-    @get:Rule val rule = createAndroidComposeRule<MainActivity>()
     private val device = InstrumentationRegistry.getInstrumentation()
+    @get:Rule(order = 0) val start = FirstStart(device.context.assets)
+    @get:Rule(order = 1) val rule = createAndroidComposeRule<TrickingActivity>()
     private val app get() = rule.activity.application as App
     private val twist = "Butterfly Twist clip"
 
     // The app finds the test's clip where the twist's would be.
     private var rate = "30"
     private var broken = false
+    private var late = 0L // so many milliseconds
     private val swap = ResourcesLoader().apply {
         addProvider(ResourcesProvider.empty(object : AssetsProvider {
             override fun loadAssetFd(path: String, mode: Int): AssetFileDescriptor? {
                 if (!path.endsWith("clips/butterfly-twist.mp4")) return null
+                Thread.sleep(late)
                 val whole = device.context.assets.openFd("numbers-$rate.mp4")
                 return if (broken) AssetFileDescriptor(whole.parcelFileDescriptor, whole.startOffset + 99, 99) else whole
             }
@@ -101,6 +121,32 @@ class PlayerTest {
         assertEquals(1, n)
     }
 
+    /** The clip starts at the tap, and its page takes it over: no second one is at work. If no page comes, it ends. */
+    @Test fun aClipStartsForItsPageAndOnlyOnce() {
+        openTwist()
+        assertEquals(1, reels())
+        back()
+        rule.waitUntil(3_000) { reels() == 0 }
+        rule.runOnUiThread { ClipPlayer.prepare(app.assets, app.catalogue.byId.getValue("butterfly-twist").clip!!) }
+        assertEquals(1, reels())
+        rule.waitUntil(3_000) { reels() == 0 }
+    }
+
+    /** Resting at the start, it fetches the clip's end, for going back. Whoever goes on instead must not see that. */
+    @Test fun goingOnFromTheStartShowsNothingOfTheEnd() {
+        openTwist()
+        pause()
+        repeat(10) { round ->
+            goTo(60)
+            goTo(0)
+            Thread.sleep(round * 15L) // at one of these times the end is on its way
+            val seen = linkedSetOf<Int?>()
+            repeat(4) { tap("Frame forward"); seen += number() }
+            rule.waitUntil(5_000) { number().also { seen += it } == 4 }
+            assertTrue("$seen", seen.all { it == null || it <= 4 })
+        }
+    }
+
     @Test fun tenQuickTapsLandTenFramesFurther() {
         openTwist()
         pause()
@@ -125,14 +171,13 @@ class PlayerTest {
         assertEquals(0, still())
     }
 
-    /** This clip has a second keyframe at 80, and the frames just before that one come after it in the file. */
+    /** The clip has a second keyframe at 120. */
     @Test fun theFramesBeforeAKeyframeComeToo() {
-        rate = "30-keyframe"
         openTwist()
         pause()
-        goTo(82)
-        var n = 82
-        repeat(8) {
+        goTo(122)
+        var n = 122
+        repeat(30) {
             tap("Frame back")
             n = moves(n, -1)
         }
@@ -260,6 +305,46 @@ class PlayerTest {
         waitFor("Paused")
     }
 
+    /** A finger may go along the line faster than the pictures come. It sees some on the way, and in the end the one it is at. */
+    @Test fun theLineCanBeDraggedFasterThanThePicturesCome() {
+        openTwist()
+        pause()
+        val seen = mutableSetOf<Int?>()
+        val way = Random(7)
+        line().performTouchInput { down(center) }
+        repeat(150) {
+            line().performTouchInput { moveTo(Offset(width * way.nextFloat(), centerY)) }
+            Thread.sleep(way.nextLong(25))
+            if (it % 5 == 0) seen += number()
+        }
+        line().performTouchInput { up() }
+        shows(says().substringBefore(" of").toInt() - 1)
+        assertTrue("only $seen", seen.size > 5)
+    }
+
+    /** So it does if the finger goes steadily on, twice as fast as the pictures come, and each of them is further on. */
+    @Test fun aFingerThatGoesSteadilyOnSeesSomeOnItsWay() {
+        val reel = Reel({ device.context.assets.openFd("numbers-60.mp4") }, 0, true) {}.apply { start() }
+        fun goingTo(n: Int, look: (Long) -> Unit = { reel.look(n, true) }): Long {
+            val from = System.nanoTime()
+            fun passed() = System.nanoTime() - from
+            while (n !in reel || (n - 5).mod(150) !in reel) {
+                check(passed() < 10_000_000_000) { "it never came to $n" }
+                look(passed())
+                Thread.sleep(1)
+            }
+            return passed()
+        }
+        goingTo(0)
+        val quickest = goingTo(110)
+        goingTo(0)
+        val seen = linkedSetOf<Int>()
+        goingTo(110) { passed -> reel.look(min(110, (passed * 220 / quickest).toInt()), true)?.let { seen += it.n } }
+        reel.end()
+        assertEquals("one after the other", seen.sorted(), seen.toList())
+        assertTrue("only $seen", seen.count { it in 6..104 } > 1)
+    }
+
     @Test fun theLineIsNamedAndSaysWhichFrameItIs() {
         openTwist()
         pause()
@@ -363,23 +448,24 @@ class PlayerTest {
     }
 
     @Test fun aSquareClipDoesNotTurnThePhone() {
-        open("Slice")
+        open(app.catalogue.tricks.first { it.clip?.run { w == h } == true }.name)
         tap("Full screen")
         rule.onNodeWithContentDescription("Leave full screen").assertIsDisplayed()
         Thread.sleep(1_000)
         isLandscape(false)
-        val (w, h) = rule.runOnUiThread { picture()!!.run { width to height } }
-        assertEquals(1f, w.toFloat() / h, .01f)
-        assertEquals(rule.activity.window.decorView.width, w)
+        val place = place()!!
+        assertEquals(1f, place.width().toFloat() / place.height(), .01f)
+        assertEquals(rule.activity.window.decorView.width, place.width())
     }
 
     @Test fun theRowFadesWhilePlayingAndATapBringsItBack() {
         openTwist()
         tap("Full screen")
         isLandscape(true)
+        waitFor("Playing") // the row stays for 2 seconds from the first picture on
+        plays()
         rule.mainClock.advanceTimeBy(3_000)
         line().assertDoesNotExist()
-        waitFor("Playing")
         tap(twist)
         waitFor("Paused")
         rule.mainClock.advanceTimeBy(6_000)
@@ -452,6 +538,188 @@ class PlayerTest {
         moves(50, 1)
     }
 
+    /** The app was updated meanwhile, and the new clip has only 40 frames. */
+    @Test fun aKeptPlaceBeyondTheEndOfANewClipIsOnThatClip() {
+        openTwist()
+        pause()
+        goTo(130)
+        rate = "short"
+        rule.activityRule.scenario.recreate()
+        waitFor("Paused")
+        rule.waitUntil(5_000) { number() == 10 && says() == "11 of 40" }
+        tap("Frame back")
+        rule.waitUntil(5_000) { number() == 9 }
+    }
+
+    @Test fun theOtherOneShowsTheSameMomentAndBackIsWhereItWas() {
+        openTwist()
+        pause()
+        for ((n, moment) in listOf(122 to 27, 60 to 40, 20 to 20, 149 to 54, 92 to 0, 87 to 52)) {
+            goTo(n)
+            turnTo(solid)
+            assertEquals("at $n", "${moment + 1} of 55", says())
+            waitFor("Paused", solid)
+            rule.waitUntil(5_000) { reels() == 0 }
+            turnTo(twist)
+            waitFor("Paused")
+            sees(n) // also where the clip stands still, and that moment is in many of its frames
+        }
+    }
+
+    @Test fun theClipGoesOnInTheShowingThatItWasIn() {
+        openTwist()
+        pause()
+        for ((n, moment, there) in listOf(Triple(60, 41, 62), Triple(110, 16, 111), Triple(60, 53, 86 - 2), Triple(60, 3, 98))) { // the last is only in the other one
+            goTo(n)
+            turnTo(solid)
+            goToMoment(moment)
+            turnTo(twist)
+            sees(there)
+        }
+        goTo(60)
+        turnTo(solid)
+        rule.activityRule.scenario.recreate()
+        waitFor("Paused", solid)
+        assertEquals("41 of 55", says())
+        tap("Frame back")
+        turnTo(twist)
+        sees(58)
+    }
+
+    @Test fun aPageThatOpensIn3DLeadsToWhatThatWasMadeFrom() {
+        openIn3D()
+        tap(solid)
+        waitFor("Paused", solid)
+        goToMoment(27)
+        turnTo(twist)
+        waitFor("Paused")
+        sees(122)
+    }
+
+    /** It plays by the screen's own clock, so what is on the screen after a while is only known roughly. But it is never further than that, and never at the start again. */
+    @Test fun whatPlaysGoesOnInTheOtherOne() {
+        openTwist()
+        for (n in listOf(20, 95)) {
+            pause()
+            goTo(n)
+            var from = System.nanoTime()
+            fun gone() = (System.nanoTime() - from) / 1e9 * 30 + 2 // frames of the clip, or of the movement
+            tap("Play")
+            turnTo(solid)
+            waitFor("Playing", solid)
+            tap(solid)
+            waitFor("Paused", solid)
+            val moment = says().substringBefore(" of").toInt() - 1
+            val begun = if (n == 20) 20 else 0
+            assertTrue("from $begun to $moment in ${gone()}", (moment - begun).mod(55) <= gone())
+            goToMoment(30)
+            from = System.nanoTime()
+            tap("Play")
+            val seen = linkedSetOf<Int?>()
+            rule.onNodeWithText("Clip").performClick()
+            rule.waitUntil(10_000) { number().also { seen += it } != null }
+            waitFor("Playing")
+            repeat(5) { seen += number() }
+            fun since(at: Int) = if (n == 95 && at < 90) 25 + at else (moment(at) - 30).mod(55) // on a busy computer it may have begun anew, and the clip does so at the 10th moment
+            assertTrue("from 30 in ${gone()} by way of $seen", seen.all { it == null || since(it) <= gone() })
+        }
+    }
+
+    /** If it went on and on, the clip would never catch up with it on a slow phone. */
+    @Test fun theTrickIn3DWaitsForAClipThatIsLongInComing() {
+        openTwist()
+        pause()
+        goTo(100)
+        turnTo(solid)
+        goToMoment(6)
+        late = 1_000
+        val from = System.nanoTime()
+        fun gone() = (System.nanoTime() - from) / 1e9
+        tap("Play")
+        turnTo(twist)
+        waitFor("Playing")
+        var n: Int? = null
+        rule.waitUntil(5_000) { number().also { n = it } != null }
+        val time = gone()
+        assertTrue("it was there after $time seconds", time > 1)
+        assertTrue("from 6 to ${moment(n!!)} in $time seconds, of which it waited most", moment(n!!) in 6..6 + ((time - .6) * 30).toInt())
+        plays()
+    }
+
+    @Test fun backWhereNothingHasMovedTheClipIsThereAtOnce() {
+        openTwist()
+        pause()
+        goTo(60)
+        turnTo(solid)
+        late = 4_000
+        val from = System.nanoTime()
+        turnTo(twist)
+        assertTrue(System.nanoTime() - from < 3_000_000_000)
+        sees(60)
+        tap("Frame forward")
+        moves(60, 1) // once the others have come too
+    }
+
+    /** Also when the clip is long in coming and has not been on the screen before, so that there is no picture of it to show meanwhile. */
+    @Test fun thereIsAPictureAllTheTime() {
+        late = 500
+        openIn3D()
+        for (state in listOf("Playing", "Paused")) {
+            if (state == "Paused") {
+                tap(solid)
+                waitFor("Paused", solid)
+            }
+            for (to in listOf(twist, solid, twist, solid)) {
+                rule.onNodeWithText(if (to == solid) "3D" else "Clip").performClick()
+                rule.waitUntil(10_000) {
+                    assertTrue("nothing is there on the way to $to", picture()?.empty() != true)
+                    there(to, state)
+                }
+                assertTrue("nothing is there at $to", picture()?.empty() != true)
+            }
+        }
+    }
+
+    @Test fun whoeverChangesTheirMindIsWhereTheyWere() {
+        openTwist()
+        pause()
+        goTo(60)
+        rule.mainClock.autoAdvance = false
+        rule.onNodeWithText("3D").performClick()
+        rule.mainClock.advanceTimeBy(50)
+        rule.onNodeWithText("Clip").performClick()
+        rule.mainClock.advanceTimeBy(1_000)
+        rule.mainClock.autoAdvance = true
+        waitFor("Paused")
+        sees(60)
+        assertEquals(1, reels())
+        turnTo(solid)
+        assertEquals("41 of 55", says())
+    }
+
+    /** The app was updated meanwhile, and the new clip has only 40 frames. So nobody knows which moment is where. */
+    @Test fun withoutKnowingTheMomentEachStaysWhereItWas() {
+        rate = "short"
+        openTwist()
+        tap(twist)
+        waitFor("Paused")
+        fun at(n: Int, of: Int) = rule.waitUntil(5_000) { says() == "${n + 1} of $of" }
+        line().performSemanticsAction(SemanticsActions.SetProgress) { it(10f) }
+        at(10, of = 40)
+        turnTo(solid)
+        waitFor("Paused", solid)
+        at(0, of = 55)
+        goToMoment(7)
+        turnTo(twist)
+        at(10, of = 40)
+        rule.waitUntil(5_000) { number() == 10 }
+        turnTo(solid)
+        at(7, of = 55)
+        tap("Play")
+        turnTo(twist)
+        waitFor("Playing")
+    }
+
     @Test fun theGlossarysClipHasNoRow() {
         rule.onNodeWithText("Glossary").performClick()
         rule.onNodeWithContentDescription("Search terms").performTextReplacement("hyper")
@@ -471,6 +739,25 @@ class PlayerTest {
     }
 
     private fun openTwist() = open("Butterfly Twist")
+    private val solid = "Butterfly Twist in 3D"
+    private fun openIn3D() {
+        start.again().first = true
+        rule.onNodeWithContentDescription("Search tricks").performTextReplacement("Butterfly Twist")
+        rule.onAllNodes(hasText("Butterfly Twist") and hasClickAction() and !hasSetTextAction())[0].performClick()
+        waitFor("Playing", solid)
+    }
+    private fun there(what: String, state: String? = null) =
+        rule.onAllNodes(hasContentDescription(what) and (state?.let(::hasStateDescription) ?: SemanticsMatcher("any") { true })).fetchSemanticsNodes().size == 1
+    private fun turnTo(what: String) {
+        rule.onNodeWithText(if (what == solid) "3D" else "Clip").performClick()
+        rule.waitUntil(10_000) { there(what) }
+    }
+    /** Which moment of the trick in 3D the clip shows at frame [n], as the made-up table has it. */
+    private fun moment(n: Int) = if (n < 90) min(10 + n / 2, 52) else max(n - 95, 0)
+    private fun goToMoment(n: Int) {
+        line().performSemanticsAction(SemanticsActions.SetProgress) { it(n.toFloat()) }
+        rule.waitUntil(5_000) { says() == "${n + 1} of 55" }
+    }
     private fun tap(name: String) = rule.onNodeWithContentDescription(name).performClick()
     private fun back() = rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
     private fun line() = rule.onNodeWithContentDescription("Frame")
@@ -498,8 +785,17 @@ class PlayerTest {
         rule.runOnUiThread { rule.activity.window.decorView.run { width > height } && rule.activity.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE } == yes
     }
 
-    private fun View.picture(): TextureView? = this as? TextureView ?: (this as? ViewGroup)?.children?.firstNotNullOfOrNull { it.picture() }
-    private fun picture() = rule.activity.window.decorView.picture()
+    /** Where the clip's picture is in the window; null if there is none. */
+    private fun place() = rule.onAllNodes(hasTestTag("clip"), useUnmergedTree = true).fetchSemanticsNodes(false).singleOrNull()?.boundsInWindow?.toAndroidRectF()?.let { Rect().apply(it::round) }
+
+    /** What the window shows there. */
+    private fun picture(): Bitmap? {
+        val place = place()?.takeUnless { it.isEmpty } ?: return null
+        val picture = Bitmap.createBitmap(place.width(), place.height(), Bitmap.Config.ARGB_8888)
+        val done = ArrayBlockingQueue<Int>(1)
+        try { PixelCopy.request(rule.activity.window, place, picture, done::add, Handler(Looper.getMainLooper())) } catch (_: IllegalArgumentException) { return null } // no window just now
+        return picture.takeIf { done.poll(5, TimeUnit.SECONDS) == PixelCopy.SUCCESS }
+    }
 
     /**
      * The number in the picture, or null if it is not all there. Its bits, the lowest at the left, are eight columns, white for 1,
@@ -512,8 +808,11 @@ class PlayerTest {
         return bits(.25f).takeIf { it + bits(.55f) == 255 }
     }
 
+    /** Whether it is all of one colour, under the sign in its corner. */
+    private fun Bitmap.empty() = (0 until width step 9).all { x -> (height / 3 until height step 9).all { y -> abs(Color.luminance(getPixel(x, y)) - Color.luminance(getPixel(3, height - 3))) < .02f } }
+
     /** The frame the clip shows now. */
-    private fun number() = rule.runOnUiThread { picture()?.bitmap?.number() }
+    private fun number() = picture()?.number()
 
     /** The frame the clip shows once it no longer moves, which is also the one the line says. */
     private fun still(): Int {
@@ -558,8 +857,8 @@ class PlayerTest {
     /** The frame [n] is what the eye sees, with nothing over it, where the clip's picture is on the screen. */
     private fun sees(n: Int) {
         rule.waitUntil(5_000) {
-            val (x, y, w, h) = rule.runOnUiThread { picture()?.run { IntArray(2).also(::getLocationOnScreen) + width + height } } ?: return@waitUntil false
-            device.uiAutomation.takeScreenshot().copy(Bitmap.Config.ARGB_8888, false).number(x, y, w, h) == n
+            val place = place() ?: return@waitUntil false
+            device.uiAutomation.takeScreenshot().copy(Bitmap.Config.ARGB_8888, false).run { place.right <= width && place.bottom <= height && number(place.left, place.top, place.width(), place.height()) == n }
         }
         shows(n)
     }

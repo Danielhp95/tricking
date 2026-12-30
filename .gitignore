@@ -10,6 +10,12 @@ __pycache__/
 
 # Loopkicks' clips and words, fetched from the site by tools/clips.py and tools/loopkicks.py: not ours to publish.
 app/src/main/assets/clips/
+# Other people's videos, never to be published.
+/originals
+/videos
+# The tricks in 3D: not ours to publish either. Only the print on the figure's chest is in the repository.
+app/src/main/assets/figures/*
+!app/src/main/assets/figures/print.webp
 content/about.json
 # Made from content/ by tools/build_index.py.
 app/src/main/assets/index.json

@@ -155,19 +155,24 @@ class SearchTest {
         for ((query, term) in meant) assertEquals(query, term, terms.find(query).firstOrNull()?.term)
     }
 
-    @Test fun `a long paste does not stall it`() {
+    /** Milliseconds for the quickest of a few times, so that what else the computer does doesn't count. */
+    private fun cost(work: () -> Unit) = (1..5).minOf {
         val start = System.nanoTime()
-        search.find("butterfly twist hyperhook ".repeat(400))
-        search.find("x".repeat(20_000))
-        assertTrue((System.nanoTime() - start) / 1e6 < 500)
+        work()
+        (System.nanoTime() - start) / 1e6
+    }
+
+    @Test fun `a long paste does not stall it`() {
+        val cost = cost {
+            search.find("butterfly twist hyperhook ".repeat(400))
+            search.find("x".repeat(20_000))
+        }
+        assertTrue("$cost ms", cost < 500)
     }
 
     @Test fun `a search takes a few milliseconds`() {
         val queries = meant.map { it.first }
-        repeat(3) { queries.forEach { search.find(it) } }
-        val start = System.nanoTime()
-        queries.forEach { search.find(it) }
-        val each = (System.nanoTime() - start) / 1e6 / queries.size
+        val each = cost { queries.forEach { search.find(it) } } / queries.size
         println("%.2f ms a search".format(each))
         assertTrue("$each ms", each < 10)
     }

@@ -19,36 +19,43 @@ import kotlin.math.roundToInt
  */
 class Search<T>(
     private val things: List<T>,
-    private val nicknames: Map<String, String> = emptyMap(),
+    nicknames: Map<String, String> = emptyMap(),
     private val weight: (T) -> Int = { 0 },
     namesOf: (T) -> List<String>,
 ) {
-    /** One name of a thing, as places in [vocabulary]. */
+    /** One name of a thing, as places in the vocabulary. */
     private class Name(val thing: Int, val words: IntArray, val cost: Float)
 
-    private val vocabulary: List<String>
-    private val names: List<Name>
+    /** A word of some name, and its one-word nicknames: "double" -> dub, dbl. */
+    private class Word(val text: String, val nicknames: Array<String>) {
+        val digits = text[0].isDigit()
+        val chars = text.toCharArray()
 
-    /** How many words a thing's own name has. */
-    private val lengths = IntArray(things.size)
+        /** A bit for each letter in it and its nicknames. All bits in a word of one or two: there a letter too many ("corks") is fine though no typo is [allowed]. */
+        val letters = if (text.length < 3) -1 else (text + nicknames.joinToString("")).fold(0) { bits, c -> bits or (1 shl c.code) } // shl takes it modulo 32
+    }
 
-    /** One-word nicknames by the word they stand for: "double" -> dub, dbl. */
-    private val shortFor: Map<String, Set<String>> = nicknames.entries
-        .filter { ' ' !in it.key && ' ' !in it.value }
-        .groupBy({ it.value }, { it.key }).mapValues { it.value.toSet() }
-    private val longestNickname = nicknames.keys.maxOfOrNull { it.split(' ').size } ?: 0
+    /** What is searched. [lengths] is how many words each thing's own name has. */
+    private class Index(val vocabulary: List<Word>, val names: List<Name>, val lengths: IntArray)
 
-    init {
+    /** Nicknames and what they stand for, as words, by the nickname's first word; the longest first. */
+    private val longForms by lazy {
+        nicknames.map { (short, long) -> short.split(' ') to long.split(' ') }.sortedByDescending { it.first.size }.groupBy { it.first[0] }
+    }
+
+    /** Made when something is first typed. */
+    private val index by lazy {
         val places = LinkedHashMap<String, Int>()
-        names = things.flatMapIndexed { i, thing ->
-            namesOf(thing).flatMapIndexed { n, name ->
-                if (n == 0) lengths[i] = words(name).size
-                setOf(words(name), spellOut(words(name))).map { version ->
-                    Name(i, version.map { places.getOrPut(it) { places.size } }.toIntArray(), if (n == 0) 0f else OTHER_NAME)
-                }
-            }
+        val lengths = IntArray(things.size)
+        val names = mutableListOf<Name>()
+        for ((i, thing) in things.withIndex()) for ((n, name) in namesOf(thing).withIndex()) {
+            val plain = words(name)
+            if (n == 0) lengths[i] = plain.size
+            for (version in setOf(plain, spellOut(plain)))
+                names += Name(i, IntArray(version.size) { places.getOrPut(version[it]) { places.size } }, if (n == 0) 0f else OTHER_NAME)
         }
-        vocabulary = places.keys.toList()
+        val shortFor = nicknames.entries.filter { ' ' !in it.key && ' ' !in it.value }.groupBy({ it.value }, { it.key })
+        Index(places.keys.map { Word(it, shortFor[it].orEmpty().toTypedArray()) }, names, lengths)
     }
 
     /** The [wanted] things that fit [query], best first. With nothing typed: all of them, in their own order. */
@@ -64,7 +71,7 @@ class Search<T>(
         return things.indices.filter { scores[it] >= cut && wanted(things[it]) }
             .sortedWith(
                 compareByDescending<Int> { (scores[it] * 1000).roundToInt() }
-                    .thenBy { lengths[it] }
+                    .thenBy { index.lengths[it] }
                     .thenByDescending { weight(things[it]) }
                     .thenBy { it },
             )
@@ -75,24 +82,24 @@ class Search<T>(
         val out = mutableListOf<String>()
         var i = 0
         while (i < words.size) {
-            val n = (min(longestNickname, words.size - i) downTo 1).firstOrNull {
-                words.subList(i, i + it).joinToString(" ") in nicknames
-            }
-            if (n == null) out += words[i++]
+            val found = longForms[words[i]]?.firstOrNull { (short) -> short.indices.all { short[it] == words.getOrNull(i + it) } }
+            if (found == null) out += words[i++]
             else {
-                out += nicknames.getValue(words.subList(i, i + n).joinToString(" ")).split(' ')
-                i += n
+                out += found.second
+                i += found.first.size
             }
         }
         return out
     }
 
-    /** What was typed: its letters in one run, where its words start, and how much each letter counts. */
+    /** What was typed: its letters in one run, where its words start, which word each letter is in, and how much it counts. */
     private class Typed(words: List<String>) {
         val letters = words.joinToString("")
         val size = letters.length
         val starts = words.runningFold(0) { at, w -> at + w.length }.toIntArray()
-        val startsWord = BooleanArray(size + 1).also { s -> starts.forEach { s[it] = true } }
+        val wordOf = words.flatMapIndexed { i, w -> w.map { i } }.toIntArray()
+        val digit = BooleanArray(size) { letters[it].isDigit() }
+        val bits = IntArray(size) { 1 shl letters[it].code } // as in Word.letters
         private val sum = FloatArray(size + 1).also { s ->
             val onlyFiller = words.all { it in FILLER }
             var i = 0
@@ -106,10 +113,16 @@ class Search<T>(
     private class Piece(val start: Int, val end: Int, val worth: Float)
 
     private fun score(typed: Typed, cost: Float, scores: FloatArray) {
-        val pieces = Array(vocabulary.size) { pieces(typed, vocabulary[it]) }
+        val vocabulary = index.vocabulary
+        val longest = vocabulary.maxOfOrNull { it.text.length } ?: 0
+        val edits = Array(longest + 3) { i -> IntArray(longest + 1) { j -> i + j } } // right as it is where i or j is 0
+        val pieces = Array(vocabulary.size) { pieces(typed, vocabulary[it], edits) }
+        // the most each word can bring: what its best piece is worth, and what those letters would cost unexplained
+        val most = FloatArray(pieces.size) { w -> pieces[w].fold(0f) { best, p -> max(best, p.worth + UNEXPLAINED * typed.weight(p.start, p.end)) } }
         val now = FloatArray(typed.size + 1)
         val next = FloatArray(typed.size + 1)
-        for (name in names) {
+        for (name in index.names) {
+            if (name.words.sumOf { most[it].toDouble() } < (WORST + UNEXPLAINED - .01) * typed.total) continue // cannot reach WORST; .01 is for rounding
             var best = inOrder(typed, name, pieces, now, next)
             if (typed.starts.size > 2 && best < .97f) best = max(best, anyOrder(typed, name, pieces))
             val score = best - name.cost - cost
@@ -156,75 +169,80 @@ class Search<T>(
         return best - OUT_OF_ORDER
     }
 
-    /** Every piece of the query that [word] can explain. */
-    private fun pieces(typed: Typed, word: String): List<Piece> {
+    /** Every piece of the query that [word] can explain. [edits] is room for [countEdits]. */
+    private fun pieces(typed: Typed, word: Word, edits: Array<IntArray>): List<Piece> {
         val out = mutableListOf<Piece>()
-        val digits = word[0].isDigit()
         for (start in 0 until typed.size) {
-            if (typed.letters[start].isDigit() != digits) continue
-            var end = start
-            while (end < typed.size && end - start < word.length + 2 && typed.letters[end].isDigit() == digits) end++
-            val rest = typed.letters.substring(start, end)
-            val edits = if (digits) null else edits(rest, word)
-            for (n in 1..rest.length) {
-                val fit = if (digits) fitNumber(rest.take(n), word) else fit(rest.take(n), word, edits!![n])
+            val reach = reach(typed, start, word)
+            if (reach == 0) continue
+            val rest = typed.letters.substring(start, start + reach)
+            if (reach > 2) countEdits(rest.toCharArray(), word.chars, edits) // one or two letters must be right
+            for (n in 1..reach) {
+                val fit = fit(rest, n, word, edits[n])
                 val weight = typed.weight(start, start + n)
                 if (fit <= 0 || weight < 1 && fit < 1) continue // "kick" is no reason to pick a sidekick
-                val joins = (start + 1 until start + n).count { typed.startsWord[it] }
-                val seams = joins + if (typed.startsWord[start]) 0 else 1
+                val joins = typed.wordOf[start + n - 1] - typed.wordOf[start]
+                val seams = joins + if (typed.starts[typed.wordOf[start]] == start) 0 else 1
                 out += Piece(start, start + n, weight * fit - SEAM * seams)
             }
         }
         return out
     }
 
-    private fun fitNumber(typed: String, word: String) = when {
-        typed == word -> 1f
-        word.startsWith(typed) -> .9f // "cheat 9"
-        else -> 0f
+    /** How many letters from [start] on [word] may explain: each that it has not got at all is a typo, and only so many are [allowed]. */
+    private fun reach(typed: Typed, start: Int, word: Word): Int {
+        val most = min(typed.size - start, word.text.length + 2)
+        var reach = 0
+        var strange = 0
+        for (n in 1..most) {
+            if (typed.digit[start + n - 1] != word.digits) break
+            if (word.letters and typed.bits[start + n - 1] == 0) strange++
+            if (strange > allowed(most)) break
+            if (strange <= allowed(n)) reach = n
+        }
+        return reach
     }
 
-    /** How well [typed] stands for [word], from 0 to 1. [edits]`[n]` is how many typos lead from it to the word's first n letters. */
-    private fun fit(typed: String, word: String, edits: IntArray): Float {
-        val n = typed.length
-        val length = word.length
-        if (typed == word) return 1f
-        if (typed in shortFor[word].orEmpty()) return .97f
-        if (word.startsWith(typed)) return if (n == 1) .7f else .86f + .12f * n / length
-        if (n == length + 1 && typed.startsWith(word)) return if (typed.last() == 's') .95f else .85f // "corks"
+    /** How well the first [n] letters of [typed] stand for [word], from 0 to 1. [edits]`[m]` is how many typos lead from them to the word's first m letters. */
+    private fun fit(typed: String, n: Int, word: Word, edits: IntArray): Float {
+        val length = word.text.length
+        val begins = word.text.regionMatches(0, typed, 0, n)
+        if (begins && n == length) return 1f
+        if (word.digits) return if (begins) .9f else 0f // "cheat 9"
+        if (word.nicknames.any { it.length == n && typed.startsWith(it) }) return .97f
+        if (begins) return if (n == 1) .7f else .86f + .12f * n / length
+        if (n == length + 1 && typed.startsWith(word.text)) return if (typed[n - 1] == 's') .95f else .85f // "corks"
         var best = 0f
         if (min(n, length) >= 3) {
             val whole = max(n, length)
             if (edits[length] <= allowed(whole)) best = .92f - .9f * edits[length] / whole
             if (n in 4..length + 1) { // the word is still being typed
-                val start = (n - 1..min(n + 1, length)).minOf { edits[it] }
+                val start = minOf(edits[n - 1], edits[min(n, length)], edits[min(n + 1, length)])
                 if (start <= allowed(n)) best = max(best, .8f - .9f * start / n)
             }
-            if (typed[0] != word[0]) best -= .05f
-            if (word.contains(typed)) best = max(best, .6f + .25f * n / length) // "swipe" in sideswipe
+            if (typed[0] != word.text[0]) best -= .05f
+            if (typed.take(n) in word.text) best = max(best, .6f + .25f * n / length) // "swipe" in sideswipe
         }
-        if (n >= 2 && typed[0] == word[0] && typed.isScatteredIn(word)) best = max(best, .5f + .3f * n / length) // "bfly"
+        if (n >= 2 && typed[0] == word.text[0] && typed.isScatteredIn(word.text, n)) best = max(best, .5f + .3f * n / length) // "bfly"
         return best
     }
 
-    private fun allowed(length: Int) = if (length < 4) 0 else (length / 4).coerceAtMost(3)
+    private fun allowed(length: Int) = min(length / 4, 3)
 
-    private fun String.isScatteredIn(word: String): Boolean {
+    private fun String.isScatteredIn(word: String, n: Int): Boolean {
         var i = 0
-        for (c in word) if (i < length && this[i] == c) i++
-        return i == length
+        for (c in word) if (i < n && this[i] == c) i++
+        return i == n
     }
 
-    /** Typos between each start of [a] and each start of [b]: a letter dropped, added, changed, or two swapped. */
-    private fun edits(a: String, b: String): Array<IntArray> {
-        val d = Array(a.length + 1) { i -> IntArray(b.length + 1) { j -> if (i == 0) j else if (j == 0) i else 0 } }
-        for (i in 1..a.length) for (j in 1..b.length) {
+    /** Fills [d] with the typos between each start of [a] and each start of [b]: a letter dropped, added, changed, or two swapped. */
+    private fun countEdits(a: CharArray, b: CharArray, d: Array<IntArray>) {
+        for (i in 1..a.size) for (j in 1..b.size) {
             val same = a[i - 1] == b[j - 1]
             var least = min(min(d[i - 1][j], d[i][j - 1]) + 1, d[i - 1][j - 1] + if (same) 0 else 1)
             if (i > 1 && j > 1 && a[i - 1] == b[j - 2] && a[i - 2] == b[j - 1]) least = min(least, d[i - 2][j - 2] + 1)
             d[i][j] = least
         }
-        return d
     }
 
     companion object {
@@ -243,11 +261,25 @@ class Search<T>(
 
         /** "B-Twist 540Gyro" -> b, twist, 540, gyro. The same as words() in tools/names.py. */
         fun words(text: String): List<String> {
-            val plain = Normalizer.normalize(text, Normalizer.Form.NFKD).filter { Character.getType(it) != Character.NON_SPACING_MARK.toInt() }
-            return WORD.findAll(plain.lowercase(Locale.ROOT).replace("'", "").replace("’", "")).map { it.value }.toList()
+            val plain =
+                if (text.toCharArray().all { it.code < 128 }) text
+                else Normalizer.normalize(text, Normalizer.Form.NFKD).filter { Character.getType(it) != Character.NON_SPACING_MARK.toInt() }
+            val low = plain.lowercase(Locale.ROOT).replace("'", "").replace("’", "").toCharArray() // quicker to walk through than a string
+            val out = mutableListOf<String>()
+            var from = 0
+            while (from < low.size) {
+                val kind = kind(low[from])
+                var to = from + 1
+                while (to < low.size && kind(low[to]) == kind) to++
+                if (kind > 0) out += low.concatToString(from, to)
+                from = to
+            }
+            return out
         }
 
-        private val WORD = Regex("[a-z]+|[0-9]+")
+        /** 1 for a letter, 2 for a digit, 0 for anything between words. */
+        private fun kind(c: Char) = if (c in 'a'..'z') 1 else if (c in '0'..'9') 2 else 0
+
         private val NUMBERS = Regex("([0-9])s\\b", RegexOption.IGNORE_CASE) // "540s"
     }
 }

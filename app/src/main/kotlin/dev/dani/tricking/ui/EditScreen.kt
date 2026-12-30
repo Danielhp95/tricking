@@ -22,7 +22,6 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -62,7 +61,7 @@ private class Line(val key: Int, text: String) {
 
 /** The lines being edited, and the one being dragged. */
 @Stable
-private class Lines(texts: List<String>) {
+private class Lines(texts: List<String>, gone: IndexedValue<String>? = null) {
     private var keys = 0
     val all = mutableStateListOf<Line>()
     val texts get() = all.map { it.text }
@@ -78,6 +77,7 @@ private class Lines(texts: List<String>) {
 
     init {
         replace(texts)
+        removed = gone?.let { (at, text) -> IndexedValue(at, Line(keys++, text)) }
     }
 
     fun replace(texts: List<String>) {
@@ -87,8 +87,11 @@ private class Lines(texts: List<String>) {
     }
 
     fun remove(line: Line) {
-        if (line.text.isNotBlank()) removed = IndexedValue(all.indexOf(line), line)
-        all.remove(line)
+        val at = all.indexOf(line)
+        if (at < 0) return // a second tap, before its row was gone
+        if (line.text.isNotBlank()) removed = IndexedValue(at, line)
+        if (line == dragged) drop()
+        all.removeAt(at)
     }
 
     fun putBack() {
@@ -106,16 +109,17 @@ private class Lines(texts: List<String>) {
     fun move(line: Line, by: Int): Boolean {
         val from = all.indexOf(line)
         val to = from + by
-        if (to !in all.indices) return false
+        if (from < 0 || to !in all.indices) return false
         all.add(to, all.removeAt(from))
         return true
     }
 
     /** Whether [line] changed places. */
     fun drag(line: Line, by: Float): Boolean {
+        val at = all.indexOf(line)
+        if (at < 0) return false // another finger has just removed it
         dragged = line
         offset += by
-        val at = all.indexOf(line)
         val passed = all.getOrNull(if (offset > 0) at + 1 else at - 1) ?: return false
         if (offset > passed.height / 2f && move(line, 1)) offset -= passed.height
         else if (offset < -passed.height / 2f && move(line, -1)) offset += passed.height
@@ -132,7 +136,10 @@ private class Lines(texts: List<String>) {
 /** Change, add, remove and reorder a trick's greenlights. They are saved at every pause, and on leaving in any way. */
 @Composable
 fun EditScreen(trick: Trick, base: Trick?, now: List<String>, save: (List<String>) -> Unit, back: () -> Unit) {
-    val lines = rememberSaveable(saver = listSaver({ it.texts }, { Lines(it) })) { Lines(now) }
+    val lines = rememberSaveable(saver = listSaver(
+        { listOf("${it.removed?.index}", it.removed?.value?.text.orEmpty()) + it.texts },
+        { kept -> Lines(kept.drop(2), kept[0].toIntOrNull()?.let { IndexedValue(it, kept[1]) }) },
+    )) { Lines(now) }
     var beforeReset by rememberSaveable { mutableStateOf<List<String>?>(null) }
     val leave = { save(lines.texts); back() }
     BackHandler(onBack = leave)

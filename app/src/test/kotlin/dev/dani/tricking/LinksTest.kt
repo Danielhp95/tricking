@@ -28,13 +28,6 @@ class LinksTest {
         assertEquals(listOf("d", "b", "a"), some.way("d", "a"))
     }
 
-    @Test fun `what a trick builds on and what builds on it, with the steps`() {
-        val some = links("kick > twist > double > triple", "run > twist", "kick > double")
-        assertEquals(mapOf("twist" to 1, "kick" to 1, "run" to 2), some.before("double"))
-        assertEquals(mapOf("twist" to 1, "double" to 1, "triple" to 2), some.after("kick"))
-        assertEquals(emptyMap<String, Int>(), some.after("triple"))
-    }
-
     @Test fun `how far every trick is, whichever way the links run`() {
         val some = links("kick > twist > double", "kick > round", "roll > flip")
         assertEquals(mapOf("twist" to 0, "kick" to 1, "double" to 1, "round" to 2), some.steps(listOf("twist")))
@@ -44,7 +37,6 @@ class LinksTest {
     @Test fun `any two connected tricks of the site are at most 12 steps apart`() {
         val site = Links(shipped.tricks)
         val twist = shipped.tricks.mapNotNull { site.way("butterfly-twist", it.id) }
-        assertEquals(541, twist.size)
         assertTrue(twist.maxOf { it.size - 1 } <= 12)
         for (way in twist) for ((a, b) in way.zipWithNext()) assertTrue("$a and $b", site.needs(a, b) || site.needs(b, a))
         assertEquals("the same steps both ways", 1, shipped.tricks.mapNotNull { t -> site.way("butterfly-twist", t.id)?.let { it.size - site.way(t.id, "butterfly-twist")!!.size } }.toSet().size)

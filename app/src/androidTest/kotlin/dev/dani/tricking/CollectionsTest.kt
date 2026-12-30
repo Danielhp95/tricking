@@ -1,7 +1,10 @@
 package dev.dani.tricking
 
+import android.accessibilityservice.AccessibilityServiceInfo
 import android.content.pm.ActivityInfo
+import android.graphics.Rect
 import android.view.KeyEvent
+import android.view.accessibility.AccessibilityWindowInfo
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
@@ -50,7 +53,7 @@ import org.junit.Rule
 import org.junit.Test
 
 class CollectionsTest {
-    @get:Rule val rule = createAndroidComposeRule<MainActivity>()
+    @get:Rule val rule = createAndroidComposeRule<TrickingActivity>()
     private val app get() = rule.activity.application as App
     private val kept get() = CollectionStore(File(app.filesDir, "collections.json")).all.value // as the next start reads it
     private val twist get() = app.catalogue.byId.getValue("butterfly-twist")
@@ -346,8 +349,8 @@ class CollectionsTest {
         onPage("Winter")
         rule.mainClock.autoAdvance = false
         rule.onNodeWithContentDescription("See in graph").performClick()
-        while (rule.onAllNodesWithContentDescription("Graph of 568 tricks").fetchSemanticsNodes().none { it.boundsInRoot.width > 0 }) rule.mainClock.advanceTimeByFrame()
-        rule.onNodeWithContentDescription("Graph of 568 tricks").performTouchInput { click(percentOffset(.02f, .5f)) }
+        while (rule.onAllNodesWithContentDescription("Graph of ${app.catalogue.tricks.size} tricks").fetchSemanticsNodes().none { it.boundsInRoot.width > 0 }) rule.mainClock.advanceTimeByFrame()
+        rule.onNodeWithContentDescription("Graph of ${app.catalogue.tricks.size} tricks").performTouchInput { click(percentOffset(.02f, .5f)) }
         rule.mainClock.autoAdvance = true
         rule.onNodeWithText("Zoom out").assertDoesNotExist() // stopped with the whole graph in sight
         recreate()
@@ -379,6 +382,35 @@ class CollectionsTest {
         name().assertTextContains("Winter")
         rule.onNodeWithText("Save").performScrollTo().performClick()
         assertEquals(listOf("Winter" to 6), kept.map { it.name to it.color })
+    }
+
+    @Test fun onItsSideTheDialogStaysAboveTheKeyboard() {
+        openList()
+        rule.runOnUiThread { rule.activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE }
+        rule.waitUntil(8_000) { rule.activity.resources.configuration.run { screenWidthDp > screenHeightDp } }
+        tap("New collection")
+        rule.waitUntil(5_000) { keyboard() }
+        val phone = InstrumentationRegistry.getInstrumentation().uiAutomation
+        phone.serviceInfo = phone.serviceInfo.apply { flags = flags or AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS }
+        rule.waitUntil("Save is above the keyboard", 5_000) { // which takes its time to come in
+            val bottom = rule.onNodeWithText("Save").performScrollTo().fetchSemanticsNode().run { positionOnScreen.y + size.height }
+            phone.windows.find { it.type == AccessibilityWindowInfo.TYPE_INPUT_METHOD }?.let { bottom <= Rect().also(it::getBoundsInScreen).top } == true
+        }
+        name().performTextInput("Winter")
+        rule.onNodeWithText("Save").performScrollTo().performClick()
+        row("Winter").assertExists()
+    }
+
+    @Test fun aPageWhoseCollectionIsGoneLeadsBackByItself() { // it could not be stored before Android ended the app
+        for (further in listOf(false, true)) {
+            val id = add("a").id
+            openList()
+            row("a").performClick()
+            if (further) tap("+ Add trick")
+            rule.runOnUiThread { app.collections.remove(id) }
+            recreate()
+            rule.onNodeWithText("No collections yet.").assertIsDisplayed()
+        }
     }
 
     @Test fun theChoiceIsStillOpenAfterTheAppWasEnded() {
